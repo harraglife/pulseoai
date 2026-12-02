@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /**
  * Variante COURTE du formulaire de contact, pour la page /agents-ia.
@@ -15,6 +15,11 @@ type Status = "idle" | "submitting" | "success" | "error";
 export function AgentContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  // Anti-spam : horodatage posé à l’affichage (un robot soumet en moins de 3 s ou sans ce champ).
+  const openedAt = useRef<number>(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,6 +39,9 @@ export function AgentContactForm() {
         form.elements.namedItem("message") as HTMLTextAreaElement
       ).value.trim(),
       type: "agent",
+      // Piège à robots : vide pour un humain.
+      company_website: (form.elements.namedItem("company_website") as HTMLInputElement).value,
+      ts: openedAt.current,
     };
 
     if (!data.name || !data.email || !data.hotel) {
@@ -85,6 +93,12 @@ export function AgentContactForm() {
           {errorMessage}
         </p>
       )}
+
+      {/* Piège à robots : invisible pour un humain, rempli par les robots */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="ag-company-website">Ne pas remplir</label>
+        <input id="ag-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <div className="pa-field">
         <label htmlFor="ag-name">
