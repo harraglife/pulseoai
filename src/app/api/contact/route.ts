@@ -1,18 +1,12 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
-
-interface ContactBody {
-  name: string;
-  email: string;
-  phone?: string;
-  hotel: string;
-  website?: string;
-  city?: string;
-  sector?: string;
-  message?: string;
-  /** "agent" pour le formulaire agents IA, absent pour l’audit GEO. */
-  type?: "agent" | "geo";
-}
+import {
+  checkContact,
+  isAllowedOrigin,
+  isRateLimited,
+  safeForConfirmation,
+  type ContactPayload,
+} from "@/lib/contact-spam";
 
 const SECTOR_LABELS: Record<string, string> = {
   hotellerie: "Hôtellerie",
@@ -25,6 +19,38 @@ const SECTOR_LABELS: Record<string, string> = {
 
 export async function POST(request: Request) {
   try {
+    // 0. Anti-spam : origine, fréquence, piège à robots, délai et contenu.
+    if (!isAllowedOrigin(request)) {
+      console.warn("[Contact] Rejected: bad origin", request.headers.get("origin"), request.headers.get("referer"));
+      return NextResponse.json({ error: "Requête non autorisée." }, { status: 403 });
+    }
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+    if (isRateLimited(ip)) {
+      console.warn("[Contact] Rejected: rate limit", ip);
+      return NextResponse.json(
+        { error: "Trop de demandes envoyées. Merci de réessayer dans quelques minutes." },
+        { status: 429 }
+      );
+    }
+    const raw = (await request.json().catch(() => null)) as ContactPayload | null;
+    if (!raw || typeof raw !== "object") {
+      return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    }
+    const verdict = checkContact(raw);
+    if (verdict.decision === "silent") {
+      // Robot très probable : on ne renvoie rien, mais on répond comme si tout allait bien.
+      console.warn("[Contact] Dropped as spam:", verdict.reason, ip);
+      return NextResponse.json({ success: true });
+    }
+    if (verdict.decision === "reject") {
+      console.warn("[Contact] Rejected:", verdict.reason, ip);
+      return NextResponse.json({ error: verdict.error }, { status: 400 });
+    }
+    const body = verdict.data;
+
     const resendApiKey = process.env.RESEND_API_KEY;
     const contactToEmail = process.env.CONTACT_TO_EMAIL ?? "contact@pulseoai.fr";
     const contactFromEmail = process.env.CONTACT_FROM_EMAIL ?? "PulseoAI <contact@pulseoai.fr>";
@@ -38,15 +64,10 @@ export async function POST(request: Request) {
     }
 
     const resend = new Resend(resendApiKey);
-    const body = (await request.json()) as ContactBody;
 
-    // Validation
-    if (!body.name?.trim() || !body.email?.trim() || !body.hotel?.trim()) {
-      return NextResponse.json(
-        { error: "Les champs nom, email et nom de l'entreprise sont obligatoires." },
-        { status: 400 }
-      );
-    }
+    // Ce qui est recopié dans l’e-mail envoyé au prospect est nettoyé (aucun lien, longueur bornée).
+    const safeFirstName = safeForConfirmation(body.name.split(" ")[0], 30);
+    const safeCompany = safeForConfirmation(body.hotel, 60);
 
     const isAgent = body.type === "agent";
     const sectorLabel = body.sector ? (SECTOR_LABELS[body.sector] ?? body.sector) : "Non renseigné";
@@ -118,7 +139,7 @@ export async function POST(request: Request) {
                     <span style="color:#0B0F1E;font-size:15px;font-weight:600;">${escapeHtml(sectorLabel)}</span>
                   </td>
                 </tr>
-                ${body.message?.trim() ? `
+                ${body.message ? `
                 <tr>
                   <td style="padding:12px 0;">
                     <span style="color:#6b7280;font-size:13px;display:block;margin-bottom:6px;">Message</span>
@@ -168,17 +189,17 @@ export async function POST(request: Request) {
           <tr>
             <td style="padding:40px;">
               <h2 style="margin:0 0 16px;color:#0B0F1E;font-size:20px;font-weight:700;">
-                Merci pour votre demande, ${escapeHtml(body.name.split(" ")[0])}&nbsp;!
+                Merci pour votre demande, ${escapeHtml(safeFirstName)}&nbsp;!
               </h2>
 ${isAgent ? `
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
-                Nous avons bien reçu votre demande concernant un agent IA pour <strong>${escapeHtml(body.hotel)}</strong>.
+                Nous avons bien reçu votre demande concernant un agent IA pour <strong>${escapeHtml(safeCompany)}</strong>.
               </p>
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
                 Nous revenons vers vous <strong>sous 24&nbsp;heures</strong> pour échanger sur la tâche que vous souhaitez confier à un agent.
               </p>` : `
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
-                Nous avons bien reçu votre demande d'audit GEO pour <strong>${escapeHtml(body.hotel)}</strong>.
+                Nous avons bien reçu votre demande d'audit GEO pour <strong>${escapeHtml(safeCompany)}</strong>.
               </p>
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
                 Notre équipe analyse la visibilité de votre entreprise sur les moteurs de recherche IA (ChatGPT, Claude, Gemini) et vous envoie votre rapport personnalisé <strong>sous 48&nbsp;heures</strong>.
