@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -12,6 +12,11 @@ type Status = "idle" | "submitting" | "success" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  // Anti-spam : horodatage posé à l’affichage (un robot soumet en moins de 3 s ou sans ce champ).
+  const openedAt = useRef<number>(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,6 +33,9 @@ export function ContactForm() {
       city: (form.elements.namedItem("city") as HTMLInputElement).value.trim(),
       sector: (form.elements.namedItem("sector") as HTMLSelectElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim(),
+      // Piège à robots : vide pour un humain.
+      company_website: (form.elements.namedItem("company_website") as HTMLInputElement).value,
+      ts: openedAt.current,
     };
 
     // Client-side validation
@@ -85,6 +93,12 @@ export function ContactForm() {
           <p className="text-sm text-red-700">{errorMessage}</p>
         </div>
       )}
+
+      {/* Piège à robots : invisible pour un humain, rempli par les robots */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="company_website">Ne pas remplir</label>
+        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       {/* Nom */}
       <div className="space-y-2">
