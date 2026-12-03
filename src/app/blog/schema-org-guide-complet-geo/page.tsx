@@ -11,11 +11,11 @@ import "@/styles/article.css";
 export const metadata: Metadata = {
   title: "Schema.org : guide complet pour le GEO",
   description:
-    "Guide complet Schema.org pour le GEO. Balisage structuré Hotel, Restaurant, LocalBusiness pour apparaître sur ChatGPT et les IA.",
+    "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
   openGraph: {
     title: "Schema.org : guide complet pour le GEO",
     description:
-      "Guide complet Schema.org pour le GEO. Balisage structuré Hotel, Restaurant, LocalBusiness pour apparaître sur ChatGPT et les IA.",
+      "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
     url: "https://www.pulseoai.fr/blog/schema-org-guide-complet-geo",
     type: "article",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Schema.org : guide complet pour le GEO" }],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Schema.org : guide complet pour le GEO",
     description:
-      "Guide complet Schema.org pour le GEO. Balisage structuré Hotel, Restaurant, LocalBusiness pour apparaître sur ChatGPT et les IA.",
+      "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/blog/schema-org-guide-complet-geo" },
@@ -37,7 +37,7 @@ const blogPostingJsonLd = {
   "@type": "BlogPosting",
   headline: "Schema.org pour le GEO : le guide complet du balisage structur\u00e9 en 2026",
   datePublished: "2026-04-28",
-  dateModified: "2026-04-28",
+  dateModified: "2026-12-03",
   inLanguage: "fr-FR",
   url: "https://www.pulseoai.fr/blog/schema-org-guide-complet-geo",
   articleSection: "Technique",
@@ -79,6 +79,68 @@ const blogPostingJsonLd = {
   },
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qu’est-ce que Schema.org et pourquoi l’utiliser ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Schema.org est un vocabulaire partagé de données structurées, créé par les grands moteurs de recherche, qui décrit le contenu d’une page dans un format lisible par les machines : entreprise, produit, article, FAQ, événement. On l’utilise pour que Google comprenne la page sans ambiguïté, affiche des résultats enrichis quand il le décide, et pour fournir aux moteurs IA des informations factuelles et cohérentes sur l’entreprise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le balisage Schema.org améliore-t-il directement le classement Google ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Google indique que les données structurées rendent une page éligible aux résultats enrichis, sans garantir leur affichage ni améliorer le classement en soi. Le gain vient de la compréhension de la page, d’un affichage plus visible quand un résultat enrichi est accordé, et de la cohérence des informations que Google et les IA retrouvent partout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Schema.org est-il obligatoire pour apparaître dans ChatGPT ou les Aperçus IA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Google précise qu’aucun balisage spécial n’est nécessaire pour ses fonctionnalités d’IA générative, tout en recommandant les données structurées dans une stratégie SEO globale. Pour les moteurs IA, le balisage reste un signal de clarté parmi d’autres : un contenu qui répond directement, des informations identiques sur toutes les sources et des mentions sur des sites tiers pèsent au moins autant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel format choisir : JSON-LD, microdonnées ou RDFa ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les trois formats sont acceptés par Google, mais JSON-LD est recommandé parce qu’il se place dans une balise script indépendante du HTML visible, se génère facilement depuis un CMS ou un framework et se maintient à grande échelle sans toucher au gabarit des pages. Choisissez JSON-LD sauf si votre outil ne produit que des microdonnées."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il encore baliser une FAQ en FAQPage ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui si la FAQ est réellement présente sur la page et utile aux lecteurs, mais sans attendre de résultat enrichi : Google ne les affiche plus que pour des sites gouvernementaux et de santé reconnus. Le balisage garde un intérêt de structuration pour les moteurs et les outils IA qui lisent le JSON-LD, à condition que les réponses soient courtes et factuelles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment vérifier le balisage Schema.org de tout un site, pas seulement d’une page ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilisez le rapport sur les résultats enrichis de la Search Console, qui liste les pages valides, avec avertissements ou en erreur pour chaque type détecté, puis un crawler comme Screaming Frog, qui extrait et valide le JSON-LD de toutes les URL en une passe. Le test des résultats enrichis et le Schema Markup Validator servent ensuite à corriger page par page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que faire si le balisage est correct mais que rien ne change dans les résultats ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vérifiez d’abord que le contenu balisé est bien visible sur la page et cohérent avec votre fiche Google Business Profile et vos autres profils. Attendez une réindexation, suivez l’apparence dans les résultats de recherche dans la Search Console, puis travaillez les autres leviers : réponses directes dans le texte, avis, sources tierces qui citent l’entreprise."
+      }
+    }
+  ]
+};
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -115,6 +177,10 @@ export default function SchemaOrgGuideCompletGeo() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       <article className="ba bg-white">
         {/* Header */}
@@ -138,7 +204,10 @@ export default function SchemaOrgGuideCompletGeo() {
                 <Calendar className="size-4" />28 avril 2026
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-4" />12 min de lecture
+                <Calendar className="size-4" />Mis à jour le 3 décembre 2026
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="size-4" />19 min de lecture
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <User className="size-4" />Romain Duclos
@@ -152,19 +221,18 @@ export default function SchemaOrgGuideCompletGeo() {
           <div className="space-y-8 text-navy/80 leading-relaxed text-[17px]">
             {/* Introduction */}
             <p className="text-lg text-navy/90 font-medium leading-relaxed">
-              Les moteurs de recherche IA comme ChatGPT, Gemini et Claude ne
-              lisent pas vos pages web comme un humain. Ils cherchent des
-              données structurées pour comprendre qui vous
-              êtes, ce que vous proposez et pourquoi ils devraient vous
-              recommander. Le balisage Schema.org est le langage qui permet
-              cette compréhension. Sans lui, votre établissement
-              reste invisible pour les IA, même si votre site est
-              magnifique.
+              Google, ChatGPT, Gemini et Claude ne lisent pas vos pages comme un
+              humain : ils cherchent des informations claires, cohérentes et
+              vérifiables pour comprendre qui vous êtes et ce que vous proposez.
+              Le balisage Schema.org, aussi appelé schema markup, décrit ces
+              informations dans un vocabulaire que les machines comprennent sans
+              deviner. Il ne garantit ni classement ni citation, mais il retire
+              l’ambiguïté qui fait perdre des places aux établissements mal décrits.
             </p>
 
             <QuickAnswer
               question="À quoi sert Schema.org pour le GEO ?"
-              answer="Schema.org aide Google et les moteurs IA à comprendre votre entreprise sans ambiguïté. Ce balisage clarifie votre activité, vos services, votre localisation et vos preuves de confiance pour améliorer votre visibilité SEO / GEO."
+              answer="Schema.org est un vocabulaire de données structurées, inséré en JSON-LD dans le HTML, qui décrit sans ambiguïté votre entreprise, vos services, votre adresse, vos horaires et vos contenus. Pour le GEO, il sert à donner aux moteurs IA et à Google des faits cohérents et faciles à extraire, en complément de pages qui répondent directement aux questions des clients et de sources tierces qui vous citent. Il rend éligible aux résultats enrichis Google, sans garantir ni classement ni citation par les IA."
             />
 
             <p>
@@ -209,14 +277,12 @@ export default function SchemaOrgGuideCompletGeo() {
             </p>
 
             <p>
-              En SEO classique, Schema.org améliore les rich snippets
-              dans Google. En GEO, son rôle est beaucoup plus
-              fondamental. Les LLMs comme GPT-4, Gemini et Claude utilisent
-              les données structurées comme source
-              d'information fiable lorsqu'ils construisent leurs
-              réponses. Un établissement avec un balisage
-              complet a beaucoup plus de chances d'être
-              recommandé qu'un concurrent sans balisage.
+              En SEO classique, Schema.org rend vos pages éligibles aux résultats
+              enrichis de Google. En GEO, il sert de fiche d’identité lisible par
+              les systèmes qui alimentent ChatGPT, Gemini, Copilot ou Claude.
+              <a href="https://searchengineland.com/microsoft-bing-copilot-use-schema-for-its-llms-453455" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">D’après le compte rendu de Search Engine Land d’une intervention de Fabrice Canel au SMX Munich, Microsoft utilise le balisage schema pour aider ses modèles de langage à comprendre les contenus</a>.
+              Un établissement décrit sans ambiguïté part donc avec un avantage sur
+              un concurrent dont l’IA doit deviner l’activité et l’adresse.
             </p>
 
             <ul className="space-y-2 pl-5 text-[15px] leading-7 text-navy/68">
@@ -229,9 +295,24 @@ export default function SchemaOrgGuideCompletGeo() {
               Le format privilégié est le JSON-LD (JavaScript
               Object Notation for Linked Data). Il s'insère dans
               une balise <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">&lt;script type=&quot;application/ld+json&quot;&gt;</code>{" "}
-              directement dans le HTML de la page. Ce format est
-              recommandé par Google et facilement lisible par les
-              moteurs IA.
+              directement dans le HTML de la page. <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google indique accepter JSON-LD, les microdonnées et RDFa, et recommande JSON-LD parce qu’il est le plus simple à mettre en œuvre et à gérer à grande échelle</a>.
+              Les moteurs IA qui lisent le HTML y accèdent tout aussi facilement.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Qui a créé Schema.org et que contient le vocabulaire ?
+            </h3>
+
+            <p>
+              <a href="https://schema.org/docs/about.html" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Schema.org se présente comme une activité communautaire fondée par Google, Microsoft, Yahoo et Yandex, ouverte à la contribution du reste du Web</a>. Le projet a démarré en 2011 et reste maintenu en continu, avec des versions publiées plusieurs fois par an.
+            </p>
+
+            <p>
+              <a href="https://schema.org/docs/schemas.html" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">La page Schemas de schema.org recense 826 types et 1 540 propriétés, organisés en hiérarchie</a>. Chaque type hérite des propriétés de son parent : Restaurant hérite de FoodEstablishment, qui hérite de LocalBusiness, lui-même enfant d’Organization et de Place.
+            </p>
+
+            <p>
+              Cette hiérarchie explique pourquoi on parle tantôt de schema.org Organization, tantôt de Corporation ou de LocalBusiness : ce sont des niveaux de précision différents pour décrire la même entreprise. Le bon réflexe consiste à choisir le type le plus précis qui reste exact.
             </p>
 
             {/* Section 2 */}
@@ -254,6 +335,72 @@ export default function SchemaOrgGuideCompletGeo() {
               </Link>
               .
             </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Quel type Schema.org choisir selon votre activité ?
+            </h3>
+
+            <p>
+              Le tableau ci-dessous résume le type à utiliser sur la page principale de l’établissement, les propriétés à renseigner en priorité et le résultat Google auquel la page devient éligible. <a href="https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google précise que les données structurées d’établissement local servent à indiquer les horaires d’ouverture, les services et les avis, et peuvent alimenter la fiche info et les carrousels</a>.
+            </p>
+
+            <div className="overflow-x-auto rounded-2xl border border-[#DDE7F4]">
+              <table className="w-full border-collapse text-[15px] leading-7 text-navy/80">
+                <caption className="px-4 py-3 text-left text-sm text-navy/60">Types Schema.org par activité, propriétés prioritaires et usage côté Google.</caption>
+                <thead>
+                  <tr className="bg-[#F0F5FB]">
+                    <th className="border-b border-[#DDE7F4] px-4 py-3 text-left font-semibold text-navy">Activité</th>
+                    <th className="border-b border-[#DDE7F4] px-4 py-3 text-left font-semibold text-navy">Type recommandé</th>
+                    <th className="border-b border-[#DDE7F4] px-4 py-3 text-left font-semibold text-navy">Propriétés prioritaires</th>
+                    <th className="border-b border-[#DDE7F4] px-4 py-3 text-left font-semibold text-navy">Côté Google</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Hôtel, chambre d’hôtes</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Hotel ou LodgingBusiness</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">address, geo, starRating, amenityFeature, priceRange, aggregateRating</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Fiche établissement, résultats enrichis d’établissement local</td>
+                  </tr>
+                  <tr className="bg-[#F7F8FB]">
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Restaurant, bar, traiteur</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Restaurant ou FoodEstablishment</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">servesCuisine, openingHoursSpecification, menu, acceptsReservations</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Fiche établissement, carrousel</td>
+                  </tr>
+                  <tr>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Commerce de proximité</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">LocalBusiness ou sous-type (Store, HairSalon, AutoRepair)</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">address, geo, openingHoursSpecification, telephone, priceRange</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Fiche établissement</td>
+                  </tr>
+                  <tr className="bg-[#F7F8FB]">
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Cabinet, agence, consultant</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">ProfessionalService, LegalService, AccountingService</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">areaServed, knowsAbout, sameAs, founder</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Fiche établissement, panneau de connaissances</td>
+                  </tr>
+                  <tr>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Entreprise sans accueil physique, marque</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Organization ou Corporation</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">name, url, logo, sameAs, contactPoint</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Panneau de connaissances, logo</td>
+                  </tr>
+                  <tr className="bg-[#F7F8FB]">
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Article de blog, guide</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Article ou BlogPosting</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">headline, image, datePublished, dateModified, author</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Résultats enrichis d’article, À la une</td>
+                  </tr>
+                  <tr>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Page de questions fréquentes</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">FAQPage</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">mainEntity (Question, Answer)</td>
+                    <td className="border-b border-[#EEF2F8] px-4 py-3 align-top">Résultat enrichi réservé aux sites de santé et gouvernementaux</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
               Hotel : le balisage pour les hôtels
@@ -492,6 +639,18 @@ export default function SchemaOrgGuideCompletGeo() {
 }`}</code></pre>
             </div>
 
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Organization : la fiche d’identité de l’entreprise sur tout le site
+            </h3>
+
+            <p>
+              Le type Organization, ou son sous-type Corporation pour une société, décrit l’entreprise elle-même : nom légal, logo, site, réseaux sociaux via sameAs, moyens de contact. Il se place en général sur la page d’accueil et sert de référence commune aux autres balisages du site.
+            </p>
+
+            <p>
+              C’est le balisage à poser en premier quand l’entreprise n’a pas de point de vente physique, par exemple un éditeur de logiciel ou une agence en ligne. Notre guide pour <Link href="/blog/schema-org-organization-baliser-entreprise" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">baliser son entreprise avec Schema.org Organization</Link> détaille chaque propriété et donne un exemple complet.
+            </p>
+
             {/* Section 3 */}
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
               Schema.org pour le contenu : FAQPage, HowTo et Article
@@ -512,12 +671,16 @@ export default function SchemaOrgGuideCompletGeo() {
 
             <p>
               Le balisage <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">FAQPage</code>{" "}
-              est l'un des plus efficaces pour le GEO. Lorsqu'un
+              est l'un des plus utiles pour le GEO. Lorsqu'un
               utilisateur pose une question à une IA, celle-ci
-              recherche des réponses structurées. Une FAQ
+              recherche des réponses courtes et structurées. Une FAQ
               balisée en Schema.org fournit exactement ce format.
               Chaque question/réponse doit être concise,
               factuelle et directement utile.
+            </p>
+
+            <p>
+              Une précision importante côté Google : <a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">depuis août 2023, Google annonce que les résultats enrichis FAQ ne s’affichent plus que pour les sites Web connus, gouvernementaux et de santé</a>. Une PME ne doit donc plus attendre de questions dépliées sous son résultat, mais le balisage reste lu et valide.
             </p>
 
             <div className="bg-navy/5 rounded-lg p-4 sm:p-6 my-6 overflow-x-auto">
@@ -559,15 +722,33 @@ export default function SchemaOrgGuideCompletGeo() {
 
             <p>
               Le type <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">HowTo</code>{" "}
-              est idéal pour les guides étape par étape.
+              est conçu pour les guides étape par étape.
               Les IA apprécient ce format car il leur permet de
               fournir des réponses organisées et actionables.
               Si votre site propose des tutoriels ou des processus (par
               exemple « Comment réserver une table » ou
               « Comment accéder à l'hôtel depuis
-              la gare »), le balisage HowTo renforce
-              considérablement votre visibilité.
+              la gare »), le balisage HowTo structure ces étapes
+              de façon lisible pour les machines.
             </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Le balisage HowTo est-il encore utile en 2026 ?
+            </h3>
+
+            <p>
+              Côté Google, la réponse a changé. <a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google indique que, depuis le 13 septembre 2023, la recherche n’affiche plus de résultats enrichis de type HowTo, et que le rapport et le test associés ont été retirés dans les trente jours</a>. Aucun gain d’affichage n’est donc à attendre sur Google.
+            </p>
+
+            <p>
+              Le type reste pourtant valide dans le vocabulaire Schema.org, et les étapes balisées sont lisibles par tout outil qui extrait le JSON-LD, y compris les moteurs IA. Notre position : balisez en HowTo seulement les vrais tutoriels, sans y consacrer de budget, et investissez d’abord dans les types d’établissement et Organization.
+            </p>
+
+            <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
+              <li>Utile : guide réellement procédural, étapes visibles dans la page, outils ou durée indiqués</li>
+              <li>Inutile : page commerciale maquillée en tutoriel, étapes absentes du texte visible</li>
+              <li>Mesure : aucun rapport Search Console dédié depuis 2023, suivez la page comme une page classique</li>
+            </ul>
 
             <div className="bg-navy/5 rounded-lg p-4 sm:p-6 my-6 overflow-x-auto">
               <pre className="text-sm text-navy/80 whitespace-pre-wrap"><code>{`{
@@ -616,6 +797,18 @@ export default function SchemaOrgGuideCompletGeo() {
               identifié et une date récente sera
               privilégié par rapport à du contenu
               anonyme ou daté.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Quel balisage Schema.org pour un blog ?
+            </h3>
+
+            <p>
+              Pour un blog d’entreprise, le type BlogPosting suffit sur chaque article, avec un Organization sur l’accueil et un BreadcrumbList partout. <a href="https://developers.google.com/search/docs/appearance/structured-data/article?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">La documentation Article de Google montre un exemple avec headline, plusieurs images, datePublished, dateModified et un auteur décrit par son nom et son URL</a>.
+            </p>
+
+            <p>
+              Trois détails font la différence pour les IA : une date de modification sincère, mise à jour seulement quand le texte change, un auteur identifiable avec une page de présentation, et une description qui résume la réponse de l’article en une phrase. Le présent article applique exactement ce schéma.
             </p>
 
             {/* Section 4 */}
@@ -716,6 +909,34 @@ export default function SchemaOrgGuideCompletGeo() {
               manquantes.
             </p>
 
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Existe-t-il un outil qui audite le balisage Schema de tout un site ?
+            </h3>
+
+            <p>
+              Oui, en deux temps. <a href="https://support.google.com/webmasters/answer/7552505?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">La Search Console fournit un rapport distinct pour chaque type de résultat enrichi trouvé sur la propriété, avec un échantillon des éléments valides, avec avertissements ou en erreur</a>. C’est le premier endroit où regarder, mais il ne couvre que les types liés à un résultat enrichi Google.
+            </p>
+
+            <p>
+              Pour un inventaire complet, un crawler fait le travail à l’échelle du site. <a href="https://www.screamingfrog.co.uk/seo-spider/tutorials/structured-data-testing-validation/" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Le tutoriel de Screaming Frog explique qu’il faut activer JSON-LD, microdonnées, RDFa, la validation Schema.org et la validation des résultats enrichis Google dans Configuration, Spider, Extraction, puis lire l’onglet Structured Data et ses filtres</a>. Le filtre « Missing Structured Data » liste les pages sans aucun balisage.
+            </p>
+
+            <p>
+              Notre guide pour <Link href="/blog/tester-balisage-schema-org-validateur" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">tester son balisage Schema.org avec les validateurs</Link> compare ces outils, et notre méthode d’<Link href="/blog/audit-seo-geo-visibilite-ia" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">audit SEO et GEO</Link> intègre cet inventaire dans un diagnostic plus large.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Comment savoir si les changements de balisage Schema ont amélioré nos résultats ?
+            </h3>
+
+            <p>
+              Dans la Search Console, le rapport sur les performances se filtre par apparence dans les résultats de recherche : vous voyez les clics et impressions obtenus par chaque type de résultat enrichi, avant et après la modification. Comparez deux périodes de 28 jours sur les mêmes pages.
+            </p>
+
+            <p>
+              Pour les expériences d’IA de Google, <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google indique que la Search Console permet de voir comment les internautes trouvent votre contenu grâce aux Aperçus IA et au Mode IA</a>. Pour ChatGPT ou Perplexity, aucun rapport n’existe : suivez un jeu de questions fixe, comme expliqué dans notre guide pour <Link href="/blog/suivre-visibilite-chatgpt-ia" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">suivre sa visibilité dans ChatGPT</Link>.
+            </p>
+
             {/* Section 6 */}
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
               Les erreurs courantes à éviter
@@ -786,6 +1007,26 @@ export default function SchemaOrgGuideCompletGeo() {
               </li>
             </ul>
 
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Quelles erreurs de balisage Schema nuisent à la visibilité dans Google ?
+            </h3>
+
+            <p>
+              Au-delà des erreurs techniques, certaines pratiques font perdre les résultats enrichis. <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Les consignes de Google demandent de ne pas baliser un contenu non visible pour les lecteurs de la page, ni un contenu non pertinent ou trompeur comme de faux avis</a>. Un balisage qui décrit un artiste ou un produit absent du HTML est hors règles.
+            </p>
+
+            <p>
+              <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google précise qu’une action manuelle sur les données structurées empêche la page d’apparaître en résultat enrichi, sans affecter son classement dans la recherche Web</a>. La même page rappelle que Google ne garantit pas l’affichage des données structurées, même valides dans le test des résultats enrichis.
+            </p>
+
+            <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
+              <li>Balisage de contenu invisible : FAQ dans le JSON-LD mais absente de la page</li>
+              <li>Avis et notes auto-attribués : aggregateRating sans avis réels et vérifiables sur le site</li>
+              <li>Type trompeur : page commerciale balisée en Article ou en HowTo</li>
+              <li>Informations périmées : horaires, prix ou adresse différents du contenu visible</li>
+              <li>Balisage identique dupliqué sur des pages qui parlent de choses différentes</li>
+            </ul>
+
             {/* Section 7 */}
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
               Bonnes pratiques Schema.org pour maximiser l'impact GEO
@@ -840,6 +1081,49 @@ export default function SchemaOrgGuideCompletGeo() {
                 URLs relatives ne sont pas toujours correctement
                 interprétées par les crawlers.
               </li>
+            </ul>
+
+            <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
+              Quelles sont les 5 étapes pour utiliser le balisage Schema ?
+            </h2>
+
+            <p>
+              La mise en place suit toujours le même chemin, quelle que soit la taille du site. Comptez une demi-journée pour un commerce avec un site vitrine, quelques jours pour un site de plusieurs centaines de pages avec un CMS.
+            </p>
+
+            <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
+              <li>Choisir le type : partez de votre activité réelle et prenez le type le plus précis qui reste exact, en vous aidant du tableau plus haut</li>
+              <li>Rassembler les données : nom exact, adresse, téléphone, horaires, services, profils externes, identiques à votre fiche Google Business Profile</li>
+              <li>Écrire le JSON-LD : une propriété par information vérifiable, des URL absolues, une description factuelle, pas de superlatif</li>
+              <li>Intégrer le code : dans le head ou le body de la page concernée, via votre CMS, votre framework ou un fichier HTML statique</li>
+              <li>Tester puis suivre : test des résultats enrichis, Schema Markup Validator, rapport Search Console à 28 jours, puis mise à jour à chaque changement</li>
+            </ul>
+
+            <p>
+              L’erreur la plus fréquente consiste à sauter l’étape 2 et à baliser de mémoire : c’est ainsi qu’apparaissent les incohérences entre site, fiche Google et annuaires que les IA détectent et qui font baisser la confiance.
+            </p>
+
+            <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
+              Les données structurées suffisent-elles pour être cité par les IA ?
+            </h2>
+
+            <p>
+              Non, et il faut le dire clairement. <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google indique que les données structurées ne sont pas une obligation pour la recherche optimisée par l’IA générative, qu’aucun balisage schema.org spécial n’est nécessaire, et que leur usage reste recommandé dans la stratégie SEO globale</a>. Le balisage est un socle, pas un déclencheur.
+            </p>
+
+            <p>
+              Les moteurs IA s’appuient sur des pages accessibles à leurs robots, des réponses directes dans le texte visible et des sources tierces qui confirment ce que votre site affirme. Notre article sur <Link href="/blog/sources-citees-ia-site-ne-suffit-pas" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">les sources citées par les IA</Link> montre pourquoi un site seul ne suffit pas, et celui sur <Link href="/blog/etre-cite-par-chatgpt-devenir-source" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">être cité par ChatGPT</Link> détaille l’ordre des priorités.
+            </p>
+
+            <p>
+              Le balisage Schema.org intervient au bon moment dans cet ensemble : il rend l’extraction fiable une fois que le contenu existe. Un fichier <Link href="/blog/llms-txt-guide-pratique" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">llms.txt</Link> peut compléter la description du site, et nos conseils pour <Link href="/blog/etre-visible-google-ai-overviews" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">être visible dans les Aperçus IA de Google</Link> reprennent cette logique de clarté d’abord.
+            </p>
+
+            <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
+              <li>Priorité 1 : pages accessibles aux robots des moteurs IA et contenu qui répond à la question posée</li>
+              <li>Priorité 2 : informations identiques sur le site, la fiche Google, les annuaires et les réseaux</li>
+              <li>Priorité 3 : balisage Schema.org exact pour rendre ces informations extractibles sans erreur</li>
+              <li>Priorité 4 : mentions et avis sur des sources tierces que les IA consultent</li>
             </ul>
 
             {/* Section 8 */}
@@ -961,6 +1245,40 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
 </html>`}</code></pre>
             </div>
 
+            <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
+              Scénario illustratif : un hôtel indépendant corrige son balisage en six semaines
+            </h2>
+
+            <p>
+              Ce scénario est illustratif : il décrit une mise en place type, pas un résultat garanti. Un hôtel de 32 chambres en bord de mer a un site WordPress avec un balisage Hotel généré par une extension, mais incomplet, et une fiche Google dont les horaires de réception diffèrent du site.
+            </p>
+
+            <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
+              <li>Semaine 1 : inventaire avec un crawler et la Search Console. Le balisage Hotel est présent sur toutes les pages à l’identique, sans geo ni amenityFeature, avec une note aggregateRating sans avis sur le site.</li>
+              <li>Semaine 2 : alignement des informations. Horaires, téléphone et nom de l’établissement sont harmonisés entre le site, la fiche Google et les deux annuaires qui citent l’hôtel.</li>
+              <li>Semaines 3 et 4 : réécriture du balisage. Un Hotel complet sur l’accueil, un BreadcrumbList sur chaque page, un FAQPage sur la page pratique dont les questions sont visibles, suppression de la note non justifiée.</li>
+              <li>Semaine 5 : validation page par page, puis demande d’indexation des pages modifiées et suivi du rapport sur les résultats enrichis.</li>
+              <li>Semaine 6 : bilan. Le rapport Search Console ne signale plus d’erreur, les impressions des pages modifiées progressent légèrement, et l’hôtel est cité avec les bons horaires dans deux des huit questions suivies sur ChatGPT, contre zéro au départ.</li>
+            </ul>
+
+            <p>
+              La leçon du scénario : les gains visibles viennent de la cohérence retrouvée entre le balisage, la page et les sources externes, pas du balisage seul. Les positions Google n’ont pas bougé de façon mesurable en six semaines, ce qui est normal pour une action de ce type.
+            </p>
+
+            <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
+              Ce qu’il faut retenir
+            </h2>
+
+            <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
+              <li>Schema.org est un vocabulaire partagé, maintenu par une communauté fondée par les grands moteurs ; JSON-LD est le format recommandé par Google</li>
+              <li>Choisissez le type le plus précis qui reste exact : Hotel, Restaurant, LocalBusiness, ProfessionalService ou Organization pour la fiche d’identité</li>
+              <li>Les résultats enrichis FAQ et HowTo ont disparu pour la plupart des sites en 2023 : balisez pour la structure, pas pour l’affichage</li>
+              <li>Ne balisez que ce qui est visible et vrai : contenu caché, faux avis et types trompeurs exposent à une action manuelle</li>
+              <li>Auditez le site entier avec la Search Console et un crawler, puis corrigez page par page avec les validateurs</li>
+              <li>Pour les IA, le balisage est un socle : accessibilité, réponses directes, cohérence des informations et sources tierces comptent au moins autant</li>
+              <li>Mesurez sur 28 jours avec l’apparence dans les résultats de recherche et un jeu de questions fixe posé aux IA</li>
+            </ul>
+
             {/* Conclusion */}
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
               Conclusion : le balisage structuré est la fondation du
@@ -969,12 +1287,13 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
 
             <p>
               Le balisage Schema.org n'est pas un détail
-              technique. C'est la fondation sur laquelle repose toute
-              votre stratégie GEO. Sans données
+              technique. C'est la fondation sur laquelle repose
+              votre stratégie GEO, avec des pages qui répondent
+              directement et des sources externes cohérentes. Sans données
               structurées, les moteurs IA doivent deviner qui vous
-              êtes et ce que vous proposez. Avec un balisage complet
-              et bien implémenté, vous leur fournissez une
-              fiche d'identité claire et fiable qui maximise
+              êtes et ce que vous proposez. Avec un balisage complet,
+              exact et bien implémenté, vous leur fournissez une
+              fiche d'identité claire et fiable qui augmente
               vos chances d'être recommandé.
             </p>
 
@@ -1000,11 +1319,73 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
               une question que pourrait poser un utilisateur à une
               IA.
             </p>
+
+            <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
+              FAQ : Schema.org, SEO et GEO
+            </h2>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Qu’est-ce que Schema.org et pourquoi l’utiliser ?
+            </h3>
+
+            <p>
+              Schema.org est un vocabulaire partagé de données structurées, créé par les grands moteurs de recherche, qui décrit le contenu d’une page dans un format lisible par les machines : entreprise, produit, article, FAQ, événement. On l’utilise pour que Google comprenne la page sans ambiguïté, affiche des résultats enrichis quand il le décide, et pour fournir aux moteurs IA des informations factuelles et cohérentes sur l’entreprise.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Le balisage Schema.org améliore-t-il directement le classement Google ?
+            </h3>
+
+            <p>
+              Non. Google indique que les données structurées rendent une page éligible aux résultats enrichis, sans garantir leur affichage ni améliorer le classement en soi. Le gain vient de la compréhension de la page, d’un affichage plus visible quand un résultat enrichi est accordé, et de la cohérence des informations que Google et les IA retrouvent partout.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Schema.org est-il obligatoire pour apparaître dans ChatGPT ou les Aperçus IA ?
+            </h3>
+
+            <p>
+              Non. Google précise qu’aucun balisage spécial n’est nécessaire pour ses fonctionnalités d’IA générative, tout en recommandant les données structurées dans une stratégie SEO globale. Pour les moteurs IA, le balisage reste un signal de clarté parmi d’autres : un contenu qui répond directement, des informations identiques sur toutes les sources et des mentions sur des sites tiers pèsent au moins autant.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Quel format choisir : JSON-LD, microdonnées ou RDFa ?
+            </h3>
+
+            <p>
+              Les trois formats sont acceptés par Google, mais JSON-LD est recommandé parce qu’il se place dans une balise script indépendante du HTML visible, se génère facilement depuis un CMS ou un framework et se maintient à grande échelle sans toucher au gabarit des pages. Choisissez JSON-LD sauf si votre outil ne produit que des microdonnées.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Faut-il encore baliser une FAQ en FAQPage ?
+            </h3>
+
+            <p>
+              Oui si la FAQ est réellement présente sur la page et utile aux lecteurs, mais sans attendre de résultat enrichi : Google ne les affiche plus que pour des sites gouvernementaux et de santé reconnus. Le balisage garde un intérêt de structuration pour les moteurs et les outils IA qui lisent le JSON-LD, à condition que les réponses soient courtes et factuelles.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Comment vérifier le balisage Schema.org de tout un site, pas seulement d’une page ?
+            </h3>
+
+            <p>
+              Utilisez le rapport sur les résultats enrichis de la Search Console, qui liste les pages valides, avec avertissements ou en erreur pour chaque type détecté, puis un crawler comme Screaming Frog, qui extrait et valide le JSON-LD de toutes les URL en une passe. Le test des résultats enrichis et le Schema Markup Validator servent ensuite à corriger page par page.
+            </p>
+
+            <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
+              Que faire si le balisage est correct mais que rien ne change dans les résultats ?
+            </h3>
+
+            <p>
+              Vérifiez d’abord que le contenu balisé est bien visible sur la page et cohérent avec votre fiche Google Business Profile et vos autres profils. Attendez une réindexation, suivez l’apparence dans les résultats de recherche dans la Search Console, puis travaillez les autres leviers : réponses directes dans le texte, avis, sources tierces qui citent l’entreprise.
+            </p>
           </div>
 
           <RelatedPosts
             currentSlug="schema-org-guide-complet-geo"
             explicitSlugs={[
+              "tester-balisage-schema-org-validateur",
+              "schema-org-organization-baliser-entreprise",
               "llms-txt-guide-pratique",
               "sources-citees-ia-site-ne-suffit-pas",
               "audit-seo-geo-visibilite-ia",
