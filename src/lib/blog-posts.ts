@@ -689,7 +689,7 @@ const newArticles: Record<string, BlogArticle> = {
           {
             title: "Déployer un balisage Schema.org adapté",
             paragraphs: [
-              "Le balisage Schema.org en JSON-LD transmet aux IA des données structurées : nom, adresse, téléphone, horaires, zone desservie, gamme de prix, note moyenne. Choisissez le type qui correspond à votre activité (LocalBusiness ou un sous-type précis). C'est souvent l'action au meilleur rapport entre effort et résultat.",
+              "Le balisage Schema.org en JSON-LD transmet aux IA des données structurées : nom, adresse, téléphone, horaires, zone desservie, gamme de prix, note moyenne. Choisissez le type qui correspond à votre activité (LocalBusiness ou un sous-type précis). C'est souvent l'action au meilleur rapport entre effort et résultat. Notre [guide complet Schema.org pour le GEO](/blog/schema-org-guide-complet-geo) donne un exemple de code prêt à adapter pour un hôtel, un restaurant, un commerce et un cabinet.",
             ],
           },
           {
@@ -897,7 +897,7 @@ const newArticles: Record<string, BlogArticle> = {
           {
             title: "2. Déployer les données structurées Schema.org",
             paragraphs: [
-              "Les balises Schema.org, comme Organization, LocalBusiness, FAQPage ou Service, aident Google, et donc Gemini, à comprendre précisément votre activité, vos services et votre zone d'intervention.",
+              "Les balises Schema.org, comme Organization, LocalBusiness, FAQPage ou Service, aident Google, et donc Gemini, à comprendre précisément votre activité, vos services et votre zone d'intervention. Pour choisir le bon type et éviter les erreurs qui annulent l’effet du balisage, suivez notre [guide complet Schema.org pour le GEO](/blog/schema-org-guide-complet-geo).",
             ],
           },
           {
