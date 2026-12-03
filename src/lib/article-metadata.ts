@@ -62,6 +62,8 @@ const mentionUrls = {
   "llms.txt": "https://llmstxt.org",
   marketplaces: "https://en.wikipedia.org/wiki/Online_marketplace",
   OTA: "https://en.wikipedia.org/wiki/Online_travel_agency",
+  WhatsApp: "https://www.whatsapp.com",
+  Meta: "https://www.meta.com",
 } as const;
 
 function buildMentions(names: Array<keyof typeof mentionUrls>): ArticleMention[] {
@@ -73,6 +75,15 @@ function buildMentions(names: Array<keyof typeof mentionUrls>): ArticleMention[]
 }
 
 export const articleMetadataBySlug: Record<string, ArticleSchemaEnhancement> = {
+  "agent-ia-whatsapp-business-pme": {
+    about: {
+      "@type": "Thing",
+      name: "Agent IA sur WhatsApp Business pour PME",
+      description:
+        "Ce qu’est un agent IA sur WhatsApp Business et ce que fait Meta Business Agent dans l’application WhatsApp Business : réponses aux questions fréquentes, recommandations de produits, prise de rendez-vous, qualification des demandes, transfert à une personne ; coût d’après la documentation Meta (agent gratuit au lancement puis abonnement, 1 000 messages de service gratuits par mois sur WhatsApp Business Platform, messages de l’agent facturés au token) ; limites pour une PME (disponibilité par marché, pas d’action dans les outils, maîtrise des réponses, canal unique) ; comparaison avec un agent IA sur mesure connecté à WhatsApp Business Platform ; règles en France (CNIL sur les agents conversationnels, transparence du règlement européen sur l’IA, droit de la consommation selon France Num) ; méthode en six étapes et scénario illustratif sur six semaines.",
+    },
+    mentions: buildMentions(["WhatsApp", "Meta", "OpenAI", "ChatGPT", "Anthropic", "Claude", "Mistral AI"]),
+  },
   "agent-ia-recrutement-pme-trier-candidatures": {
     about: {
       "@type": "Thing",
