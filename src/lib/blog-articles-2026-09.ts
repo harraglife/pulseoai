@@ -8178,6 +8178,230 @@ const agentIaRecrutement: ArticleWithTables = {
   ],
 };
 
+const agentIaWhatsapp: ArticleWithTables = {
+  slug: "agent-ia-whatsapp-business-pme",
+  title: "Agent IA WhatsApp Business : ce que Meta propose aux PME",
+  seoTitle: "Agent IA sur WhatsApp Business pour PME : guide 2026",
+  description:
+    "Meta Business Agent, l’agent IA de WhatsApp Business : fonctions, coût, limites, règles RGPD et AI Act, et quand préférer un agent sur mesure.",
+  date: "3 décembre 2026",
+  dateModified: "3 décembre 2026",
+  readingTime: "10 min",
+  category: "Agents IA",
+  articleSection: "Agents IA",
+  keywords: [
+    "agent IA WhatsApp",
+    "agent IA WhatsApp Business",
+    "Meta Business Agent",
+    "WhatsApp Business IA",
+    "chatbot WhatsApp PME",
+    "répondre automatiquement sur WhatsApp",
+    "WhatsApp Business Platform tarifs",
+    "agent IA PME",
+    "automatiser WhatsApp",
+    "service client WhatsApp IA",
+  ],
+  intro:
+    "Pour beaucoup de commerces, d’artisans et de petites entreprises, WhatsApp est devenu le premier canal de contact avec les clients, avant le téléphone et l’e-mail. Meta y a ajouté un agent IA, Meta Business Agent, qui répond à votre place depuis l’application WhatsApp Business. Cet article explique ce qu’il fait, ce qu’il coûte, ce qu’il ne fait pas, et quand un agent IA sur mesure devient préférable.",
+  quickAnswer: {
+    question: "Qu’est-ce qu’un agent IA WhatsApp Business ?",
+    answer:
+      "Un agent IA WhatsApp Business est un programme qui lit les messages reçus sur le numéro WhatsApp de l’entreprise et y répond automatiquement : horaires, prix, disponibilités, prise de rendez-vous, recommandation de produits. Meta propose le sien, Meta Business Agent, configurable sans code dans l’application WhatsApp Business et entraîné sur vos anciennes discussions, votre site et votre catalogue. Un agent sur mesure, connecté par l’API WhatsApp Business Platform, va plus loin en agissant dans vos outils : agenda, devis, logiciel de caisse ou CRM.",
+  },
+  contextualLinks: [
+    { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "un agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
+    { label: "un agent IA pour le service client", href: "/blog/agent-ia-service-client-pme" },
+    { label: "la différence entre agent IA et chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
+    { label: "les obligations RGPD et AI Act d’un agent IA", href: "/blog/agent-ia-rgpd-ai-act-pme" },
+    { label: "le coût d’un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
+  ],
+  bodyCta: {
+    intro: "Vos clients vous écrivent sur WhatsApp et vous répondez le soir, entre deux chantiers ou deux services ?",
+    linkLabel: "Demandez un diagnostic de vos conversations clients",
+    href: "/contact",
+    outro: ", on regarde ce qu’un agent IA peut reprendre sur WhatsApp et ce qui doit rester entre vos mains.",
+  },
+  relatedSlugs: [
+    "agent-ia-sur-mesure-pme",
+    "agent-ia-service-client-pme",
+    "agent-ia-vs-chatbot-difference-pme",
+    "agent-ia-rgpd-ai-act-pme",
+    "combien-coute-agent-ia-pme",
+  ],
+  faqTitle: "FAQ : agent IA et WhatsApp Business",
+  faqItems: [
+    {
+      question: "Meta Business Agent est-il disponible en France ?",
+      answer:
+        "Meta indique que son agent est disponible pour les entreprises éligibles sur certains marchés et que de nouveaux marchés arrivent. Vérifiez dans l’application WhatsApp Business, menu Outils, si l’option vous est proposée. Si ce n’est pas le cas, un agent IA tiers connecté à WhatsApp Business Platform reste possible dès maintenant.",
+    },
+    {
+      question: "Un agent IA sur WhatsApp peut-il prendre des rendez-vous ?",
+      answer:
+        "Oui. Meta Business Agent prend des rendez-vous et qualifie les prospects à partir des informations que vous lui donnez. Un agent sur mesure va plus loin : il consulte votre agenda réel, pose le créneau, envoie la confirmation et le rappel, et prévient l’équipe en cas d’annulation.",
+    },
+    {
+      question: "Faut-il prévenir les clients qu’ils parlent à une IA ?",
+      answer:
+        "Oui. Le règlement européen sur l’IA impose d’informer une personne qu’elle interagit avec une machine, et les règles de transparence s’appliquent depuis août 2026. Une phrase en début de conversation suffit, avec la possibilité de demander une personne à tout moment.",
+    },
+    {
+      question: "Un agent IA WhatsApp remplace-t-il le téléphone ?",
+      answer:
+        "Non, il le complète. Les clients qui écrivent sur WhatsApp obtiennent une réponse immédiate, ce qui réduit les appels pour des questions simples. Les demandes complexes, les réclamations et les négociations restent mieux traitées par une personne, et l’agent doit savoir transférer.",
+    },
+    {
+      question: "Quelle différence entre l’application WhatsApp Business et WhatsApp Business Platform ?",
+      answer:
+        "L’application est gratuite et conçue pour une petite équipe qui répond depuis un téléphone ; c’est là que Meta propose son agent sans code. La Platform est l’API de WhatsApp, facturée par message, qui permet de connecter un agent IA sur mesure, un CRM ou un logiciel métier et de gérer de gros volumes.",
+    },
+  ],
+  sections: [
+    {
+      title: "Qu’est-ce qu’un agent IA sur WhatsApp Business ?",
+      paragraphs: [
+        "Un agent IA sur WhatsApp Business est un programme qui lit chaque message reçu sur le numéro de l’entreprise, comprend la demande et répond en langage naturel, à toute heure. Il connaît vos horaires, vos tarifs, vos produits et vos conditions, parce que vous les lui avez donnés.",
+        "Il se distingue du chatbot à boutons que l’on trouvait sur les messageries jusqu’ici. Il n’oblige pas le client à choisir une option dans un menu, il comprend une phrase écrite vite depuis un téléphone, fautes comprises. Notre article sur [la différence entre agent IA et chatbot](/blog/agent-ia-vs-chatbot-difference-pme) détaille cette frontière.",
+        "Deux familles existent. La première est l’agent intégré par Meta dans l’application WhatsApp Business, Meta Business Agent, que l’on active sans code. La seconde est l’agent sur mesure, construit par un prestataire et connecté par l’API WhatsApp Business Platform, qui agit dans vos outils.",
+      ],
+    },
+    {
+      title: "Que fait Meta Business Agent dans l’application WhatsApp Business ?",
+      paragraphs: [
+        "Meta a présenté son agent lors de sa conférence Conversations 2026. [D’après l’annonce officielle, plus d’un million d’entreprises utilisent déjà Meta Business Agent sur WhatsApp et Messenger, et plus d’un milliard de fils de discussion actifs impliquent des entreprises chaque jour sur WhatsApp, Messenger et Instagram](https://www.whatsappbusiness.com/fr/blog/introducing-meta-business-agent-ai/).",
+        "[La même annonce liste ce que fait l’agent : répondre aux questions propres à l’entreprise, recommander des produits à partir du catalogue, prendre rendez-vous, qualifier les prospects entrants, et laisser l’entreprise décider quand un membre de l’équipe intervient](https://www.whatsappbusiness.com/fr/blog/introducing-meta-business-agent-ai/). Meta y annonce aussi un briefing matinal qui résume les conversations de la nuit.",
+        "[Sur sa page produit, Meta précise que l’agent apprend de la Page Facebook, des anciennes discussions et du site web de l’entreprise, qu’on peut importer un catalogue ou une liste de prix, choisir à qui il répond, et signaler les sujets à transférer à une personne](https://www.whatsappbusiness.com/fr/products/business-app-ai-agent/).",
+        "La configuration se fait dans l’application WhatsApp Business, en trois étapes : activer l’agent, le laisser apprendre de vos discussions et de votre site, le tester puis l’activer. Aucun développeur n’est nécessaire, ce qui en fait la porte d’entrée la plus simple vers un agent IA pour un commerce ou un artisan.",
+      ],
+      bullets: [
+        "Réponses aux questions fréquentes : horaires, adresse, délais, tarifs, conditions",
+        "Recommandations de produits à partir du catalogue importé",
+        "Prise de rendez-vous et qualification des demandes entrantes",
+        "Choix des contacts auxquels l’agent répond : tout le monde, nouveaux clients, clients venus des publicités",
+        "Transfert à une personne sur les sujets que vous signalez, avec apprentissage de vos réponses",
+      ],
+    },
+    {
+      title: "Combien coûte un agent IA sur WhatsApp Business ?",
+      paragraphs: [
+        "Deux niveaux de coût existent : l’agent lui-même et les messages WhatsApp. [Meta indique que l’on peut commencer à utiliser Business Agent gratuitement et que l’accès passera dans les mois à venir par des offres d’abonnement payantes, avec des options pour les entreprises de toutes tailles](https://www.whatsappbusiness.com/fr/blog/introducing-meta-business-agent-ai/).",
+        "Sur la Platform, c’est-à-dire l’API utilisée par les agents tiers et les gros volumes, Meta facture par message distribué. [Sa documentation tarifaire précise que Meta ne facture que les messages envoyés par l’entreprise, jamais ceux des utilisateurs, et que chaque numéro professionnel dispose depuis le 1er octobre 2026 de 1 000 messages de service gratuits par mois](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).",
+        "Les messages produits par l’agent de Meta ont leur propre catégorie. [D’après la même documentation, un message Meta Business Agent est facturé au token, à un tarif mondial de 2 dollars par million de tokens, et un message consomme généralement entre 20 000 et 25 000 tokens, soit environ 4 à 5 cents par message](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).",
+        "Pour un agent sur mesure, il faut ajouter la conception, la connexion à vos outils et le suivi, facturés par le prestataire. Notre guide sur [le coût d’un agent IA pour une PME](/blog/combien-coute-agent-ia-pme) détaille ces postes. Pulseo AI ne publie pas de grille tarifaire : chaque agent dépend des outils à connecter.",
+      ],
+      table: {
+        caption: "Repères de coût d’un agent IA sur WhatsApp, d’après la documentation Meta citée ci-dessus. Hors coût du prestataire pour un agent sur mesure.",
+        headers: ["Poste", "Application WhatsApp Business avec Meta Business Agent", "WhatsApp Business Platform avec agent sur mesure"],
+        rows: [
+          ["Agent IA", "Gratuit au lancement, abonnement annoncé", "Conception et suivi par le prestataire, modèle IA à la consommation"],
+          ["Messages de réponse", "Inclus dans l’application", "1 000 messages de service gratuits par mois, puis facturation par message"],
+          ["Messages de l’agent Meta", "Sans objet", "Environ 4 à 5 cents par message, facturés au token"],
+          ["Messages sortants (rappels, relances)", "Manuels", "Modèles de messages utilitaires ou marketing, facturés selon le marché"],
+        ],
+      },
+    },
+    {
+      title: "Quelles sont les limites de l’agent IA de Meta pour une PME ?",
+      paragraphs: [
+        "La première limite est la disponibilité. [Meta indique que le service est disponible pour les entreprises éligibles sur certains marchés et que de nouveaux marchés seront bientôt accessibles](https://www.whatsappbusiness.com/fr/products/business-app-ai-agent/). Une PME française doit donc vérifier dans son application si l’option lui est proposée.",
+        "La deuxième limite est le périmètre d’action. L’agent de Meta répond, recommande et prend rendez-vous à partir des informations que vous lui donnez. Il ne consulte pas votre agenda en temps réel, ne crée pas un devis dans votre logiciel, ne vérifie pas un stock et n’écrit pas dans votre CRM.",
+        "La troisième limite est la maîtrise. L’agent apprend de vos discussions et de votre site, ce qui est pratique, mais il faut relire ce qu’il dit sur les prix, les délais et les garanties. Une réponse erronée envoyée depuis votre numéro engage votre entreprise, pas Meta.",
+        "La quatrième limite est le canal unique. Un client qui écrit sur WhatsApp, puis appelle, puis envoie un e-mail, n’est pas suivi d’un canal à l’autre. Un agent sur mesure relie ces canaux dans un même dossier client, comme nous le décrivons pour [un agent IA de service client](/blog/agent-ia-service-client-pme).",
+      ],
+    },
+    {
+      title: "Agent de Meta ou agent IA sur mesure : lequel choisir ?",
+      paragraphs: [
+        "Le bon choix dépend de ce que vos clients vous demandent sur WhatsApp. Si la majorité des messages portent sur des questions simples et des rendez-vous, l’agent de Meta, s’il est disponible pour votre compte, répond au besoin sans projet technique.",
+        "Si vos conversations déclenchent des actions, devis, réservation, suivi de commande, dépannage, relance de paiement, un [agent IA sur mesure pour PME](/blog/agent-ia-sur-mesure-pme) connecté à WhatsApp Business Platform est plus adapté. Il lit le message, agit dans vos outils, répond, et transfère à une personne quand il le faut.",
+        "Le tableau suivant compare les deux options sur les critères qui comptent pour un dirigeant de PME.",
+      ],
+      table: {
+        caption: "Comparaison de l’agent intégré de Meta et d’un agent IA sur mesure connecté à WhatsApp.",
+        headers: ["Critère", "Meta Business Agent (application)", "Agent IA sur mesure (Platform)"],
+        rows: [
+          ["Mise en place", "Quelques minutes, sans code", "Quelques semaines, avec un prestataire"],
+          ["Sources de connaissance", "Discussions, site, catalogue, instructions", "Vos documents, vos règles métier, vos bases de données"],
+          ["Actions dans vos outils", "Non", "Agenda, devis, caisse, CRM, logiciel métier"],
+          ["Autres canaux", "WhatsApp, Messenger, Instagram", "WhatsApp, téléphone, e-mail, site, selon le projet"],
+          ["Transfert à l’équipe", "Sujets signalés, reprise manuelle", "Règles précises, résumé transmis, horaires"],
+          ["Hébergement des données", "Meta", "Choisi avec le prestataire, en Europe si vous l’exigez"],
+          ["Coût", "Gratuit au lancement, abonnement annoncé", "Conception, suivi, messages Platform"],
+        ],
+      },
+    },
+    {
+      title: "Quelles règles s’appliquent à un agent IA sur WhatsApp en France ?",
+      paragraphs: [
+        "Trois textes encadrent un agent IA qui parle à vos clients : le RGPD tel que la CNIL l’applique aux agents conversationnels, le règlement européen sur l’IA, et le droit de la consommation. Aucun n’interdit l’agent ; tous imposent la façon de s’en servir.",
+      ],
+      subsections: [
+        {
+          title: "Le RGPD et la CNIL : données, durée et décisions",
+          paragraphs: [
+            "[La CNIL rappelle qu’un agent conversationnel traite souvent des données personnelles, ne serait-ce que pour conserver une trace de la conversation, et qu’il faut distinguer les données à effacer dès la fin de l’échange de celles que l’entreprise peut légitimement garder plus longtemps, par exemple pour une réclamation](https://www.cnil.fr/fr/chatbots-les-conseils-de-la-cnil-pour-respecter-les-droits-des-personnes).",
+            "[La même page précise qu’une conversation avec un agent ne peut conduire à elle seule à une décision importante pour la personne, comme un refus ou un tarif plus élevé, sauf à prévoir une intervention humaine significative](https://www.cnil.fr/fr/chatbots-les-conseils-de-la-cnil-pour-respecter-les-droits-des-personnes). Un agent WhatsApp qui qualifie une demande prépare donc la décision, il ne la prend pas.",
+            "Notre article sur [les obligations RGPD et AI Act d’un agent IA](/blog/agent-ia-rgpd-ai-act-pme) donne la liste des documents à préparer : registre, information des clients, contrat avec le prestataire, durée de conservation.",
+          ],
+        },
+        {
+          title: "L’AI Act : dire que c’est une IA",
+          paragraphs: [
+            "[La Commission européenne indique que, lors de l’utilisation de systèmes d’IA tels que les chatbots, les humains doivent être informés qu’ils interagissent avec une machine, et que les règles de transparence du règlement sur l’IA entrent en vigueur en août 2026](https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai).",
+            "Concrètement, la première réponse de votre agent WhatsApp annonce qu’un assistant automatique répond et qu’une personne peut prendre le relais sur demande. C’est aussi ce que les clients préfèrent : ils acceptent une réponse immédiate d’une IA, pas une IA qui se fait passer pour vous.",
+          ],
+        },
+        {
+          title: "Le droit de la consommation : ce que l’agent promet vous engage",
+          paragraphs: [
+            "[France Num rappelle que l’usage de l’IA par un commerçant ou un artisan doit respecter le RGPD, le règlement européen sur l’IA et les règles du droit de la consommation et de la responsabilité contractuelle, et conseille d’informer clairement les clients sur la façon dont leurs données sont traitées](https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/regles-juridiques-ia-commercants-artisans).",
+            "Un prix, un délai ou une garantie annoncés par l’agent sur WhatsApp valent engagement de votre part. Limitez l’agent aux informations vérifiées et faites-le transférer dès qu’une demande sort du cadre.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Comment mettre en place un agent IA WhatsApp dans une PME ?",
+      paragraphs: [
+        "Que vous choisissiez l’agent de Meta ou un agent sur mesure, la méthode est la même et tient en six étapes. Elle part de vos conversations réelles, pas d’une liste de fonctionnalités.",
+      ],
+      bullets: [
+        "Relire un mois de conversations WhatsApp et classer les demandes : questions simples, rendez-vous, devis, réclamations, hors sujet",
+        "Écrire les réponses de référence sur les dix demandes les plus fréquentes, avec les prix et délais vérifiés",
+        "Fixer les règles de transfert : sujets, horaires, mots qui déclenchent une reprise humaine",
+        "Rédiger le message d’annonce de l’IA et l’information sur les données, puis fixer la durée de conservation",
+        "Tester deux semaines avec relecture de chaque réponse, corriger, puis passer à une relecture par échantillon",
+        "Mesurer chaque mois le délai de première réponse, la part de conversations transférées et les erreurs relevées",
+      ],
+    },
+    {
+      title: "Scénario illustratif : un salon de coiffure et un plombier en six semaines",
+      paragraphs: [
+        "Ce scénario est illustratif : il décrit une mise en place type, pas un résultat garanti. Deux entreprises activent un agent IA sur WhatsApp. Un salon de coiffure de quatre personnes reçoit surtout des demandes de créneau. Un plombier indépendant reçoit des photos de fuites et des demandes de devis.",
+        "Semaines 1 et 2 : cadrage. Le salon active l’agent de Meta, importe sa grille de prix et ses horaires, et rédige l’annonce de l’IA. Le plombier choisit un agent sur mesure connecté à WhatsApp Business Platform, à son agenda et à son logiciel de devis, avec un prestataire.",
+        "Semaines 3 et 4 : rodage. Au salon, l’agent répond aux questions d’horaires et de tarifs et propose des créneaux ; la gérante relit chaque réponse la première semaine et corrige deux prix. Chez le plombier, l’agent demande la photo, l’adresse et l’urgence, pose un créneau de visite et prépare un brouillon de devis que l’artisan valide.",
+        "Semaines 5 et 6 : exploitation. Le salon constate que la plupart des demandes de créneau sont traitées sans intervention, mais que les demandes de couleur complexes passent toujours par une personne. Le plombier répond aux urgences en quelques minutes au lieu de le faire le soir, et les devis partent le jour même.",
+        "Bilan à six semaines : les deux entreprises ont réduit le temps passé à répondre, sans augmentation visible du nombre de clients. L’agent a absorbé les demandes simples ; les ventes supplémentaires dépendent toujours de la qualité du service rendu ensuite.",
+      ],
+    },
+    {
+      title: "Ce qu’il faut retenir",
+      paragraphs: [
+        "WhatsApp est devenu un canal commercial à part entière, et l’agent IA y répond à un vrai problème : le délai de réponse. Voici l’essentiel.",
+      ],
+      bullets: [
+        "Meta Business Agent répond, recommande et prend rendez-vous depuis l’application WhatsApp Business, sans code, sur les marchés où il est disponible",
+        "Il est gratuit au lancement, avec un abonnement annoncé ; sur la Platform, les messages sont facturés à l’unité après 1 000 messages de service gratuits par mois",
+        "Il n’agit pas dans vos outils : un agent sur mesure est nécessaire pour les devis, l’agenda réel, le stock ou le CRM",
+        "Annoncez l’IA dès le premier message, limitez les données conservées et gardez une personne pour toute décision importante",
+        "Partez de vos conversations réelles, testez deux semaines avec relecture, puis mesurez le délai de réponse et les transferts",
+        "[Nos agents IA pour PME](/agents-ia) se connectent à WhatsApp, au téléphone et à l’e-mail, avec des règles de transfert écrites avec vous",
+      ],
+    },
+  ],
+};
+
 export const septemberArticles: Record<string, BlogArticle> = {
   [suivreVisibilite.slug]: suivreVisibilite,
   [agentIaSurMesure.slug]: agentIaSurMesure,
@@ -8211,6 +8435,7 @@ export const septemberArticles: Record<string, BlogArticle> = {
   [etreCiteParChatgpt.slug]: etreCiteParChatgpt,
   [agentVocalTransfertHumain.slug]: agentVocalTransfertHumain,
   [agentIaRecrutement.slug]: agentIaRecrutement,
+  [agentIaWhatsapp.slug]: agentIaWhatsapp,
 };
 
 export const septemberPosts: BlogPostMeta[] = [
@@ -8501,5 +8726,14 @@ export const septemberPosts: BlogPostMeta[] = [
     date: agentIaRecrutement.date,
     readingTime: agentIaRecrutement.readingTime,
     category: agentIaRecrutement.category,
+  },
+  {
+    slug: agentIaWhatsapp.slug,
+    title: agentIaWhatsapp.title,
+    seoTitle: agentIaWhatsapp.seoTitle,
+    description: agentIaWhatsapp.description,
+    date: agentIaWhatsapp.date,
+    readingTime: agentIaWhatsapp.readingTime,
+    category: agentIaWhatsapp.category,
   },
 ];
