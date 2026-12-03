@@ -967,7 +967,7 @@ const agenceReferencementChatgpt: ArticleWithTables = {
           title: "Structurer son contenu pour être repris",
           paragraphs: [
             "Google indique qu’il [n’existe aucune exigence supplémentaire ni optimisation spéciale pour apparaître dans les AI Overviews ou l’AI Mode](https://developers.google.com/search/docs/appearance/ai-features) : les bonnes pratiques SEO restent la base.",
-            "Le travail consiste donc à répondre directement aux questions, à baliser les pages en Schema.org et à rendre les informations cohérentes partout. Notre guide pour [apparaître sur ChatGPT](/blog/referencement-chatgpt-apparaitre-ia) détaille ces cinq leviers, et notre article [comment se référencer sur ChatGPT](/blog/apparaitre-chatgpt-client-cherche-entreprise) explique ce qu’une agence doit vérifier en premier.",
+            "Le travail consiste donc à répondre directement aux questions, à baliser les pages en Schema.org et à rendre les informations cohérentes partout. Notre guide pour [apparaître sur ChatGPT](/blog/referencement-chatgpt-apparaitre-ia) détaille ces cinq leviers, et notre article [comment se référencer sur ChatGPT](/blog/apparaitre-chatgpt-client-cherche-entreprise) explique ce qu’une agence doit vérifier en premier. Pour contrôler vous-même le balisage livré, notre [guide Schema.org pour le GEO](/blog/schema-org-guide-complet-geo) liste les types utiles et les erreurs à éviter.",
           ],
         },
       ],
