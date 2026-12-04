@@ -54,7 +54,7 @@ const HOME_FAQ = [
   },
   {
     q: "Mes donn\u00e9es sont-elles en s\u00e9curit\u00e9 ?",
-    a: "L\u2019h\u00e9bergement d\u00e9pend du projet, mais vos donn\u00e9es restent sur des serveurs s\u00e9curis\u00e9s dont vous gardez le contr\u00f4le, au m\u00eame titre que nous. L\u2019agent travaille dans les outils de votre entreprise, avec les acc\u00e8s que vous lui donnez, et vous pouvez les retirer \u00e0 tout moment. Les actions sensibles passent par votre validation.",
+    a: "L\u2019h\u00e9bergement d\u00e9pend du projet, mais vos donn\u00e9es restent sur des serveurs s\u00e9curis\u00e9s dont vous gardez le contr\u00f4le. L\u2019agent travaille dans les outils de votre entreprise, avec les acc\u00e8s que vous lui donnez, et vous pouvez les retirer \u00e0 tout moment. Les actions sensibles passent par votre validation.",
   },
   {
     q: "Combien de temps faut-il pour mettre en place un agent ?",

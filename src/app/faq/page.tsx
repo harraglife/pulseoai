@@ -109,7 +109,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "Mes données restent-elles confidentielles avec un agent IA ?",
         answer:
-          "La confidentialité est traitée dès le début du projet, avant la construction de l’agent. L’hébergement dépend du projet, mais vos données restent sur des serveurs sécurisés dont vous gardez le contrôle, au même titre que nous. Selon l’agent, nous faisons appel aux services d’IA les plus adaptés à la tâche. Ce sont des offres pour les entreprises : vos données ne servent pas à entraîner leurs modèles.",
+          "La confidentialité est traitée dès le début du projet, avant la construction de l’agent. L’hébergement dépend du projet, mais vos données restent sur des serveurs sécurisés dont vous gardez le contrôle. Selon l’agent, nous faisons appel aux services d’IA les plus adaptés à la tâche. Ce sont des offres pour les entreprises : vos données ne servent pas à entraîner leurs modèles.",
       },
     ],
   },
