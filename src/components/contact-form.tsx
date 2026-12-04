@@ -29,9 +29,6 @@ export function ContactForm() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value.trim(),
       phone: (form.elements.namedItem("phone") as HTMLInputElement).value.trim(),
       hotel: (form.elements.namedItem("hotel") as HTMLInputElement).value.trim(),
-      website: (form.elements.namedItem("website") as HTMLInputElement).value.trim(),
-      city: (form.elements.namedItem("city") as HTMLInputElement).value.trim(),
-      sector: (form.elements.namedItem("sector") as HTMLSelectElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim(),
       // Piège à robots : vide pour un humain.
       company_website: (form.elements.namedItem("company_website") as HTMLInputElement).value,
@@ -84,11 +81,11 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:space-y-6 sm:p-10"
+      className="grid gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:grid-cols-2 sm:gap-6 sm:p-10"
     >
       {/* Error banner */}
       {status === "error" && errorMessage && (
-        <div className="flex items-start gap-3 rounded-lg bg-red-50 border border-red-200 p-4">
+        <div className="flex items-start gap-3 rounded-lg bg-red-50 border border-red-200 p-4 sm:col-span-2">
           <AlertCircle className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
           <p className="text-sm text-red-700">{errorMessage}</p>
         </div>
@@ -100,15 +97,16 @@ export function ContactForm() {
         <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* Nom */}
+      {/* Nom et prénom */}
       <div className="space-y-2">
         <Label htmlFor="name" className="text-navy">
-          Nom <span className="text-red-500">*</span>
+          Nom et prénom <span className="text-red-500">*</span>
         </Label>
         <Input
           id="name"
           name="name"
           required
+          autoComplete="name"
           placeholder="Jean Dupont"
           className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
@@ -124,7 +122,8 @@ export function ContactForm() {
           name="email"
           type="email"
           required
-          placeholder="jean@monhotel.fr"
+          autoComplete="email"
+          placeholder="jean@monentreprise.fr"
           className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
@@ -132,91 +131,43 @@ export function ContactForm() {
       {/* Téléphone */}
       <div className="space-y-2">
         <Label htmlFor="phone" className="text-navy">
-          T&eacute;l&eacute;phone
+          Téléphone
         </Label>
         <Input
           id="phone"
           name="phone"
           type="tel"
+          autoComplete="tel"
           placeholder="06 12 34 56 78"
           className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
-      {/* Nom de l'entreprise */}
+      {/* Entreprise */}
       <div className="space-y-2">
         <Label htmlFor="hotel" className="text-navy">
-          Nom de l&apos;entreprise <span className="text-red-500">*</span>
+          Entreprise <span className="text-red-500">*</span>
         </Label>
         <Input
           id="hotel"
           name="hotel"
           required
+          autoComplete="organization"
           placeholder="Mon entreprise"
           className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
-      {/* Site web */}
-      <div className="space-y-2">
-        <Label htmlFor="website" className="text-navy">
-          Site web
-        </Label>
-        <Input
-          id="website"
-          name="website"
-          type="url"
-          placeholder="www.monentreprise.fr"
-          className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
-        />
-      </div>
-
-      {/* Ville */}
-      <div className="space-y-2">
-        <Label htmlFor="city" className="text-navy">
-          Ville
-        </Label>
-        <Input
-          id="city"
-          name="city"
-          placeholder="Nantes"
-          className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
-        />
-      </div>
-
-      {/* Secteur d'activité */}
-      <div className="space-y-2">
-        <Label htmlFor="sector" className="text-navy">
-          Secteur d&apos;activit&eacute;
-        </Label>
-        <select
-          id="sector"
-          name="sector"
-          className="w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background h-12 rounded-lg border-gray-200 focus:border-cyan focus:ring-cyan/30 focus:outline-none"
-          defaultValue=""
-        >
-          <option value="" disabled>
-            S&eacute;lectionnez votre secteur
-          </option>
-          <option value="hotellerie">H&ocirc;tellerie</option>
-          <option value="restauration">Restauration</option>
-          <option value="commerce">Commerce</option>
-          <option value="services-b2b">Services B2B</option>
-          <option value="tourisme-loisirs">Tourisme et loisirs</option>
-          <option value="autre">Autre</option>
-        </select>
-      </div>
-
-      {/* Message */}
-      <div className="space-y-2">
+      {/* Tâche à confier */}
+      <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="message" className="text-navy">
-          Message (optionnel)
+          Quelle tâche vous fait perdre le plus de temps aujourd’hui ?
         </Label>
         <Textarea
           id="message"
           name="message"
           rows={4}
-          placeholder="Pr&eacute;cisez vos attentes ou questions..."
+          placeholder="Les relances de devis, le tri des mails, la préparation des dossiers…"
           className="rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
@@ -225,7 +176,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full bg-cyan hover:bg-cyan-dark text-white font-semibold h-14 sm:h-12 rounded-full text-base"
+        className="w-full bg-cyan hover:bg-cyan-dark text-white font-semibold h-14 sm:h-12 rounded-full text-base sm:col-span-2"
       >
         {status === "submitting" ? (
           <>

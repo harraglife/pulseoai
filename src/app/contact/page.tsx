@@ -30,7 +30,7 @@ const ETAPES = [
   "Vous nous décrivez la tâche",
   "On cadre le projet",
   "Nous construisons et livrons l'agent (environ un mois)",
-  "Nous restons en maintenance, dans l'abonnement mensuel",
+  "Nous restons là : l’abonnement mensuel couvre la maintenance et les mises à jour",
 ];
 
 const jsonLd = {
