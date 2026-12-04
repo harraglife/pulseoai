@@ -41,6 +41,14 @@ export function OrganizationJsonLd() {
       longitude: ORG_LNG,
     },
     areaServed: ["Nantes", "Loire-Atlantique", "France", "Suisse"],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+    ],
     founder: [
       { "@type": "Person", name: "Romain Duclos", jobTitle: "Fondateur" },
       { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Co-fondateur" },

@@ -44,6 +44,7 @@ const ETAPES = [
 const contactPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
+  "@id": "https://www.pulseoai.fr/contact#page",
   name: "Parler de votre projet d'agent IA",
   url: "https://www.pulseoai.fr/contact",
   mainEntity: { "@id": "https://www.pulseoai.fr/#organization" },
