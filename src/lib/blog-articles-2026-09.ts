@@ -410,6 +410,9 @@ const agentIaSurMesure: ArticleWithTables = {
   seoTitle: "Agent IA sur mesure pour PME : exemples et mise en place",
   description:
     "Ce qu’un agent IA sur mesure fait concrètement dans une PME : relances, rendez-vous, prospection, reporting. Mise en place, outils connectés et facteurs de coût.",
+  // Description Google sous 160 caractères : spec Semchat du 4 décembre 2026. Le chapô visible garde le texte ci-dessus.
+  metaDescription:
+    "Agent IA sur mesure pour PME : relances, rendez-vous, prospection et reporting. Voyez ce qu’il fait concrètement et comment le mettre en place.",
   date: "12 septembre 2026",
   dateModified: "12 septembre 2026",
   readingTime: "10 min",

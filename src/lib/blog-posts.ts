@@ -267,6 +267,8 @@ const newArticles: Record<string, BlogArticle> = {
     "title": "Comment utiliser l’IA dans son entreprise : le guide concret pour dirigeants",
     "seoTitle": "Comment utiliser l’IA dans son entreprise · PulseoAI",
     "description": "Comment utiliser l’IA dans son entreprise concrètement : par où commencer, quelles tâches automatiser, quel budget et quels délais prévoir. Guide pour dirigeants de PME.",
+    // Description Google sous 160 caractères : spec Semchat du 4 décembre 2026. Le chapô visible garde le texte ci-dessus.
+    "metaDescription": "Utiliser l’IA dans son entreprise : par où commencer, quelles tâches confier à un agent et quel budget prévoir. Guide concret pour dirigeants de PME.",
     "date": "20 août 2026",
     "dateModified": "20 août 2026",
     "readingTime": "9 min",
@@ -436,6 +438,8 @@ const newArticles: Record<string, BlogArticle> = {
     "title": "Quels outils IA pour une PME : le guide pour choisir sans se tromper",
     "seoTitle": "Quels outils IA pour une PME · PulseoAI",
     "description": "Quels outils IA choisir pour une PME : les usages qui comptent vraiment, comment éviter d’empiler des abonnements inutiles, et ce qui fait réellement gagner du temps.",
+    // Description Google sous 160 caractères : spec Semchat du 4 décembre 2026. Le chapô visible garde le texte ci-dessus.
+    "metaDescription": "Quels outils IA pour une PME : choisir par usage, éviter les abonnements inutiles et garder ceux qui font vraiment gagner du temps. Guide pratique.",
     "date": "20 août 2026",
     "dateModified": "20 août 2026",
     "readingTime": "8 min",
