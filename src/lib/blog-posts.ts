@@ -12,6 +12,10 @@ export type BlogPostMeta = {
 
 export type BlogArticle = BlogPostMeta & {
   intro: string;
+  /** Description des balises meta, Open Graph, Twitter et JSON-LD, quand elle doit différer du chapô affiché sous le H1. */
+  metaDescription?: string;
+  /** Headline du JSON-LD BlogPosting, quand il doit différer du H1. */
+  schemaHeadline?: string;
   dateModified?: string;
   articleSection?: string;
   keywords?: string[];
@@ -2936,13 +2940,14 @@ export function buildBlogArticleMetadata(article: BlogArticle) {
   const seoTitle = (article.seoTitle ?? article.title)
     .replace(/\s*[·|]\s*PulseoAI\s*$/u, "")
     .trim();
+  const metaDescription = article.metaDescription ?? article.description;
 
   return {
     title: seoTitle,
-    description: article.description,
+    description: metaDescription,
     openGraph: {
       title: seoTitle,
-      description: article.description,
+      description: metaDescription,
       url: `https://www.pulseoai.fr/blog/${article.slug}`,
       type: "article",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: article.title }],
@@ -2950,7 +2955,7 @@ export function buildBlogArticleMetadata(article: BlogArticle) {
     twitter: {
       card: "summary_large_image",
       title: seoTitle,
-      description: article.description,
+      description: metaDescription,
       images: ["/og-image.png"],
     },
     keywords: article.keywords,

@@ -3219,9 +3219,13 @@ const visibiliteAiOverviews: ArticleWithTables = {
 const agentIaTelephonique: ArticleWithTables = {
   slug: "agent-ia-telephonique-pme",
   title: "Agent IA téléphonique : ce qu’il peut faire pour une PME",
-  seoTitle: "Agent vocal IA pour PME : usages, limites et règles en France",
+  // Titre et description Google : spec Semchat du 4 décembre 2026. La marque est ajoutée par le layout.
+  seoTitle: "Agent vocal IA pour PME : règles en France",
+  schemaHeadline: "Agent vocal IA pour PME : règles en France",
   description:
     "Ce qu’un agent IA téléphonique sait faire pour une PME, ses limites, les règles à respecter en France et comment le mettre en place.",
+  metaDescription:
+    "Ce qu’un agent vocal IA fait pour une PME, ses limites, les règles en France et comment le lancer. Décrivez votre tâche : réponse sous 48 h.",
   date: "13 octobre 2026",
   dateModified: "13 octobre 2026",
   readingTime: "10 min",

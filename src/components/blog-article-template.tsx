@@ -156,7 +156,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
   const blogPostingJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: article.title,
+    headline: article.schemaHeadline ?? article.title,
     datePublished: isoDate(article.date),
     dateModified: isoDate(article.dateModified ?? article.date),
     inLanguage: "fr-FR",
@@ -179,7 +179,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
       },
     },
     image: "https://www.pulseoai.fr/og-image.png",
-    description: article.description,
+    description: article.metaDescription ?? article.description,
     wordCount: estimatedWordCount,
     ...(articleSchemaEnhancements?.about ? { about: articleSchemaEnhancements.about } : {}),
     ...(articleSchemaEnhancements?.mentions ? { mentions: articleSchemaEnhancements.mentions } : {}),
