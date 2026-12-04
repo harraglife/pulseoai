@@ -2897,9 +2897,101 @@ const newArticles: Record<string, BlogArticle> = {
   },
 };
 
-export const featuredPrimary = blogPosts.find((post) => post.featured === "primary")!;
-export const featuredSecondary = blogPosts.filter((post) => post.featured === "secondary");
-export const gridPosts = blogPosts.filter((post) => !post.featured);
+/**
+ * Ordre de la page /blog, tâche Semchat du 4 décembre 2026 : les articles sur les
+ * agents IA d'abord (blocs A, B, C), puis les ressources visibilité Google et IA (bloc D).
+ * Un slug introuvable fait échouer le build, pour ne jamais publier de lien cassé.
+ */
+const blogSectionPlan = [
+  {
+    id: "par-ou-commencer",
+    title: "Par où commencer",
+    mark: "commencer",
+    slugs: [
+      "agent-ia-sur-mesure-pme",
+      "agence-agents-ia-comment-choisir-prestataire",
+      "agent-ia-vs-chatbot-difference-pme",
+      "combien-coute-agent-ia-pme",
+    ],
+  },
+  {
+    id: "un-agent-par-fonction",
+    title: "Un agent par fonction",
+    mark: "fonction",
+    slugs: [
+      "agent-ia-prospection-commerciale-pme",
+      "agent-ia-service-client-pme",
+      "agent-ia-telephonique-pme",
+      "agent-vocal-ia-transfert-conseiller-humain-comparer",
+      "agent-ia-outlook-gestion-emails-pme",
+      "agent-ia-comptabilite-pme",
+      "agent-ia-recrutement-pme-trier-candidatures",
+      "agent-ia-artisan-devis-relances",
+    ],
+  },
+  {
+    id: "secteurs-cadre-et-budget",
+    title: "Secteurs, cadre et budget",
+    mark: "budget",
+    slugs: [
+      "agent-ia-restaurant-reservations-avis",
+      "agent-ia-agence-immobiliere-contacts-visites",
+      "agent-ia-rgpd-ai-act-pme",
+      "cout-integration-ia-pme-budget",
+      "agent-ia-whatsapp-business-pme",
+      "comment-utiliser-ia-entreprise",
+      "outils-ia-pme",
+      "dots-openai-agents-ia-pme",
+    ],
+  },
+  {
+    id: "ressources",
+    title: "Ressources : visibilité Google et IA",
+    mark: "Google et IA",
+    slugs: [
+      "referencement-chatgpt-apparaitre-ia",
+      "apparaitre-chatgpt-client-cherche-entreprise",
+      "google-ai-overviews-entreprises-comprendre",
+      "suivre-visibilite-chatgpt-ia",
+      "veille-seo-methode-outils",
+      "agence-referencement-chatgpt-comment-choisir",
+      "referencement-local-chatgpt-apparaitre-ville",
+      "suivre-visibilite-ai-mode-google",
+      "outil-geo-suite-seo-ou-plateforme-dediee",
+      "referencement-searchgpt-chatgpt-search",
+      "chatgpt-recommande-concurrent-pourquoi",
+      "etre-visible-google-ai-overviews",
+      "tester-balisage-schema-org-validateur",
+      "utiliser-chatgpt-pour-le-seo",
+      "consultant-geo-role-missions-choisir",
+      "serp-locale-definition-apparaitre",
+      "schema-org-organization-baliser-entreprise",
+      "etre-cite-par-chatgpt-devenir-source",
+      "comment-se-referencer-sur-gemini",
+      "comment-se-referencer-sur-perplexity",
+      "geo-2026-pourquoi-votre-entreprise-ne-peut-plus-ignorer-les-moteurs-ia",
+      "veille-concurrentielle-seo-ia-serp-locales",
+      "audit-seo-geo-visibilite-ia",
+      "seo-ia-ecommerce-recommandation-marketplace",
+      "schema-org-guide-complet-geo",
+      "sources-citees-ia-site-ne-suffit-pas",
+      "seo-classique-vs-geo-acquisition-client",
+      "llms-txt-guide-pratique",
+      "hotel-invisible-chatgpt",
+      "booking-vs-reservations-directes-geo",
+      "geo-local-guide-entreprises",
+    ],
+  },
+];
+
+export const blogSections = blogSectionPlan.map(({ slugs, ...section }) => ({
+  ...section,
+  posts: slugs.map((slug) => {
+    const post = blogPosts.find((item) => item.slug === slug);
+    if (!post) throw new Error(`Page /blog : article introuvable (${slug})`);
+    return post;
+  }),
+}));
 
 export const blogTopics = [
   {
