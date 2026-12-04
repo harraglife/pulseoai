@@ -54,7 +54,7 @@ const blogPostingJsonLd = {
   author: {
     "@type": "Person",
     name: "Romain Duclos",
-    jobTitle: "Fondateur & Expert GEO",
+    jobTitle: "Fondateur, stratégie",
     url: "https://www.pulseoai.fr/a-propos",
   },
   publisher: {
