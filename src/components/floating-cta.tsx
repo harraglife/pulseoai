@@ -19,7 +19,7 @@ export function FloatingCta({ agentSlugs }: { agentSlugs: string[] }) {
   const isAgent =
     pathname.startsWith("/agents-ia") || agentSlugs.some((slug) => pathname === `/blog/${slug}`);
   const href = isAgent ? "/agents-ia#cadrer" : "/contact";
-  const label = isAgent ? "Cadrer mon agent IA" : "Obtenir mon audit visibilité IA";
+  const label = isAgent ? "Cadrer mon agent IA" : "Parler de mon projet";
   const disabled = pathname.startsWith("/contact");
 
   useEffect(() => {

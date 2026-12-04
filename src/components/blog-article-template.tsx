@@ -453,7 +453,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             <Image
               sizes="(max-width: 767px) 200px, 420px"
               src="/illustrations/VHl73R9s.png"
-              alt="Mascotte lion qui invite à demander un audit"
+              alt="Mascotte lion qui invite à parler de votre projet"
               width={1536}
               height={1536}
               loading="lazy"
@@ -462,13 +462,13 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             {isAgentArticle ? (
               <>
                 <h2>Vous avez une tâche à confier à un agent IA ?</h2>
-                <p>Dites-moi ce qui vous prend du temps. Je vous réponds sous 24h.</p>
+                <p>Dites-nous ce qui vous prend du temps. Nous vous répondons sous 48 h maximum, souvent plus vite.</p>
               </>
             ) : (
               <>
-                <h2>Vous voulez savoir si votre entreprise est citée par les IA ?</h2>
+                <h2>Une tâche répétitive à confier à un agent IA ?</h2>
                 <p>
-                  Nous analysons votre visibilité sur Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews, puis nous vous montrons les requêtes, les concurrents et les sources qui comptent.
+                  Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
                 </p>
               </>
             )}
@@ -482,7 +482,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             {isAgentArticle ? (
               <Link href="/agents-ia">Découvrir nos agents IA</Link>
             ) : (
-              <Link href="/offre">Découvrir notre offre</Link>
+              <Link href="/agents-ia">Découvrir notre offre</Link>
             )}
             <span aria-hidden> · </span>
             <Link href={isAgentArticle ? "/agents-ia#cadrer" : "/contact"}>Nous contacter</Link>
@@ -505,9 +505,9 @@ function articleCta(article: BlogArticle) {
   }
   return {
     href: "/contact",
-    label: "Obtenir mon audit visibilité IA",
-    title: article.bodyCta?.intro ?? "Où en est votre entreprise sur ChatGPT, Gemini et Perplexity ?",
-    text: "On analyse votre visibilité dans les IA et on vous montre qui est cité à votre place.",
+    label: "Parler de mon projet",
+    title: "Une tâche répétitive à confier à un agent IA ?",
+    text: "Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.",
   };
 }
 

@@ -236,9 +236,7 @@ export default function LlmsTxtGuidePratique() {
                 comment être cité par ChatGPT
               </Link>
               {" et "}
-              <Link href="/offre" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                notre accompagnement SEO / GEO
-              </Link>
+              {"notre accompagnement SEO / GEO"}
               .
             </div>
 
@@ -982,7 +980,7 @@ export default function LlmsTxtGuidePratique() {
             </p>
 
             <p>
-              Les entreprises qui structurent leur information pour les LLM prennent de l’avance, à condition de structurer d’abord ce que les moteurs lisent vraiment. Créez votre llms.txt cette semaine, puis consacrez le reste de votre temps à vos pages, à votre balisage et aux sources qui parlent de vous. Notre <Link href="/offre" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">offre SEO / GEO</Link> couvre ces trois chantiers.
+              Les entreprises qui structurent leur information pour les LLM prennent de l’avance, à condition de structurer d’abord ce que les moteurs lisent vraiment. Créez votre llms.txt cette semaine, puis consacrez le reste de votre temps à vos pages, à votre balisage et aux sources qui parlent de vous. Notre offre SEO / GEO couvre ces trois chantiers.
             </p>
             <section className="ba-faq mt-10 sm:mt-12">
               <h2 className="text-[22px] font-semibold tracking-[-0.035em] text-navy sm:text-[24px]">
@@ -1044,31 +1042,29 @@ export default function LlmsTxtGuidePratique() {
             ]}
           />
 
-          {/* CTA : formulaire d'audit */}
+          {/* CTA : formulaire de contact */}
           <div className="ba-cta-form">
             <Image
               sizes="(max-width: 767px) 200px, 420px"
               src="/illustrations/VHl73R9s.png"
-              alt="Mascotte lion qui invite à demander un audit"
+              alt="Mascotte lion qui invite à parler de votre projet"
               width={1536}
               height={1536}
               loading="lazy"
               className="ba-lion"
             />
             <h2 className="text-[20px] sm:text-2xl font-bold">
-              Besoin d&apos;aide pour cr&eacute;er votre llms.txt ?
+              Une tâche répétitive à confier à un agent IA ?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-white/80">
-              Nos experts GEO r&eacute;digent et d&eacute;ploient votre fichier llms.txt, optimisent
-              votre balisage Schema.org et mettent en place une strat&eacute;gie compl&egrave;te
-              pour rendre votre entreprise visible sur ChatGPT, Gemini et Claude.
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48&nbsp;h maximum, souvent plus vite.
             </p>
             <div className="ba-form-wrap">
               <ContactForm />
             </div>
 
             <p className="ba-form-links">
-              <Link href="/contact">Demander un accompagnement</Link>
+              <Link href="/contact">Parler de mon projet</Link>
             </p>
           </div>
 

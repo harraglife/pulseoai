@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Mail, MapPin, ExternalLink, Clock, Phone } from "lucide-react";
+import { ChevronRight, Mail, MapPin, ExternalLink, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
-  title: "Audit SEO / GEO pour votre entreprise",
+  title: { absolute: "Parler de votre projet d'agent IA · PulseoAI" },
   description:
-    "Évaluez la visibilité de votre entreprise sur ChatGPT, Claude et Gemini. Recevez votre rapport en 48h.",
+    "Décrivez-nous la tâche à automatiser. Nous vous répondons sous 48 h maximum, souvent plus vite. Nantes, France et Suisse.",
   openGraph: {
-    title: "Audit SEO / GEO pour votre entreprise",
+    title: "Parler de votre projet d'agent IA · PulseoAI",
     description:
-      "Évaluez la visibilité de votre entreprise sur ChatGPT, Claude et Gemini. Recevez votre rapport en 48h.",
+      "Décrivez-nous la tâche à automatiser. Nous vous répondons sous 48 h maximum, souvent plus vite. Nantes, France et Suisse.",
     url: "https://www.pulseoai.fr/contact",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "PulseoAI - Audit SEO / GEO" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "PulseoAI" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audit SEO / GEO pour votre entreprise",
+    title: "Parler de votre projet d'agent IA · PulseoAI",
     description:
-      "Évaluez la visibilité de votre entreprise sur ChatGPT, Claude et Gemini. Recevez votre rapport en 48h.",
+      "Décrivez-nous la tâche à automatiser. Nous vous répondons sous 48 h maximum, souvent plus vite. Nantes, France et Suisse.",
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/contact" },
 };
+
+/** Les 4 etapes reprises de /agents-ia. */
+const ETAPES = [
+  "Vous nous décrivez la tâche",
+  "On cadre le projet",
+  "Nous construisons et livrons l'agent (environ un mois)",
+  "Nous restons en maintenance, dans l'abonnement mensuel",
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -72,40 +80,29 @@ export default function ContactPage() {
           {/* Header */}
           <div className="mb-10 max-w-[680px] sm:mb-12">
             <h1 className="text-[24px] font-bold tracking-tight text-navy sm:text-[36px] lg:text-[44px]">
-              Votre entreprise est-elle visible sur{" "}
-              <span className="text-cyan">ChatGPT</span> ?
+              Une tâche répétitive à confier à un{" "}
+              <span className="text-cyan">agent IA</span> ?
             </h1>
             <p className="mt-6 text-[15px] text-[#6B7280] leading-relaxed">
-              Demandez votre audit SEO / GEO. Nous testons votre entreprise
-              sur ChatGPT, Claude et Gemini et nous vous envoyons le rapport.
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine.
+              Nous vous répondons sous 48 h maximum, souvent plus vite.
             </p>
           </div>
 
           <div className="mb-8 max-w-[780px] rounded-[24px] border border-[#DEE6F3] bg-white px-5 py-5 shadow-[0_12px_28px_rgba(15,23,42,0.04)] sm:mb-10 sm:px-6">
             <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-navy">
-              Ce que nous vérifions pendant l’audit SEO / GEO
+              Ce qui se passe ensuite
             </h2>
-            <p className="mt-3 text-[15px] leading-7 text-navy/68">
-              L’audit sert à comprendre où votre entreprise est visible, où elle est absente et quels concurrents prennent la place sur Google et dans les réponses IA. Nous analysons la visibilité Google, la présence dans ChatGPT, Gemini et Perplexity, ainsi que les pages stratégiques qui portent déjà votre acquisition organique.
-            </p>
-            <p className="mt-3 text-[15px] leading-7 text-navy/68">
-              Nous regardons aussi vos contenus, le balisage Schema.org, les citations de marque, les sources qui parlent de vous et les signaux qui aident les moteurs IA à vous comprendre. Le résultat est un plan d’action priorisé, avec les corrections les plus utiles à lancer d’abord.
-            </p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {[
-                "Visibilité Google et requêtes clés",
-                "Présence dans ChatGPT, Gemini et Perplexity",
-                "Pages stratégiques et contenus existants",
-                "Balisage Schema.org et structure technique",
-                "Citations, sources externes et profils utiles",
-                "Concurrents visibles à votre place",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[14px] text-navy/72">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-cyan" />
-                  <span>{item}</span>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+              {ETAPES.map((etape, i) => (
+                <li key={etape} className="flex items-start gap-3 text-[14px] text-navy/72">
+                  <span className="shrink-0 font-semibold text-navy">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{etape}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
 
           {/* Two columns */}
@@ -117,20 +114,6 @@ export default function ContactPage() {
 
             {/* Right: contact info (2 cols) */}
             <div className="lg:col-span-2 space-y-6">
-              {/* Response badge */}
-              <div className="rounded-2xl bg-cyan/10 p-6 text-center sm:p-8">
-                <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-cyan/20 flex items-center justify-center">
-                  <Clock className="h-6 w-6 text-cyan" />
-                </div>
-                <p className="font-bold text-navy text-lg">
-                  Réponse sous 48 h
-                </p>
-                <p className="mt-1 text-navy/60 text-sm">
-                  Nous analysons votre visibilité IA et préparons votre
-                  rapport personnalisé.
-                </p>
-              </div>
-
               {/* Contact details */}
               <div className="space-y-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:space-y-6 sm:p-8">
                 <h2 className="text-lg font-bold text-navy">
@@ -179,7 +162,7 @@ export default function ContactPage() {
                     </p>
                     <p className="text-navy font-medium">17 rue Océane, 44800 Saint-Herblain, France</p>
                     <p className="mt-1 text-sm leading-5 text-navy/60">
-                      Agence SEO et GEO basée à Saint-Herblain, dans la métropole nantaise. Nous accompagnons les entreprises de Nantes et de Loire-Atlantique.
+                      Agence IA basée à Saint-Herblain, près de Nantes.
                     </p>
                   </div>
                 </div>

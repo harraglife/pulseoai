@@ -499,3 +499,30 @@ html { scroll-behavior: smooth; }
   border-top: 1.5px solid rgba(17, 17, 16, 0.14);
   font-size: 0.95rem; line-height: 1.7; color: rgba(17, 17, 16, 0.78);
 }
+
+/* ---- carte Agent vocal (texte + lien vers le guide) ---- */
+.pa-f8::before { background-image: var(--p-contour-crayon-f5b8ce-2); }
+.pa-f8 .pa-fam-mark { background-image: var(--p-feutre-f5b8ce); }
+.pa-fam-text { margin: 14px 0 0; font-size: 0.94rem; line-height: 1.55; color: rgba(17, 17, 16, 0.78); }
+.pa-fam-link { margin: 12px 0 0; font-size: 0.92rem; font-weight: 600; }
+.pa-fam-link a { color: #111110; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+/* ---- tableau des outils par domaine, cadre au crayon ---- */
+.pa-tools-wrap {
+  position: relative;
+  isolation: isolate;
+  max-width: 860px;
+  margin: 44px auto 0;
+  padding: 18px 22px;
+}
+.pa-tools-wrap::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: var(--p-contour-leger-111110-042-3);
+  background-repeat: no-repeat; background-size: 100% 100%;
+}
+.pa-tools { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; line-height: 1.55; color: #111110; }
+.pa-tools th, .pa-tools td { padding: 12px 10px; vertical-align: top; border-bottom: 1px solid rgba(17, 17, 16, 0.12); }
+.pa-tools tbody tr:last-child th, .pa-tools tbody tr:last-child td { border-bottom: 0; }
+.pa-tools thead th { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.55); }
+.pa-tools tbody th { width: 34%; font-weight: 600; }
+.pa-tools td { color: rgba(17, 17, 16, 0.78); }

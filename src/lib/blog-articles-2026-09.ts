@@ -54,7 +54,6 @@ const suivreVisibilite: ArticleWithTables = {
     { label: "notre agence de référencement ChatGPT", href: "/" },
     { label: "auditer sa visibilité IA", href: "/blog/audit-seo-geo-visibilite-ia" },
     { label: "apparaître sur ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
-    { label: "notre offre GEO", href: "/offre" },
     { label: "suivre sa visibilité dans l’AI Mode de Google", href: "/blog/suivre-visibilite-ai-mode-google" },
     { label: "choisir entre suite SEO et plateforme GEO dédiée", href: "/blog/outil-geo-suite-seo-ou-plateforme-dediee" },
     { label: "comprendre pourquoi ChatGPT recommande un concurrent", href: "/blog/chatgpt-recommande-concurrent-pourquoi" },
@@ -292,7 +291,7 @@ const suivreVisibilite: ArticleWithTables = {
           paragraphs: [
             "Tous les outils du tableau relancent vos prompts sans intervention et envoient un rapport périodique par e-mail ou dans un tableau de bord. Le travail se concentre donc sur la configuration initiale : choix des prompts, des concurrents, des moteurs et des villes.",
             "Comptez une demi-journée pour configurer correctement un compte, puis une heure par mois pour lire le rapport et décider des actions. Un outil qui demande plus de temps que cela après sa mise en place est mal paramétré, en général parce que le jeu de prompts est trop large ou trop vague.",
-            "Si vous préférez déléguer entièrement le relevé et l’interprétation, c’est précisément ce que couvre [notre offre GEO](/offre) : un rapport mensuel lisible par un dirigeant, avec les actions à mener.",
+            "Si vous préférez déléguer entièrement le relevé et l’interprétation, c’est précisément ce que couvre notre offre GEO : un rapport mensuel lisible par un dirigeant, avec les actions à mener.",
           ],
         },
       ],
@@ -643,14 +642,7 @@ const veilleSeo: ArticleWithTables = {
   contextualLinks: [
     { label: "suivre ses concurrents dans Google et les IA", href: "/blog/veille-concurrentielle-seo-ia-serp-locales" },
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
-    { label: "notre offre SEO / GEO", href: "/offre" },
   ],
-  bodyCta: {
-    intro: "Vous préférez qu’on tienne la veille et le suivi mensuel pour vous ?",
-    linkLabel: "Découvrez notre accompagnement SEO / GEO",
-    href: "/offre",
-    outro: ", avec un point mensuel sur vos positions et vos mentions IA.",
-  },
   relatedSlugs: [
     "veille-concurrentielle-seo-ia-serp-locales",
     "suivre-visibilite-chatgpt-ia",
@@ -712,7 +704,7 @@ const veilleSeo: ArticleWithTables = {
           title: "Quels sont les 4 piliers du SEO ?",
           paragraphs: [
             "Les quatre piliers retenus par la plupart des praticiens sont la technique, le contenu, la popularité et, depuis peu, la visibilité dans les réponses IA, le pilier qui bouge le plus vite en 2026.",
-            "C’est pour cela que nous traitons ensemble le SEO et le GEO dans notre [offre SEO / GEO](/offre) : les signaux qui font remonter une page dans Google sont ceux qui la font citer par ChatGPT.",
+            "C’est pour cela que nous traitons ensemble le SEO et le GEO dans notre offre SEO / GEO : les signaux qui font remonter une page dans Google sont ceux qui la font citer par ChatGPT.",
           ],
         },
       ],
@@ -820,7 +812,7 @@ const veilleSeo: ArticleWithTables = {
         "Depuis le [22 juillet 2026, Google affiche les AI Overviews et le Mode IA en France](https://www.abondance.com/20260722-2640402-lancement-officielle-ai-overviews-france.html), et une partie des requêtes reçoit désormais une réponse rédigée avant les dix liens classiques.",
         "La Search Console a suivi : [depuis le 31 août 2026, le rapport dédié aux performances dans l’IA générative est déployé pour tous les sites](https://support.google.com/webmasters/answer/16984139), avec les impressions par page, pays, date et appareil, sans les clics ni les requêtes.",
         "Votre veille SEO IA doit donc ajouter deux relevés : ce rapport, et un jeu fixe de questions posées chaque semaine à ChatGPT, Perplexity et Gemini, comme nous l’expliquons dans notre guide sur [Google AI Overviews](/blog/google-ai-overviews-entreprises-comprendre).",
-        "Pour une entreprise locale, cette veille IA se double d’un suivi de la fiche Google et des avis, comme nous le faisons pour nos clients de la [métropole nantaise](/agence-seo-geo-nantes).",
+        "Pour une entreprise locale, cette veille IA se double d’un suivi de la fiche Google et des avis, comme nous le faisons pour nos clients de la [métropole nantaise](/).",
       ],
     },
     {
@@ -890,7 +882,6 @@ const agenceReferencementChatgpt: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "notre agence de référencement ChatGPT", href: "/" },
-    { label: "notre offre de référencement IA", href: "/offre" },
     { label: "apparaître sur ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
     { label: "auditer sa visibilité IA", href: "/blog/audit-seo-geo-visibilite-ia" },
   ],
@@ -940,7 +931,7 @@ const agenceReferencementChatgpt: ArticleWithTables = {
         "Une [agence de référencement ChatGPT](/) travaille la visibilité d’une entreprise dans les réponses des assistants IA : ChatGPT, mais aussi Perplexity, Gemini, Copilot et les réponses générées de Google. On parle aussi d’agence GEO, pour Generative Engine Optimization.",
         "L’enjeu est simple à mesurer. Le [27 février 2026, OpenAI annonçait 900 millions d’utilisateurs hebdomadaires pour ChatGPT](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users), soit 100 millions de plus qu’en octobre 2025, selon TechCrunch.",
         "Une partie de ces utilisateurs demande à ChatGPT quel prestataire choisir, quel hôtel réserver ou quel logiciel comparer. Si votre entreprise n’est jamais nommée dans ces réponses, elle est absente d’un canal que vos concurrents commencent à occuper.",
-        "Le référenceur ChatGPT ne manipule pas le modèle : il agit sur ce que le modèle lit, votre site, les sources tierces qui parlent de vous, vos données structurées et la cohérence de vos informations, périmètre de notre [offre de référencement IA](/offre).",
+        "Le référenceur ChatGPT ne manipule pas le modèle : il agit sur ce que le modèle lit, votre site, les sources tierces qui parlent de vous, vos données structurées et la cohérence de vos informations, périmètre de notre offre de référencement IA.",
       ],
     },
     {
@@ -1160,7 +1151,7 @@ const referencementLocalChatgpt: ArticleWithTables = {
     { label: "notre agence de référencement ChatGPT", href: "/" },
     { label: "le guide du GEO local", href: "/blog/geo-local-guide-entreprises" },
     { label: "apparaître sur ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
-    { label: "notre agence SEO et GEO à Nantes", href: "/agence-seo-geo-nantes" },
+    { label: "notre agence SEO et GEO à Nantes", href: "/" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir si ChatGPT vous recommande déjà dans votre ville ?",
@@ -1339,7 +1330,7 @@ const referencementLocalChatgpt: ArticleWithTables = {
       paragraphs: [
         "Non, la méthode est la même partout. Ce qui change d’une ville à l’autre, c’est la concurrence sur chaque question et la liste des sources locales que ChatGPT consulte : presse régionale, annuaires de la métropole, guides de sortie.",
         "Dans une grande ville comme Toulouse ou Strasbourg, une entreprise doit souvent être présente dans trois ou quatre sources locales pour être nommée face à des concurrents installés. Dans une commune de 5 000 habitants, une fiche complète et dix avis récents suffisent parfois.",
-        "À Nantes et dans la métropole, nous accompagnons ce travail depuis notre [agence SEO et GEO à Nantes](/agence-seo-geo-nantes). La méthode s’applique à toute ville de France, le relevé initial des sources locales fait la différence.",
+        "À Nantes et dans la métropole, nous accompagnons ce travail depuis notre [agence SEO et GEO à Nantes](/). La méthode s’applique à toute ville de France, le relevé initial des sources locales fait la différence.",
       ],
     },
     {
@@ -1358,7 +1349,7 @@ const referencementLocalChatgpt: ArticleWithTables = {
       paragraphs: [
         "La seule méthode fiable consiste à poser un jeu fixe de questions locales, chaque semaine, et à noter trois choses. Votre entreprise est-elle nommée, votre site est-il cité en source, et qui apparaît à votre place ?",
         "Nous décrivons cette méthode pas à pas, avec et sans outil, dans [suivre sa visibilité dans ChatGPT](/blog/suivre-visibilite-chatgpt-ia). Elle s’applique telle quelle aux requêtes locales, en ajoutant le nom de la ville ou du quartier à chaque question.",
-        "Si vous préférez déléguer le relevé et le plan d’actions, [notre offre de référencement IA](/offre) commence par cet audit, avec vos mentions actuelles et celles de vos concurrents locaux.",
+        "Si vous préférez déléguer le relevé et le plan d’actions, notre offre de référencement IA commence par cet audit, avec vos mentions actuelles et celles de vos concurrents locaux.",
       ],
     },
     {
@@ -1606,7 +1597,7 @@ const agenceAgentsIa: ArticleWithTables = {
     {
       title: "Comment se passe un projet avec une agence agents IA ?",
       paragraphs: [
-        "Un projet bien mené suit quatre temps, chacun avec un livrable. Le calendrier ci-dessous est celui que nous pratiquons depuis [Nantes](/agence-seo-geo-nantes), pour des clients partout en France.",
+        "Un projet bien mené suit quatre temps, chacun avec un livrable. Le calendrier ci-dessous est celui que nous pratiquons depuis [Nantes](/), pour des clients partout en France.",
       ],
       bullets: [
         "Semaine 1 : atelier de cadrage, choix du processus, indicateur de succès, inventaire des données et des outils. Livrable : périmètre écrit.",
@@ -1680,7 +1671,6 @@ const suiviAiMode: ArticleWithTables = {
   contextualLinks: [
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
     { label: "comprendre les AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
-    { label: "notre offre GEO", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir où vous en êtes dans le Mode IA de Google ?",
@@ -1864,7 +1854,7 @@ const suiviAiMode: ArticleWithTables = {
           title: "Premier pas : établir un point de départ",
           paragraphs: [
             "Commencez par un état des lieux : un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia) établit le point de départ sur Google, ChatGPT et Perplexity, puis fixe les questions prioritaires à travailler.",
-            "Si vous préférez confier le suivi et les corrections, notre [accompagnement GEO](/offre) couvre le relevé hebdomadaire, les pages à créer et le travail sur les sources externes.",
+            "Si vous préférez confier le suivi et les corrections, notre accompagnement GEO couvre le relevé hebdomadaire, les pages à créer et le travail sur les sources externes.",
           ],
         },
       ],
@@ -1925,7 +1915,6 @@ const outilGeoSuiteSeo: ArticleWithTables = {
   contextualLinks: [
     { label: "SEO classique ou GEO", href: "/blog/seo-classique-vs-geo-acquisition-client" },
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
-    { label: "notre offre GEO", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous hésitez entre un outil de plus et un accompagnement ?",
@@ -2117,7 +2106,7 @@ const outilGeoSuiteSeo: ArticleWithTables = {
         "Un outil GEO mesure, une prestation GEO agit. La recherche montre que le levier est dans le contenu : [les auteurs de l’étude GEO démontrent que l’efficacité des stratégies d’optimisation varie selon les domaines](https://arxiv.org/abs/2311.09735), d’où l’intérêt d’un travail adapté à votre secteur.",
         "France Num le formule simplement : [il n’est ni nécessaire ni réaliste de transformer immédiatement l’ensemble de sa stratégie digitale, une démarche progressive est recommandée](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/optimisation-pour-les-moteurs).",
         "Une prestation se justifie quand personne en interne n’a le temps de lire les relevés et d’en tirer des actions. Elle doit couvrir un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia) de départ, les pages à créer, les sources externes à obtenir et le suivi mensuel.",
-        "Pour comparer les offres, notre guide pour [choisir une agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) liste les questions à poser. Le détail de notre accompagnement figure sur la page [offre GEO](/offre).",
+        "Pour comparer les offres, notre guide pour [choisir une agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) liste les questions à poser. Le détail de notre accompagnement figure sur la page offre GEO.",
       ],
     },
     {
@@ -2408,7 +2397,6 @@ const referencementSearchgpt: ArticleWithTables = {
     { label: "notre agence de référencement ChatGPT", href: "/" },
     { label: "notre guide pour apparaître sur ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
     { label: "le référencement local ChatGPT", href: "/blog/referencement-local-chatgpt-apparaitre-ville" },
-    { label: "notre offre de référencement IA", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir si ChatGPT search cite déjà votre site ?",
@@ -2640,7 +2628,7 @@ const referencementSearchgpt: ArticleWithTables = {
           title: "Peut-on se référencer sur ChatGPT sans agence ?",
           paragraphs: [
             "Oui, les vérifications techniques et la réécriture des pages principales sont à la portée d’une PME organisée. [ChatGPT lui-même peut aider à préparer ce travail](/blog/utiliser-chatgpt-pour-le-seo), à condition de vérifier chaque information avant publication.",
-            "L’accompagnement devient utile quand il faut obtenir des mentions tierces, arbitrer entre plusieurs chantiers et tenir la mesure dans la durée. Notre page [offre](/offre) décrit comment nous menons SEO et GEO ensemble.",
+            "L’accompagnement devient utile quand il faut obtenir des mentions tierces, arbitrer entre plusieurs chantiers et tenir la mesure dans la durée. Notre page offre décrit comment nous menons SEO et GEO ensemble.",
           ],
         },
       ],
@@ -2673,7 +2661,7 @@ const referencementSearchgpt: ArticleWithTables = {
           title: "Comment être bien référencé sur Google ?",
           paragraphs: [
             "Les bases n’ont pas changé : un site rapide et indexable, des contenus utiles qui répondent aux questions réelles de vos clients, et une popularité construite par des mentions et des liens de qualité.",
-            "Ce travail sert aussi le référencement SearchGPT, puisque ChatGPT s’appuie sur des index tiers, et c’est pourquoi nous menons [SEO et GEO ensemble](/offre) plutôt que deux chantiers séparés.",
+            "Ce travail sert aussi le référencement SearchGPT, puisque ChatGPT s’appuie sur des index tiers, et c’est pourquoi nous menons SEO et GEO ensemble plutôt que deux chantiers séparés.",
           ],
         },
       ],
@@ -2784,7 +2772,6 @@ const chatgptRecommandeConcurrent: ArticleWithTables = {
     { label: "notre agence de référencement ChatGPT", href: "/" },
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
     { label: "le référencement SearchGPT", href: "/blog/referencement-searchgpt-chatgpt-search" },
-    { label: "notre offre de référencement IA", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir pourquoi ChatGPT nomme vos concurrents à votre place ?",
@@ -3009,7 +2996,6 @@ const visibiliteAiOverviews: ArticleWithTables = {
     { label: "comprendre Google AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
     { label: "suivre sa visibilité dans AI Mode", href: "/blog/suivre-visibilite-ai-mode-google" },
     { label: "notre audit SEO et GEO", href: "/blog/audit-seo-geo-visibilite-ia" },
-    { label: "notre offre de référencement IA", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir pourquoi vos pages n’apparaissent pas dans les Aperçus IA de Google ?",
@@ -3670,7 +3656,7 @@ const agentIaArtisan: ArticleWithTables = {
         "Commencez par les demandes entrantes et les devis en retard, les tâches qui font perdre des chantiers",
         "Les relances de devis et de factures sont le gain de trésorerie le plus rapide",
         "Comptez deux à trois semaines de mise en place, puis quatre à huit semaines de réglages",
-        "Pour un périmètre adapté à votre métier, découvrez [nos agents IA](/agents-ia) et [notre offre](/offre)",
+        "Pour un périmètre adapté à votre métier, découvrez [nos agents IA](/agents-ia) et notre offre",
       ],
     },
   ],
@@ -3711,12 +3697,6 @@ const testerSchemaOrg: ArticleWithTables = {
     { label: "le guide llms.txt", href: "/blog/llms-txt-guide-pratique" },
     { label: "suivre sa visibilité dans les IA", href: "/blog/suivre-visibilite-chatgpt-ia" },
   ],
-  bodyCta: {
-    intro: "Vous ne savez pas si votre balisage est lu par Google et par les moteurs IA ?",
-    linkLabel: "Demandez un audit SEO / GEO",
-    href: "/offre",
-    outro: " : nous testons chaque page, listons les erreurs et vous livrons le balisage corrigé.",
-  },
   relatedSlugs: [
     "schema-org-guide-complet-geo",
     "audit-seo-geo-visibilite-ia",
@@ -3906,7 +3886,7 @@ const testerSchemaOrg: ArticleWithTables = {
         "La Search Console surveille l’ensemble du site et date chaque problème",
         "Un balisage valide n’est pas forcément affiché : FAQ et HowTo en sont la preuve depuis 2023",
         "Pour les moteurs IA, le seul test est la cohérence entre balisage et texte visible, puis l’essai manuel",
-        "Pour un contrôle complet de vos pages, découvrez [notre offre](/offre) d’audit SEO / GEO",
+        "Pour un contrôle complet de vos pages, découvrez notre offre d’audit SEO / GEO",
       ],
     },
   ],
@@ -4149,7 +4129,7 @@ const agentIaVsChatbot: ArticleWithTables = {
         "Les deux se combinent : le chatbot en façade, l’agent en coulisses",
         "Méfiez-vous des étiquettes : exigez la liste des actions réelles et un contrôle humain",
         "Informez vos clients qu’ils parlent à une IA, et limitez les accès aux données",
-        "Pour cadrer votre premier périmètre, découvrez [nos agents IA](/agents-ia) et [notre offre](/offre)",
+        "Pour cadrer votre premier périmètre, découvrez [nos agents IA](/agents-ia) et notre offre",
       ],
     },
   ],
@@ -4188,7 +4168,6 @@ const coutAgentIa: ArticleWithTables = {
     { label: "l’agent IA sur mesure", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
     { label: "agent IA ou chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
-    { label: "notre offre", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez un chiffrage honnête pour votre premier agent ?",
@@ -4435,7 +4414,6 @@ const chatgptPourLeSeo: ArticleWithTables = {
       "Utiliser ChatGPT pour le SEO consiste à lui confier les tâches de réflexion et de rédaction : regrouper des mots-clés par intention, proposer un plan en questions, écrire des titres et des méta-descriptions, réécrire un paragraphe pour qu’il réponde directement. Les données restent dans la Search Console et dans un outil SEO, et chaque chiffre produit par ChatGPT se vérifie avant publication. Bien cadré, il fait gagner des heures ; livré tel quel, il produit du contenu générique que Google et les moteurs IA ignorent.",
   },
   contextualLinks: [
-    { label: "notre offre SEO et GEO", href: "/offre" },
     { label: "apparaître sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
     { label: "le référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
     { label: "organiser sa veille SEO", href: "/blog/veille-seo-methode-outils" },
@@ -4591,7 +4569,7 @@ const chatgptPourLeSeo: ArticleWithTables = {
       paragraphs: [
         "Avec trois outils gratuits et du temps : la Search Console pour savoir sur quelles requêtes vous apparaissez déjà, la version gratuite de ChatGPT pour structurer et rédiger, et la fiche Google Business Profile pour les recherches locales.",
         "La méthode tient en une routine mensuelle. Exportez les requêtes des 28 derniers jours, repérez celles entre la position 8 et 30 qui ont des impressions mais peu de clics, puis demandez à ChatGPT un plan de page pour chacune. Ce sont vos gains les plus rapides.",
-        "Le SEO gratuit a une limite claire : il ne couvre ni les liens entrants, ni l’analyse des concurrents, ni le temps de rédaction. Quand ce temps manque, notre [offre SEO et GEO](/offre) prend le relais sur la méthode et la production.",
+        "Le SEO gratuit a une limite claire : il ne couvre ni les liens entrants, ni l’analyse des concurrents, ni le temps de rédaction. Quand ce temps manque, notre offre SEO et GEO prend le relais sur la méthode et la production.",
       ],
       bullets: [
         "Search Console : requêtes, pages, impressions, positions, indexation.",
@@ -4710,7 +4688,6 @@ const agentIaServiceClient: ArticleWithTables = {
     { label: "agent IA ou chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
     { label: "l’agent IA téléphonique", href: "/blog/agent-ia-telephonique-pme" },
     { label: "le coût d’un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
-    { label: "notre offre", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir quelle part de vos demandes clients un agent pourrait absorber ?",
@@ -4940,7 +4917,6 @@ const agentIaRgpd: ArticleWithTables = {
     { label: "l’agent IA service client", href: "/blog/agent-ia-service-client-pme" },
     { label: "choisir une agence d’agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
     { label: "le coût d’un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
-    { label: "notre offre", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir si votre projet d’agent IA tient la route côté RGPD avant de le lancer ?",
@@ -5151,7 +5127,7 @@ const agentIaRgpd: ArticleWithTables = {
         "Choisissez une offre professionnelle, vérifiez l’absence d’entraînement sur vos données et signez le contrat de sous-traitance avant toute donnée réelle.",
         "Depuis le 2 août 2026, l’AI Act impose d’informer les personnes qu’elles échangent avec une IA ; les sanctions sont plafonnées au montant le plus bas pour les PME.",
         "Évitez les domaines à haut risque (recrutement, évaluation, crédit) pour un premier agent.",
-        "Une analyse d’impact courte, même non obligatoire, constitue l’essentiel de votre documentation. Notre [offre](/offre) inclut ce cadrage.",
+        "Une analyse d’impact courte, même non obligatoire, constitue l’essentiel de votre documentation. Notre offre inclut ce cadrage.",
       ],
     },
   ],
@@ -5187,12 +5163,11 @@ const consultantGeo: ArticleWithTables = {
       "Un consultant GEO (Generative Engine Optimization) est un spécialiste qui aide une entreprise à être citée dans les réponses des moteurs IA comme ChatGPT, Gemini, Perplexity et les AI Overviews de Google. Il mesure la visibilité de départ sur un corpus de questions clients, puis agit sur les contenus, la structure du site et les sources externes qui alimentent les IA. On le choisit sur sa méthode de mesure, ses livrables et sa capacité à dire ce qu’il ne garantit pas.",
   },
   contextualLinks: [
-    { label: "notre agence SEO / GEO à Nantes", href: "/agence-seo-geo-nantes" },
+    { label: "notre agence SEO / GEO à Nantes", href: "/" },
     { label: "l’audit SEO / GEO", href: "/blog/audit-seo-geo-visibilite-ia" },
     { label: "choisir une agence de référencement ChatGPT", href: "/blog/agence-referencement-chatgpt-comment-choisir" },
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
     { label: "apparaître sur ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
-    { label: "notre offre GEO", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous hésitez entre faire seul, un consultant ou une agence ?",
@@ -5343,7 +5318,7 @@ const consultantGeo: ArticleWithTables = {
           title: "Faut-il un consultant GEO à Nantes, à Toulouse ou à Paris ?",
           paragraphs: [
             "La localisation du consultant compte peu pour le travail lui-même, qui se fait à distance. Elle compte pour la connaissance de votre marché local et pour les sources régionales que les IA reprennent : presse locale, réseaux d’entreprises, annuaires de ville.",
-            "Pour une entreprise de l’Ouest, [notre agence SEO / GEO à Nantes](/agence-seo-geo-nantes) combine les deux. Pour les autres villes, la méthode de [référencement local sur ChatGPT](/blog/referencement-local-chatgpt-apparaitre-ville) s’applique partout.",
+            "Pour une entreprise de l’Ouest, [notre agence SEO / GEO à Nantes](/) combine les deux. Pour les autres villes, la méthode de [référencement local sur ChatGPT](/blog/referencement-local-chatgpt-apparaitre-ville) s’applique partout.",
           ],
         },
       ],
@@ -5404,7 +5379,7 @@ const consultantGeo: ArticleWithTables = {
           title: "Comment se facture une prestation GEO ?",
           paragraphs: [
             "Trois formats dominent. L’audit ponctuel, facturé au forfait, livre un diagnostic et un plan d’action. L’accompagnement mensuel couvre les contenus, le suivi et les sources externes. La formation permet à votre équipe de reprendre la main ensuite.",
-            "Quel que soit le format, le devis doit détailler les livrables, les échéances, les coûts récurrents et les conditions de sortie. [Notre offre](/offre) suit cette logique, de l’audit à l’accompagnement.",
+            "Quel que soit le format, le devis doit détailler les livrables, les échéances, les coûts récurrents et les conditions de sortie. Notre offre suit cette logique, de l’audit à l’accompagnement.",
           ],
         },
       ],
@@ -5443,7 +5418,7 @@ const consultantGeo: ArticleWithTables = {
         "Payer une prestation GEO se justifie quand des concurrents sont cités à votre place sur des requêtes rentables ; une TPE locale peut souvent démarrer seule.",
         "Freelance, agence ou interne : choisissez selon le volume de contenus à produire et la durée d’accompagnement, pas selon le titre.",
         "Exigez des indicateurs écrits, un relevé initial daté, des preuves documentées et la liste de ce qui n’est pas garanti.",
-        "Mesurez chaque moteur séparément et reliez la visibilité au trafic et aux contacts. [Notre offre](/offre) et [notre audit](/blog/audit-seo-geo-visibilite-ia) sont construits sur cette méthode.",
+        "Mesurez chaque moteur séparément et reliez la visibilité au trafic et aux contacts. Notre offre et [notre audit](/blog/audit-seo-geo-visibilite-ia) sont construits sur cette méthode.",
       ],
     },
   ],
@@ -5483,7 +5458,6 @@ const agentIaProspection: ArticleWithTables = {
     { label: "l’agent IA service client", href: "/blog/agent-ia-service-client-pme" },
     { label: "agent IA et RGPD", href: "/blog/agent-ia-rgpd-ai-act-pme" },
     { label: "le coût d’un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
-    { label: "notre offre", href: "/offre" },
   ],
   bodyCta: {
     intro: "Vous voulez savoir quelle partie de votre prospection un agent IA peut reprendre dès maintenant ?",
@@ -5673,7 +5647,7 @@ const agentIaProspection: ArticleWithTables = {
         "La base de données propre et la cible écrite comptent plus que le choix de l’outil.",
         "En B2B, pas de consentement préalable exigé si le message est lié à la fonction du destinataire et qu’il peut s’opposer ; en B2C, consentement obligatoire ; depuis le 2 août 2026, dites qu’une IA répond.",
         "Attendez des gains de temps et quelques points de conversion, pas un pipeline multiplié par dix.",
-        "[Nos agents IA pour PME](/agents-ia) et [notre offre](/offre) démarrent par ce cadrage avant toute ligne de code.",
+        "[Nos agents IA pour PME](/agents-ia) et notre offre démarrent par ce cadrage avant toute ligne de code.",
       ],
     },
   ],
@@ -5888,7 +5862,7 @@ const agentIaComptabilite: ArticleWithTables = {
       title: "Combien coûte un agent IA comptabilité ?",
       paragraphs: [
         "Le coût dépend de trois postes : la mise en place, c’est-à-dire le cadrage, les connecteurs et les règles ; l’abonnement aux outils et aux appels au modèle de langage ; le temps de validation humaine, qui diminue avec le temps.",
-        "Une fonction déjà incluse dans votre logiciel comptable ne coûte que son activation. Un agent sur mesure se compare au temps de saisie et de relance qu’il libère, et à la trésorerie récupérée sur les impayés. Nous détaillons ces repères dans [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme) et sur notre page [offre](/offre).",
+        "Une fonction déjà incluse dans votre logiciel comptable ne coûte que son activation. Un agent sur mesure se compare au temps de saisie et de relance qu’il libère, et à la trésorerie récupérée sur les impayés. Nous détaillons ces repères dans [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme) et sur notre page offre.",
       ],
     },
     {
@@ -5945,7 +5919,7 @@ const serpLocale: ArticleWithTables = {
       "Une SERP locale est une page de résultats Google adaptée à la position de l’internaute, affichée quand la requête exprime un besoin de proximité. Elle contient un pack local avec une carte et trois fiches d’établissement, puis des résultats organiques eux aussi localisés. Google y classe les entreprises selon trois facteurs : pertinence, distance et proéminence. Pour y apparaître, il faut une fiche d’établissement complète, des avis récents, des informations identiques partout et des pages locales bien structurées.",
   },
   contextualLinks: [
-    { label: "notre agence SEO et GEO à Nantes", href: "/agence-seo-geo-nantes" },
+    { label: "notre agence SEO et GEO à Nantes", href: "/" },
     { label: "le guide du GEO local", href: "/blog/geo-local-guide-entreprises" },
     { label: "le référencement local sur ChatGPT", href: "/blog/referencement-local-chatgpt-apparaitre-ville" },
     { label: "la veille concurrentielle sur les SERP locales", href: "/blog/veille-concurrentielle-seo-ia-serp-locales" },
@@ -6086,7 +6060,7 @@ const serpLocale: ArticleWithTables = {
     {
       title: "Comment apparaître dans une SERP locale ?",
       paragraphs: [
-        "Les leviers suivent les trois facteurs de Google. Ils se mettent en place en quelques semaines et se mesurent requête par requête, ville par ville. Voici l’ordre que nous appliquons avec [notre agence SEO et GEO à Nantes](/agence-seo-geo-nantes).",
+        "Les leviers suivent les trois facteurs de Google. Ils se mettent en place en quelques semaines et se mesurent requête par requête, ville par ville. Voici l’ordre que nous appliquons avec [notre agence SEO et GEO à Nantes](/).",
       ],
       bullets: [
         "Compléter la fiche d’établissement : catégorie principale exacte, catégories secondaires, services, horaires, photos récentes, description qui reprend les termes des clients.",
@@ -6109,7 +6083,7 @@ const serpLocale: ArticleWithTables = {
           title: "Quel est le prix d’un SEO local ?",
           paragraphs: [
             "Le coût dépend du nombre d’établissements, du nombre de villes visées et de l’état de départ : une fiche jamais complétée demande plus de travail qu’une fiche active avec des avis. Les postes récurrents sont le suivi des avis, les contenus locaux et le relevé des positions.",
-            "Une partie du travail ne coûte que du temps : compléter la fiche, répondre aux avis, harmoniser les coordonnées. L’accompagnement se justifie quand il faut plusieurs pages locales, des mentions externes et un suivi dans Google et dans les moteurs IA, comme décrit sur notre page [offre](/offre).",
+            "Une partie du travail ne coûte que du temps : compléter la fiche, répondre aux avis, harmoniser les coordonnées. L’accompagnement se justifie quand il faut plusieurs pages locales, des mentions externes et un suivi dans Google et dans les moteurs IA, comme décrit sur notre page offre.",
           ],
         },
       ],
@@ -6367,7 +6341,7 @@ const agentIaOutlook: ArticleWithTables = {
           title: "Quel est le prix d’un agent IA ?",
           paragraphs: [
             "Pour un assistant intégré, le prix est celui de la licence par utilisateur, affiché publiquement par Microsoft, Google ou Anthropic. [France Num situe ce niveau à quelques dizaines d’euros par mois pour l’abonnement à une plateforme d’IA ou la licence d’un outil bureautique intégrant l’IA](https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/numerisation-des-processus/automatiser-la-gestion-des-e).",
-            "Pour un agent sur mesure, le coût dépend du cadrage, des connecteurs, des appels au modèle et du temps de validation. Nous détaillons ces postes dans [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme) et sur notre page [offre](/offre).",
+            "Pour un agent sur mesure, le coût dépend du cadrage, des connecteurs, des appels au modèle et du temps de validation. Nous détaillons ces postes dans [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme) et sur notre page offre.",
           ],
         },
       ],
@@ -6429,7 +6403,6 @@ const agentIaRestaurant: ArticleWithTables = {
     { label: "nos agents IA pour PME", href: "/agents-ia" },
     { label: "l’agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "l’agent IA téléphonique", href: "/blog/agent-ia-telephonique-pme" },
-    { label: "GEO pour l’hôtellerie et la restauration", href: "/geo-hotellerie" },
   ],
   bodyCta: {
     intro: "Vous perdez des appels pendant le service et les no-show pèsent sur vos soirées ?",
@@ -6545,7 +6518,7 @@ const agentIaRestaurant: ArticleWithTables = {
           paragraphs: [
             "[France Num indique que 44 % des professionnels de l’hôtellerie qui utilisent l’IA s’en servent pour analyser les avis en ligne, et 74 % pour générer du contenu, selon une étude de l’UMIH](https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/comprendre-et-adopter-lia/lia-generative-pour).",
             "Un agent lit chaque nouvel avis, repère le point critique, attente, bruit, plat froid, et prépare une réponse personnalisée dans le ton de la maison. Le restaurateur relit, ajuste et publie. Les avis négatifs sensibles restent toujours validés par un humain.",
-            "Les avis nourrissent aussi votre visibilité dans les moteurs IA. Un restaurant bien noté, avec des réponses régulières, a plus de chances d’être recommandé, comme nous l’expliquons dans notre page [GEO pour l’hôtellerie et la restauration](/geo-hotellerie).",
+            "Les avis nourrissent aussi votre visibilité dans les moteurs IA. Un restaurant bien noté, avec des réponses régulières, a plus de chances d’être recommandé, comme nous l’expliquons dans notre page GEO pour l’hôtellerie et la restauration.",
           ],
         },
         {
@@ -6641,7 +6614,7 @@ const agentIaRestaurant: ArticleWithTables = {
           title: "Quelles erreurs éviter au démarrage ?",
           paragraphs: [
             "La première erreur est de laisser l’agent inventer : une disponibilité, un plat, une allergie. La seconde est de l’ouvrir sans transfert humain prévu. La troisième est de ne jamais relire ses conversations, alors que c’est là que se corrigent le ton et les règles.",
-            "Évitez aussi de brancher cinq canaux le premier mois. Un agent qui gère bien le téléphone vaut mieux qu’un agent moyen partout. [Notre offre](/offre) démarre toujours par un audit des flux avant tout déploiement.",
+            "Évitez aussi de brancher cinq canaux le premier mois. Un agent qui gère bien le téléphone vaut mieux qu’un agent moyen partout. Notre offre démarre toujours par un audit des flux avant tout déploiement.",
           ],
         },
       ],
@@ -6711,7 +6684,6 @@ const schemaOrganization: ArticleWithTables = {
     { label: "le guide Schema.org pour le GEO", href: "/blog/schema-org-guide-complet-geo" },
     { label: "tester son balisage Schema.org", href: "/blog/tester-balisage-schema-org-validateur" },
     { label: "se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
-    { label: "notre offre de référencement IA", href: "/offre" },
     { label: "les sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
   ],
   bodyCta: {
@@ -6932,7 +6904,7 @@ const schemaOrganization: ArticleWithTables = {
         "Renseignez nom officiel, URL, logo, description, adresse, contact, date de création, SIREN via iso6523Code et profils via sameAs",
         "Placez le bloc complet sur la page d’accueil ou la page À propos, et référencez-le ailleurs avec un @id",
         "Validez la syntaxe, testez la détection par Google, puis inspectez l’URL dans la Search Console",
-        "Tout ce qui est déclaré doit être visible sur le site et cohérent avec vos autres profils ; [notre offre de référencement IA](/offre) inclut cette mise en cohérence",
+        "Tout ce qui est déclaré doit être visible sur le site et cohérent avec vos autres profils ; notre offre de référencement IA inclut cette mise en cohérence",
       ],
     },
   ],
@@ -7203,7 +7175,7 @@ const coutIntegrationIa: ArticleWithTables = {
         "Une PME ne crée pas un modèle : elle construit un agent sur un modèle existant, et le coût se compte en jours de cadrage et d’intégration",
         "Les coûts cachés sont le temps interne, les données, la conformité et les usages non encadrés",
         "Le diagnostic est en partie subventionné pour les PME éligibles ; commencez par là si le projet dépasse l’abonnement",
-        "Un seul cas d’usage mesuré, un indicateur, un bilan mensuel : [nos agents IA pour PME](/agents-ia) suivent cette méthode, et [notre offre](/offre) démarre toujours par un cadrage",
+        "Un seul cas d’usage mesuré, un indicateur, un bilan mensuel : [nos agents IA pour PME](/agents-ia) suivent cette méthode, et notre offre démarre toujours par un cadrage",
       ],
     },
   ],
@@ -7415,7 +7387,7 @@ const agentIaImmobilier: ArticleWithTables = {
           title: "Quelles erreurs éviter au démarrage ?",
           paragraphs: [
             "La première erreur est de laisser l’agent estimer un bien ou annoncer un prix de négociation : ces sujets reviennent au négociateur. La deuxième est de l’ouvrir sans transfert humain prévu. La troisième est de ne jamais relire ses conversations, alors que c’est là que se corrigent le ton et les règles.",
-            "Évitez aussi de brancher tous les canaux le premier mois. Un agent qui traite bien les demandes de portails vaut mieux qu’un agent moyen partout. Notre guide pour [choisir une agence d’agents IA](/blog/agence-agents-ia-comment-choisir-prestataire) liste les questions à poser, et [notre offre](/offre) démarre toujours par un audit des flux.",
+            "Évitez aussi de brancher tous les canaux le premier mois. Un agent qui traite bien les demandes de portails vaut mieux qu’un agent moyen partout. Notre guide pour [choisir une agence d’agents IA](/blog/agence-agents-ia-comment-choisir-prestataire) liste les questions à poser, et notre offre démarre toujours par un audit des flux.",
           ],
         },
       ],
@@ -7486,7 +7458,6 @@ const etreCiteParChatgpt: ArticleWithTables = {
     { label: "apparaître sur ChatGPT et les autres IA", href: "/blog/referencement-chatgpt-apparaitre-ia" },
     { label: "les sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
-    { label: "notre offre de référencement IA", href: "/offre" },
     { label: "le fichier llms.txt", href: "/blog/llms-txt-guide-pratique" },
   ],
   bodyCta: {
@@ -7682,7 +7653,7 @@ const etreCiteParChatgpt: ArticleWithTables = {
         "Semaines 2 et 3 : le robots.txt autorise OAI-SearchBot, le sitemap est corrigé, le balisage Organization est posé. Quatre pages de services sont réécrites avec une réponse directe en tête et une FAQ.",
         "Semaines 4 à 6 : publication de trois guides qui répondent mot pour mot aux questions relevées, mise à jour datée de deux anciens articles, inscription sur les deux annuaires cités et proposition d’une tribune au média RH.",
         "Semaines 7 et 8 : nouveau relevé. Le cabinet est cité comme source sur 4 des 25 questions, mentionné sur 2, et Business Hub commence à afficher des mentions. Les questions les plus concurrentielles restent dominées par les médias nationaux.",
-        "Ce résultat est modeste et c’est normal. Les citations arrivent d’abord sur les questions précises, puis s’étendent avec les sources externes. Notre [offre de référencement IA](/offre) suit ce rythme, sans promesse de miracle.",
+        "Ce résultat est modeste et c’est normal. Les citations arrivent d’abord sur les questions précises, puis s’étendent avec les sources externes. Notre offre de référencement IA suit ce rythme, sans promesse de miracle.",
       ],
     },
     {

@@ -80,7 +80,7 @@ export function AgentContactForm() {
       <div className="pa-form-done">
         <p className="pa-form-done-title">Demande envoyée.</p>
         <p className="pa-form-done-text">
-          Merci. Je reviens vers vous sous 24h pour cadrer votre premier agent.
+          Merci. Nous revenons vers vous sous 48 h maximum, souvent plus vite, pour cadrer votre premier agent.
         </p>
       </div>
     );

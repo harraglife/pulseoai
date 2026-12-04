@@ -1,7 +1,7 @@
 export const SITE_URL = "https://www.pulseoai.fr";
 export const SITE_NAME = "PulseoAI";
 export const SITE_DESCRIPTION =
-  "PulseoAI, agence GEO basée à Saint-Herblain, dans la métropole nantaise. Nous aidons les entreprises à être citées et recommandées par ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.";
+  "Agence IA à Nantes, agents IA sur mesure pour les PME";
 export const SITE_LOCALE = "fr_FR";
 export const ORG_EMAIL = "contact@pulseoai.fr";
 

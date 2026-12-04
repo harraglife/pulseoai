@@ -86,7 +86,7 @@ export async function POST(request: Request) {
           <tr>
             <td style="background:#0B0F1E;padding:32px 40px;">
               <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">
-                ${isAgent ? "Nouvelle demande agent IA" : "Nouvelle demande d'audit GEO"}
+                ${isAgent ? "Nouvelle demande agent IA" : "Nouvelle demande de contact"}
               </h1>
               <p style="margin:8px 0 0;color:rgba(255,255,255,0.7);font-size:14px;">
                 ${isAgent ? "Via le formulaire agents IA de pulseoai.fr" : "Via le formulaire pulseoai.fr/contact"}
@@ -156,7 +156,7 @@ export async function POST(request: Request) {
           <tr>
             <td style="background:#f8f9fa;padding:20px 40px;text-align:center;">
               <p style="margin:0;color:#6b7280;font-size:12px;">
-                PulseoAI · Agence GEO · Nantes, France
+                PulseoAI · Agence IA · Nantes, France
               </p>
             </td>
           </tr>
@@ -196,22 +196,14 @@ ${isAgent ? `
                 Nous avons bien reçu votre demande concernant un agent IA pour <strong>${escapeHtml(safeCompany)}</strong>.
               </p>
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
-                Nous revenons vers vous <strong>sous 24&nbsp;heures</strong> pour échanger sur la tâche que vous souhaitez confier à un agent.
+                Nous revenons vers vous <strong>sous 48&nbsp;heures maximum</strong>, souvent plus vite, pour échanger sur la tâche que vous souhaitez confier à un agent.
               </p>` : `
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
-                Nous avons bien reçu votre demande d'audit GEO pour <strong>${escapeHtml(safeCompany)}</strong>.
+                Nous avons bien reçu votre demande pour <strong>${escapeHtml(safeCompany)}</strong>.
               </p>
               <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.7;">
-                Notre équipe analyse la visibilité de votre entreprise sur les moteurs de recherche IA (ChatGPT, Claude, Gemini) et vous envoie votre rapport personnalisé <strong>sous 48&nbsp;heures</strong>.
-              </p>
-              <div style="background:#f0f4ff;border-left:4px solid #2547D0;border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;">
-                <p style="margin:0;color:#0B0F1E;font-size:14px;line-height:1.6;">
-                  <strong>Ce que contient votre audit&nbsp;:</strong><br />
-                  ✓ Test de visibilité sur 25+ requêtes stratégiques<br />
-                  ✓ Analyse de vos concurrents sur les moteurs IA<br />
-                  ✓ Recommandations personnalisées
-                </p>
-              </div>`}
+                Nous revenons vers vous <strong>sous 48&nbsp;heures maximum</strong>, souvent plus vite, pour parler de votre projet.
+              </p>`}
               <p style="margin:24px 0 0;color:#374151;font-size:15px;line-height:1.7;">
                 D'ici là, n'hésitez pas à nous contacter si vous avez des questions.
               </p>
@@ -225,7 +217,7 @@ ${isAgent ? `
           <tr>
             <td style="background:#f8f9fa;padding:20px 40px;text-align:center;">
               <p style="margin:0 0 4px;color:#6b7280;font-size:12px;">
-                PulseoAI · Agence GEO · Nantes, France
+                PulseoAI · Agence IA · Nantes, France
               </p>
               <a href="https://www.pulseoai.fr" style="color:#2547D0;font-size:12px;text-decoration:none;">
                 www.pulseoai.fr
@@ -244,14 +236,14 @@ ${isAgent ? `
       resend.emails.send({
         from: contactFromEmail,
         to: contactToEmail,
-        subject: isAgent ? `Nouvelle demande agent IA · ${body.hotel}` : `Nouvelle demande d'audit GEO — ${body.hotel}`,
+        subject: isAgent ? `Nouvelle demande agent IA · ${body.hotel}` : `Nouvelle demande de contact · ${body.hotel}`,
         html: notificationHtml,
         replyTo: body.email,
       }),
       resend.emails.send({
         from: contactFromEmail,
         to: body.email,
-        subject: isAgent ? "Votre demande d'agent IA a bien été reçue · PulseoAI" : "Votre demande d'audit GEO a bien été reçue — PulseoAI",
+        subject: isAgent ? "Votre demande d'agent IA a bien été reçue · PulseoAI" : "Votre demande a bien été reçue · PulseoAI",
         html: confirmationHtml,
       }),
     ]);

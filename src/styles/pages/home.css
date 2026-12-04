@@ -914,6 +914,8 @@ footer.bg-navy [class*="border-white"] { border-color: rgba(17, 17, 16, 0.12) !i
 }
 @media (min-width: 700px) { .tw-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1020px) { .tw-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+/* 4 cartes : 2 x 2 sur grand écran, pour éviter une carte seule sur la 2e ligne */
+@media (min-width: 1020px) { .tw-grid.tw-grid-2x2 { grid-template-columns: 1fr 1fr; max-width: 860px; } }
 
 /* carte : contour crayon pastel, interieur papier */
 .tw-card {

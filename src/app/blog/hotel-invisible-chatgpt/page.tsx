@@ -167,9 +167,6 @@ export default function HotelInvisibleChatGPT() {
                 Liens utiles
               </p>
               <div className="mt-3 flex flex-wrap gap-3 text-sm font-medium text-navy">
-                <Link href="/geo-hotellerie" className="rounded-full border border-navy/10 bg-white px-4 py-2 transition hover:border-cyan/30 hover:text-cyan">
-                  GEO h&ocirc;tellerie
-                </Link>
                 <Link href="/blog/geo-local-guide-entreprises" className="rounded-full border border-navy/10 bg-white px-4 py-2 transition hover:border-cyan/30 hover:text-cyan">
                   Guide GEO local
                 </Link>
@@ -395,9 +392,7 @@ export default function HotelInvisibleChatGPT() {
 
             <div className="rounded-[24px] border border-cyan/15 bg-cyan/5 p-5 text-[15px] text-navy/75">
               Pour les h&ocirc;tels, notre accompagnement{" "}
-              <Link href="/geo-hotellerie" className="font-semibold text-cyan hover:underline">
-                GEO h&ocirc;tellerie
-              </Link>{" "}
+              {"GEO h&ocirc;tellerie"}{" "}
               aide &agrave; analyser les requ&ecirc;tes voyageurs, les concurrents visibles et les
               sources cit&eacute;es par les IA.
             </div>
@@ -431,32 +426,29 @@ export default function HotelInvisibleChatGPT() {
             ]}
           />
 
-          {/* CTA : formulaire d'audit */}
+          {/* CTA : formulaire de contact */}
           <div className="ba-cta-form">
             <Image
               sizes="(max-width: 767px) 200px, 420px"
               src="/illustrations/VHl73R9s.png"
-              alt="Mascotte lion qui invite à demander un audit"
+              alt="Mascotte lion qui invite à parler de votre projet"
               width={1536}
               height={1536}
               loading="lazy"
               className="ba-lion"
             />
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy">
-              D&eacute;couvrez pourquoi votre h&ocirc;tel est invisible
+              Une tâche répétitive à confier à un agent IA ?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-navy/70">
-              Notre audit SEO / GEO analyse la visibilit&eacute; de votre
-              &eacute;tablissement sur ChatGPT, Gemini et Claude. Vous recevez un
-              diagnostic complet avec les causes identifi&eacute;es et un plan d&apos;action
-              personnalis&eacute;.
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48&nbsp;h maximum, souvent plus vite.
             </p>
             <div className="ba-form-wrap">
               <ContactForm />
             </div>
 
             <p className="ba-form-links">
-              <Link href="/contact">Obtenir un audit</Link>
+              <Link href="/contact">Parler de mon projet</Link>
             </p>
           </div>
 

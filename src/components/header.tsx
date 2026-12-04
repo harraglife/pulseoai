@@ -1,43 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 /**
  * Header du site en direction papier.
  * Remplace l'ancien Header, masque en CSS par PAPER_CSS.
+ * Le menu deroulant « Devenir visible sur les IA » a ete retire avec l'offre SEO / GEO.
+ * La FAQ, reecrite autour des agents IA, est un lien direct.
  */
 
-const SERVICES = [
-  { name: "Notre offre", href: "/offre" },
-  { name: "GEO Hôtellerie", href: "/geo-hotellerie" },
-  { name: "FAQ", href: "/faq" },
-];
-
 export function Header() {
-  const [openServices, setOpenServices] = useState(false);
   const [openMobile, setOpenMobile] = useState(false);
-  const [openMobileServices, setOpenMobileServices] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
 
-  // fermeture au clic exterieur et a la touche Echap
+  // fermeture du menu mobile a la touche Echap
   useEffect(() => {
-    function onClick(e: MouseEvent) {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpenServices(false);
-      }
-    }
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setOpenServices(false);
         setOpenMobile(false);
-        setOpenMobileServices(false);
       }
     }
-    document.addEventListener("mousedown", onClick);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onClick);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
@@ -54,38 +38,12 @@ export function Header() {
             Accueil
           </Link>
 
-          <div className="tn-drop-wrap" ref={wrapRef}>
-            <button
-              type="button"
-              className="tn-link tn-l2 tn-trigger"
-              aria-expanded={openServices}
-              aria-haspopup="true"
-              onClick={() => setOpenServices((v) => !v)}
-            >
-              Devenir visible sur les IA
-              <span className={`tn-caret${openServices ? " tn-caret-open" : ""}`} aria-hidden>
-                ▾
-              </span>
-            </button>
-
-            {openServices && (
-              <div className="tn-drop">
-                {SERVICES.map((item, i) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`tn-drop-link tn-d${i + 1}`}
-                    onClick={() => setOpenServices(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
           <Link href="/agents-ia" className="tn-link tn-l5">
             Recruter mon agent IA
+          </Link>
+
+          <Link href="/faq" className="tn-link tn-l2">
+            FAQ
           </Link>
 
           <Link href="/a-propos" className="tn-link tn-l3">
@@ -97,7 +55,7 @@ export function Header() {
         </nav>
 
         <Link href="/contact" className="tn-cta">
-          <span>Obtenez votre audit</span>
+          <span>Parler de mon projet</span>
         </Link>
 
         <button
@@ -116,33 +74,11 @@ export function Header() {
           <Link href="/" onClick={() => setOpenMobile(false)}>
             Accueil
           </Link>
-          <button
-            type="button"
-            className="tn-mobile-group"
-            aria-expanded={openMobileServices}
-            onClick={() => setOpenMobileServices((v) => !v)}
-          >
-            Devenir visible sur les IA
-            <span className={`tn-caret${openMobileServices ? " tn-caret-open" : ""}`} aria-hidden>
-              ▾
-            </span>
-          </button>
-          {openMobileServices &&
-            SERVICES.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="tn-mobile-sub"
-                onClick={() => {
-                  setOpenMobileServices(false);
-                  setOpenMobile(false);
-                }}
-              >
-                {item.name}
-              </Link>
-            ))}
           <Link href="/agents-ia" onClick={() => setOpenMobile(false)}>
             Recruter mon agent IA
+          </Link>
+          <Link href="/faq" onClick={() => setOpenMobile(false)}>
+            FAQ
           </Link>
           <Link href="/a-propos" onClick={() => setOpenMobile(false)}>
             À propos

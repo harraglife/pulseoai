@@ -74,8 +74,8 @@ export function ContactForm() {
         </div>
         <h3 className="text-xl font-bold text-navy">Demande envoy&eacute;e !</h3>
         <p className="mt-3 text-navy/70 leading-relaxed">
-          Merci ! Nous revenons vers vous sous 48&nbsp;h avec votre rapport
-          d&apos;audit GEO personnalis&eacute;.
+          Merci. Nous vous répondons sous 48&nbsp;h maximum, souvent plus
+          vite.
         </p>
       </div>
     );
@@ -234,7 +234,7 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            Obtenir un audit
+            Envoyer ma demande
             <Send className="ml-2 h-5 w-5" />
           </>
         )}

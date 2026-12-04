@@ -33,7 +33,7 @@ export default function NotFound() {
 
         <nav className="nf-links">
           <Link href="/">Accueil</Link>
-          <Link href="/offre">Notre offre</Link>
+          <Link href="/agents-ia">Notre offre</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Contact</Link>

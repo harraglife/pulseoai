@@ -20,9 +20,9 @@ export function OrganizationJsonLd() {
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    alternateName: ["Pulseo AI", "PulseoAI Agence GEO"],
+    alternateName: ["Pulseo AI"],
     description:
-      "Agence GEO (Generative Engine Optimization) basée à Saint-Herblain, dans la métropole nantaise. Experts en référencement IA pour l'hôtellerie, la restauration et les PME. Nous aidons les entreprises à apparaître dans les réponses de ChatGPT, Claude, Gemini et Perplexity.",
+      "Agence IA à Nantes qui conçoit des agents IA sur mesure pour les PME : prospection, service client, e-mails et recrutement.",
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
     image: `${SITE_URL}/og-image.png`,
@@ -40,23 +40,7 @@ export function OrganizationJsonLd() {
       latitude: ORG_LAT,
       longitude: ORG_LNG,
     },
-    areaServed: [
-      { "@type": "City", name: "Nantes" },
-      { "@type": "AdministrativeArea", name: "Nantes Métropole" },
-      { "@type": "AdministrativeArea", name: "Loire-Atlantique" },
-      { "@type": "Country", name: "France" },
-      { "@type": "Country", name: "Suisse" },
-      { "@type": "Country", name: "Maroc" },
-    ],
-    knowsAbout: [
-      "GEO",
-      "Generative Engine Optimization",
-      "AI Search Optimization",
-      "Hotel SEO",
-      "LLM Optimization",
-      "Schema.org",
-      "llms.txt",
-    ],
+    areaServed: ["Nantes", "Loire-Atlantique", "France", "Suisse"],
     founder: [
       { "@type": "Person", name: "Romain Duclos", jobTitle: "Fondateur" },
       { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Co-fondateur" },
@@ -64,57 +48,6 @@ export function OrganizationJsonLd() {
     foundingDate: "2026-01-15",
     foundingLocation: { "@type": "Place", name: "Nantes, France" },
     sameAs: SAME_AS,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Services GEO PulseoAI",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Audit GEO & SEO",
-            description:
-              "Analyse complète de votre visibilité dans les moteurs IA et traditionnels.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Contenu optimisé LLM",
-            description:
-              "Création de contenu structuré pour être cité par ChatGPT, Claude, Gemini et Perplexity.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Balisage technique Schema.org et llms.txt",
-            description:
-              "Implémentation des données structurées et fichiers utiles au référencement IA.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Stratégie de citations IA",
-            description:
-              "Développement de la présence de la marque sur les sources citées par les moteurs IA.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Monitoring IA",
-            description:
-              "Suivi mensuel de la visibilité dans les réponses générées par les moteurs IA.",
-          },
-        },
-      ],
-    },
   };
 
   // Téléphone émis uniquement s'il est renseigné (évite de publier un placeholder).
@@ -132,24 +65,17 @@ export function OrganizationJsonLd() {
         url: SITE_URL,
         name: SITE_NAME,
         description:
-          "Agence SEO / GEO pour améliorer la visibilité des entreprises dans Google et les moteurs IA.",
+          "Agence IA à Nantes, agents IA sur mesure pour les PME",
         inLanguage: "fr-FR",
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "Service",
         "@id": `${SITE_URL}/#service-geo`,
-        name: "Référencement IA (GEO) & SEO",
-        serviceType: "Generative Engine Optimization",
+        name: "Création d'agents IA sur mesure",
+        serviceType: "Création d'agents IA sur mesure",
         provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed: [
-          { "@type": "City", name: "Nantes" },
-          { "@type": "AdministrativeArea", name: "Loire-Atlantique" },
-          { "@type": "Country", name: "France" },
-        ],
-        description:
-          "Audit et optimisation de la visibilité d'une entreprise dans ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews, ainsi que sur Google.",
-        url: `${SITE_URL}/offre`,
+        areaServed: ["Nantes", "Loire-Atlantique", "France", "Suisse"],
       },
     ],
   };

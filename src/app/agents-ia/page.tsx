@@ -11,30 +11,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/agents-ia" },
 };
 
-// --- outils compatibles (bandeau defilant) ---
-const OUTILS_A = [
-  "Gmail",
-  "Google Calendar",
-  "Google Sheets",
-  "Google Drive",
-  "Slack",
-  "Notion",
-  "Airtable",
-  "HubSpot",
-  "Salesforce",
-  "Microsoft Teams",
-];
-const OUTILS_B = [
-  "Outlook",
-  "Excel",
-  "WhatsApp",
-  "Telegram",
-  "Jira",
-  "GitHub",
-  "Stripe",
-  "Zapier",
-  "Make",
-  "PostgreSQL",
+// --- outils que l'agent peut brancher, par domaine ---
+const OUTILS: { domaine: string; outils: string }[] = [
+  { domaine: "Messagerie", outils: "Gmail, Outlook, Microsoft Teams, Slack, WhatsApp Business, Instagram et Messenger" },
+  { domaine: "Agenda et documents", outils: "Google Agenda, Google Drive et Sheets, Excel et SharePoint, Notion, Calendly, Monday.com" },
+  { domaine: "CRM et vente", outils: "HubSpot, Salesforce, Pipedrive, Sellsy, Axonaut" },
+  { domaine: "Prospection et e-mailing", outils: "lemlist, Brevo" },
+  { domaine: "Service client et téléphonie", outils: "Zendesk, Intercom, Aircall, Ringover" },
+  { domaine: "Compta et paiement", outils: "Pennylane, Qonto, Stripe" },
+  { domaine: "E-commerce", outils: "Shopify, WooCommerce" },
+  { domaine: "Signature", outils: "Yousign" },
+  { domaine: "Recrutement", outils: "Teamtailor" },
+  { domaine: "Automatisation", outils: "Zapier, Make, n8n" },
 ];
 
 const FAQ = [
@@ -213,6 +201,7 @@ export default function AgentsIaPage() {
               {[
                 {
                   nom: "Commercial et prospection",
+                  cls: "pa-f1",
                   items: [
                     "Qualifier les demandes entrantes avant votre première lecture",
                     "Automatiser la relance client quand un devis reste sans réponse",
@@ -221,6 +210,7 @@ export default function AgentsIaPage() {
                 },
                 {
                   nom: "Devis et facturation",
+                  cls: "pa-f2",
                   items: [
                     "Automatiser les devis à partir de notes prises sur le terrain",
                     "Automatiser la relance des factures impayées, avec le ton adapté au retard",
@@ -229,6 +219,7 @@ export default function AgentsIaPage() {
                 },
                 {
                   nom: "Support et relation client",
+                  cls: "pa-f3",
                   items: [
                     "Automatiser le traitement des emails entrants, tri et priorisation",
                     "Répondre au premier niveau sur les questions qui reviennent chaque semaine",
@@ -236,7 +227,15 @@ export default function AgentsIaPage() {
                   ],
                 },
                 {
+                  nom: "Agent vocal",
+                  cls: "pa-f8",
+                  texte:
+                    "Il décroche à la place d’un standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA.",
+                  lien: "/blog/agent-ia-telephonique-pme",
+                },
+                {
                   nom: "Email et administratif",
+                  cls: "pa-f4",
                   items: [
                     "Automatiser les tâches administratives qui reviennent chaque semaine",
                     "Résumer votre boîte mail et sortir les points qui demandent une décision",
@@ -245,6 +244,7 @@ export default function AgentsIaPage() {
                 },
                 {
                   nom: "RH et recrutement",
+                  cls: "pa-f5",
                   items: [
                     "Trier les candidatures et préparer les entretiens",
                     "Suivre l’arrivée d’un nouveau salarié, étape par étape",
@@ -253,6 +253,7 @@ export default function AgentsIaPage() {
                 },
                 {
                   nom: "Pilotage et direction",
+                  cls: "pa-f6",
                   items: [
                     "Construire un rapport de situation à partir de plusieurs outils",
                     "Suivre votre marché et vos concurrents sans y passer vos soirées",
@@ -261,22 +262,31 @@ export default function AgentsIaPage() {
                 },
                 {
                   nom: "Métier et sectoriel",
+                  cls: "pa-f7",
                   items: [
                     "IA pour artisan : devis, planning, suivi de chantier",
                     "IA pour hôtel : demandes de réservation directe et réponses aux voyageurs",
                     "Agent IA pour PME et automatisation pour TPE, taillés pour votre métier",
                   ],
                 },
-              ].map((f, i) => (
-                <article key={f.nom} className={`pa-fam pa-f${i + 1}`}>
+              ].map((f: { nom: string; cls: string; items?: string[]; texte?: string; lien?: string }) => (
+                <article key={f.nom} className={`pa-fam ${f.cls}`}>
                   <h3 className="pa-fam-title">
                     <span className="pa-fam-mark">{f.nom}</span>
                   </h3>
-                  <ul className="pa-fam-list">
-                    {f.items.map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
+                  {f.items && (
+                    <ul className="pa-fam-list">
+                      {f.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {f.texte && <p className="pa-fam-text">{f.texte}</p>}
+                  {f.lien && (
+                    <p className="pa-fam-link">
+                      <Link href={f.lien}>Lire le guide</Link>
+                    </p>
+                  )}
                 </article>
               ))}
           </div>
@@ -286,26 +296,32 @@ export default function AgentsIaPage() {
         <section className="pa-section">
           <div className="pa-inner">
             <h2 className="pa-h2">
-              Vos <span className="pa-mark pa-mark-jaune">outils</span>, déjà
-              compatibles
+              Les <span className="pa-mark pa-mark-jaune">outils</span> que
+              votre agent peut brancher
             </h2>
+            <p className="pa-text">
+              Un agent se connecte aux outils qui exposent une interface de
+              connexion (API). La liste n&apos;est pas exhaustive.
+            </p>
           </div>
 
-          <div className="pa-marquee" aria-label="Outils sur lesquels un agent IA peut être connecté">
-            <div className="pa-track pa-track-a">
-              {[...OUTILS_A, ...OUTILS_A].map((o, i) => (
-                <span className="pa-chip" key={`a${i}`}>
-                  {o}
-                </span>
-              ))}
-            </div>
-            <div className="pa-track pa-track-b">
-              {[...OUTILS_B, ...OUTILS_B].map((o, i) => (
-                <span className="pa-chip" key={`b${i}`}>
-                  {o}
-                </span>
-              ))}
-            </div>
+          <div className="pa-tools-wrap">
+            <table className="pa-tools">
+              <thead>
+                <tr>
+                  <th scope="col">Domaine</th>
+                  <th scope="col">Outils</th>
+                </tr>
+              </thead>
+              <tbody>
+                {OUTILS.map((o) => (
+                  <tr key={o.domaine}>
+                    <th scope="row">{o.domaine}</th>
+                    <td>{o.outils}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <div className="pa-inner">
@@ -321,14 +337,14 @@ export default function AgentsIaPage() {
         <section className="pa-section">
           <div className="pa-inner">
             <h2 className="pa-h2">
-              De l&apos;installation{" "}
-              <span className="pa-mark pa-mark-bleu">à vie</span>
+              Installation, puis{" "}
+              <span className="pa-mark pa-mark-bleu">maintenance incluse</span>
             </h2>
 
             <div className="pa-steps">
               <article className="pa-step pa-s1">
                 <span className="pa-step-num">01</span>
-                <h3 className="pa-step-title">Vous me contactez</h3>
+                <h3 className="pa-step-title">Vous nous contactez</h3>
                 <p className="pa-step-text">
                   On échange sur votre quotidien et ce qui vous fait perdre du
                   temps.
@@ -347,7 +363,7 @@ export default function AgentsIaPage() {
 
               <article className="pa-step pa-s3">
                 <span className="pa-step-num">03</span>
-                <h3 className="pa-step-title">Je construis et je livre</h3>
+                <h3 className="pa-step-title">Nous construisons et livrons</h3>
                 <p className="pa-step-text">
                   Comptez environ un mois entre le premier échange et un agent
                   qui tourne dans vos outils. Ce mois sert à connecter les accès,
@@ -359,10 +375,12 @@ export default function AgentsIaPage() {
 
               <article className="pa-step pa-s4">
                 <span className="pa-step-num">04</span>
-                <h3 className="pa-step-title">Je reste là</h3>
+                <h3 className="pa-step-title">Nous restons là</h3>
                 <p className="pa-step-text">
-                  Maintenance, mises à jour, ajustements. Un agent vit avec
-                  votre entreprise, il évolue avec elle.
+                  Un abonnement mensuel couvre la maintenance, les mises à jour
+                  et les modifications au fil du temps. Son montant dépend de
+                  l&apos;agent et de ce qu&apos;il prend en charge. Un agent vit
+                  avec votre entreprise, il évolue avec elle.
                 </p>
               </article>
             </div>
@@ -430,7 +448,8 @@ export default function AgentsIaPage() {
               <h2 className="pa-h2">Parlons de votre premier agent.</h2>
             </div>
             <p className="pa-lead">
-              Dites-moi ce qui vous prend du temps. Je vous réponds sous 24h.
+              Dites-nous ce qui vous prend du temps. Nous vous répondons sous 48 h
+              maximum, souvent plus vite.
             </p>
 
             <AgentContactForm />

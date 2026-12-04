@@ -254,9 +254,7 @@ export default function SchemaOrgGuideCompletGeo() {
                 les sources citées par les IA
               </Link>
               {" et "}
-              <Link href="/offre" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                notre offre SEO / GEO
-              </Link>
+              {"notre offre SEO / GEO"}
               .
             </div>
 
@@ -1392,31 +1390,29 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
             ]}
           />
 
-          {/* CTA : formulaire d'audit */}
+          {/* CTA : formulaire de contact */}
           <div className="ba-cta-form">
             <Image
               sizes="(max-width: 767px) 200px, 420px"
               src="/illustrations/VHl73R9s.png"
-              alt="Mascotte lion qui invite à demander un audit"
+              alt="Mascotte lion qui invite à parler de votre projet"
               width={1536}
               height={1536}
               loading="lazy"
               className="ba-lion"
             />
             <h2 className="text-[20px] sm:text-2xl font-bold">
-              Besoin d'aide pour votre balisage Schema.org ?
+              Une tâche répétitive à confier à un agent IA ?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-white/80">
-              Nous auditons votre site, identifions les balisages manquants
-              et implémentons un Schema.org complet optimisé
-              pour le GEO. Résultats mesurables en quelques semaines.
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48&nbsp;h maximum, souvent plus vite.
             </p>
             <div className="ba-form-wrap">
               <ContactForm />
             </div>
 
             <p className="ba-form-links">
-              <Link href="/contact">Demander un audit Schema.org</Link>
+              <Link href="/contact">Parler de mon projet</Link>
             </p>
           </div>
 

@@ -7,24 +7,24 @@ import { ContactForm } from "@/components/contact-form";
 import "@/styles/pages/a-propos.css";
 
 export const metadata: Metadata = {
-  title: "À propos · Agence SEO / GEO Nantes et Saint-Herblain",
+  title: "À propos · Agence IA Nantes pour les PME",
   description:
-    "Découvrez PulseoAI, agence SEO / GEO basée à Saint-Herblain, près de Nantes. Nous aidons les entreprises à être visibles sur Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.",
+    "PulseoAI, agence IA à Nantes, conçoit des agents IA sur mesure pour les PME. Découvrez les fondateurs, notre méthode et nos zones : France et Suisse.",
   openGraph: {
-    title: "À propos | PulseoAI, agence SEO / GEO Nantes et Saint-Herblain",
+    title: "À propos · PulseoAI, agence IA à Nantes pour les PME",
     description:
-      "Découvrez PulseoAI, agence SEO / GEO basée à Saint-Herblain, près de Nantes. Nous aidons les entreprises à être visibles sur Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.",
+      "PulseoAI, agence IA à Nantes, conçoit des agents IA sur mesure pour les PME. Découvrez les fondateurs, notre méthode et nos zones : France et Suisse.",
     url: "https://www.pulseoai.fr/a-propos",
     siteName: "PulseoAI",
     locale: "fr_FR",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "PulseoAI – À propos" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "PulseoAI" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "À propos | PulseoAI, agence SEO / GEO Nantes et Saint-Herblain",
+    title: "À propos · PulseoAI, agence IA à Nantes pour les PME",
     description:
-      "Découvrez PulseoAI, agence SEO / GEO basée à Saint-Herblain, près de Nantes. Nous aidons les entreprises à être visibles sur Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.",
+      "PulseoAI, agence IA à Nantes, conçoit des agents IA sur mesure pour les PME. Découvrez les fondateurs, notre méthode et nos zones : France et Suisse.",
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/a-propos" },
@@ -54,7 +54,7 @@ const personJsonLd = [
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Romain Duclos",
-    jobTitle: "Fondateur, stratégie SEO / GEO",
+    jobTitle: "Fondateur, stratégie",
     image: "https://www.pulseoai.fr/team/romain.jpg",
     worksFor: {
       "@id": "https://www.pulseoai.fr/#organization",
@@ -76,41 +76,41 @@ const personJsonLd = [
 const whyCards = [
   {
     k: "ap-k1",
-    title: "Le SEO reste essentiel",
-    text: "Google reste un canal majeur. Nous continuons à travailler les fondamentaux SEO : structure, contenus, clarté, maillage et intention de recherche.",
+    title: "Une tâche, un agent",
+    text: "Chaque agent est conçu pour une tâche précise de votre entreprise, selon vos règles et vos outils.",
   },
   {
     k: "ap-k2",
-    title: "Le GEO devient stratégique",
-    text: "Les moteurs IA synthétisent les réponses et recommandent quelques marques. Si vous n’êtes pas cité, vous êtes absent de la décision.",
+    title: "Dans vos outils",
+    text: "L’agent travaille dans les outils de votre entreprise, avec les accès que vous lui donnez, et vous pouvez les retirer à tout moment.",
   },
   {
     k: "ap-k3",
-    title: "Les deux se complètent",
-    text: "Notre rôle : connecter votre visibilité Google et votre visibilité IA dans une stratégie SEO / GEO lisible et mesurable.",
+    title: "Vous gardez la main",
+    text: "Les actions sensibles passent par votre validation. Vos données restent sur des serveurs sécurisés dont vous gardez le contrôle.",
   },
 ];
 
 const methodCards = [
   {
     k: "ap-k1",
-    title: "Audit SEO / GEO",
-    text: "Nous analysons votre visibilité sur Google et dans les moteurs IA pour comprendre où votre entreprise apparaît, où elle est absente et quels concurrents prennent la place.",
+    title: "Vous nous contactez",
+    text: "On échange sur votre quotidien et ce qui vous fait perdre du temps.",
   },
   {
     k: "ap-k2",
-    title: "Clarté de l’entité",
-    text: "Nous aidons les moteurs de recherche et les IA à comprendre qui vous êtes, ce que vous proposez, pour qui, dans quelle zone et avec quelles preuves.",
+    title: "On cadre le projet",
+    text: "On identifie le bon premier cas, celui qui a le plus d’impact et le moins de risque. On définit ce que l’agent fait seul et ce qu’il vous soumet.",
   },
   {
     k: "ap-k3",
-    title: "Contenus optimisés IA",
-    text: "Nous créons ou optimisons les pages, FAQ, guides et contenus que les moteurs IA peuvent comprendre, citer et réutiliser dans leurs réponses.",
+    title: "Nous construisons et livrons",
+    text: "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. Vous relisez ses premières sorties et on ajuste avant de lui laisser la main.",
   },
   {
     k: "ap-k4",
-    title: "Citations et sources",
-    text: "Nous renforçons les sources externes, fiches, avis, annuaires et mentions qui crédibilisent votre marque aux yeux des moteurs IA.",
+    title: "Nous restons là",
+    text: "Un abonnement mensuel couvre la maintenance, les mises à jour et les modifications au fil du temps. Un agent vit avec votre entreprise, il évolue avec elle.",
   },
 ];
 
@@ -118,11 +118,11 @@ const founderCards = [
   {
     k: "ap-k5",
     name: "Romain Duclos",
-    role: "Fondateur · stratégie SEO / GEO",
+    role: "Fondateur · stratégie",
     photo: "/team/romain.jpg",
     objectPosition: "50% 30%",
-    text: "Romain pilote la vision SEO / GEO de PulseoAI. Il travaille sur la compréhension des moteurs IA, les stratégies de visibilité, les contenus optimisés et le positionnement des marques dans Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.",
-    focus: "Focus : stratégie, contenu, visibilité IA, acquisition.",
+    text: "Romain a fondé PulseoAI et en pilote la stratégie. Son travail a d’abord porté sur la façon dont Google et les moteurs IA comprennent les entreprises, avant d’orienter l’agence vers les agents IA pour les PME.",
+    focus: "Focus : stratégie et vision de l’agence.",
   },
   {
     k: "ap-k6",
@@ -144,15 +144,15 @@ const sectors = [
   "Marques e-commerce",
 ];
 
-const piloted = [
-  "Visibilité sur Google",
-  "Présence dans ChatGPT",
-  "Citations dans Gemini, Claude, Perplexity",
-  "Sources utilisées par les IA",
-  "Contenus optimisés SEO / GEO",
-  "Monitoring mensuel",
-  "Concurrents cités",
-  "Priorités d’action",
+const agents = [
+  "Agent de prospection",
+  "Assistant IA du dirigeant",
+  "Agent commercial",
+  "Agent service client",
+  "Agent administratif",
+  "Agent e-mails",
+  "Agent de recrutement",
+  "Agent vocal",
 ];
 
 
@@ -184,27 +184,27 @@ export default function AProposPage() {
           </nav>
 
           <h1>
-            PulseoAI aide les entreprises à devenir visibles sur{" "}
-            <span className="ap-m ap-m2">Google et dans les IA</span>.
+            PulseoAI conçoit des{" "}
+            <span className="ap-m ap-m2">agents IA sur mesure</span> pour les PME.
           </h1>
 
           <p className="ap-lead">
-            Nous sommes une agence SEO / GEO basée à Saint-Herblain, près de Nantes. Nous aidons les hôtels, restaurants, commerces, PME et marques à être compris, cités et recommandés par Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.
+            Nous sommes une agence IA basée à Saint-Herblain, près de Nantes. Nous concevons des agents IA qui prennent en charge les tâches répétitives des PME, partout en France et en Suisse.
           </p>
 
           <div className="ap-chips">
-            <span className="ap-chip">Nantes + France</span>
-            <span className="ap-chip">Google + IA</span>
-            <span className="ap-chip">Audit SEO / GEO</span>
-            <span className="ap-chip">Monitoring IA</span>
+            <span className="ap-chip">Nantes, France, Suisse</span>
+            <span className="ap-chip">Agents IA sur mesure</span>
+            <span className="ap-chip">Tous secteurs</span>
+            <span className="ap-chip">Maintenance incluse</span>
           </div>
 
           <div className="ap-cta">
             <Link href="/contact" className="ap-btn ap-btn-1">
-              Obtenir un audit
+              Parler de mon projet
             </Link>
-            <Link href="/offre" className="ap-btn ap-btn-2">
-              Découvrir notre offre
+            <Link href="/agents-ia" className="ap-btn ap-btn-2">
+              Découvrir nos agents IA
             </Link>
           </div>
         </div>
@@ -214,14 +214,14 @@ export default function AProposPage() {
       <section className="ap">
         <div className="ap-inner">
           <h2>
-            Le déclic : vos clients ne cherchent{" "}
-            <span className="ap-m ap-m3">plus seulement sur Google</span>.
+            Le déclic : vos équipes passent trop de temps sur des{" "}
+            <span className="ap-m ap-m3">tâches répétitives</span>.
           </h2>
           <p className="ap-lead">
-            PulseoAI est né d’un constat simple : les clients utilisent déjà ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews pour comparer, choisir et décider. Pourtant, beaucoup d’entreprises restent invisibles dans ces réponses.
+            Relancer les devis, répondre aux mêmes questions, trier les e-mails, saisir les mêmes informations : ces tâches reviennent chaque jour et prennent le temps de vos équipes.
           </p>
           <p className="ap-lead">
-            Une entreprise peut être bien positionnée sur Google, avoir un bon site, de bons avis, et pourtant ne jamais être citée par les moteurs IA. C’est ce décalage que nous avons voulu résoudre.
+            Un agent IA peut les prendre en charge de bout en bout, selon vos règles et vos outils.
           </p>
         </div>
 
@@ -241,24 +241,24 @@ export default function AProposPage() {
       <section className="ap">
         <div className="ap-inner">
           <h2>
-            <span className="ap-m ap-m4">Reprendre le contrôle</span> de votre visibilité.
+            <span className="ap-m ap-m4">Libérer du temps</span> à vos équipes.
           </h2>
           <p className="ap-lead">
-            Notre mission est d’aider les entreprises à reprendre le contrôle de leur visibilité dans l’ère de la recherche IA. Nous auditons votre présence, identifions les lacunes, optimisons vos contenus, renforçons vos sources et suivons vos progrès mois après mois.
+            Notre mission est de concevoir avec vous des agents IA qui prennent en charge les tâches répétitives de votre entreprise, puis de les faire évoluer avec elle.
           </p>
           <p className="ap-lead">
-            Que vous soyez hôtelier, restaurateur, commerçant, dirigeant de PME ou marque e-commerce, l’objectif reste le même : être visible sur les requêtes qui comptent vraiment, générer une demande plus qualifiée et réduire votre dépendance à l’acquisition payante ou aux plateformes intermédiaires.
+            Basés à Saint-Herblain, près de Nantes, nous intervenons en Loire-Atlantique, partout en France et en Suisse.
           </p>
         </div>
 
         <div className="ap-solo">
           <div className="ap-card ap-k4">
             <h3>
-              <span>Ce que nous pilotons</span>
+              <span>Les agents que nous concevons</span>
             </h3>
-            <p>Une lecture claire de votre visibilité Google + IA.</p>
+            <p>Huit agents, chacun dédié à une partie de votre activité.</p>
             <ul className="ap-list">
-              {piloted.map((item) => (
+              {agents.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
@@ -270,8 +270,8 @@ export default function AProposPage() {
       <section className="ap">
         <div className="ap-inner">
           <h2>
-            Une méthode claire pour être{" "}
-            <span className="ap-m ap-m5">compris, cité et recommandé</span>.
+            Une méthode claire, du{" "}
+            <span className="ap-m ap-m5">premier échange</span> à la maintenance.
           </h2>
         </div>
 
@@ -288,7 +288,7 @@ export default function AProposPage() {
 
         <div className="ap-inner">
           <p className="ap-note">
-            Suivi mensuel inclus : prompts clients, citations IA, concurrents recommandés, sources citées et prochaines priorités.
+            Le budget est fixé avec vous avant le lancement, pour chaque agent.
           </p>
         </div>
       </section>
@@ -298,10 +298,10 @@ export default function AProposPage() {
         <div className="ap-inner">
           <h2>
             Deux profils, une même conviction :{" "}
-            <span className="ap-m ap-m6">la visibilité IA</span> devient un canal d’acquisition.
+            <span className="ap-m ap-m6">un agent IA</span> doit faire gagner du temps à votre entreprise.
           </h2>
           <p className="ap-lead">
-            PulseoAI est porté par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre le SEO / GEO compréhensible, mesurable et utile au business.
+            PulseoAI est porté par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
           </p>
         </div>
 
@@ -328,17 +328,26 @@ export default function AProposPage() {
             </div>
           ))}
         </div>
+
+        <div className="ap-inner">
+          <p className="ap-note">
+            Pour nous joindre :{" "}
+            <a href="mailto:contact@pulseoai.fr">contact@pulseoai.fr</a> ou{" "}
+            <a href="tel:+33695771783">06 95 77 17 83</a>. 17 rue Océane,
+            44800 Saint-Herblain.
+          </p>
+        </div>
       </section>
 
       {/* ---------------------------- SECTEURS ------------------------- */}
       <section className="ap">
         <div className="ap-inner">
           <h2>
-            Une expertise née dans{" "}
-            <span className="ap-m ap-m7">l’hôtellerie</span>, pensée pour tous les secteurs.
+            Des agents IA pensés pour{" "}
+            <span className="ap-m ap-m7">tous les secteurs</span>.
           </h2>
           <p className="ap-lead">
-            PulseoAI a construit une partie forte de son expertise sur l’hôtellerie, un secteur où la visibilité, les avis, les plateformes et les réservations directes sont critiques. Aujourd’hui, notre méthode SEO / GEO s’applique aussi aux restaurants, commerces, services, PME, entreprises B2B et marques e-commerce.
+            PulseoAI a construit une partie de son expérience avec des hôtels. Aujourd’hui, nos agents IA s’adressent aux PME de tous les secteurs.
           </p>
         </div>
 
@@ -354,7 +363,7 @@ export default function AProposPage() {
 
         <div className="ap-inner">
           <p className="ap-lead">
-            Chaque secteur a ses propres requêtes, sources, concurrents et signaux. Notre travail consiste à adapter la stratégie SEO / GEO à votre réalité business.
+            Chaque métier a ses propres tâches, ses outils et ses règles. Notre travail consiste à adapter l’agent à votre réalité.
           </p>
         </div>
       </section>
@@ -365,18 +374,18 @@ export default function AProposPage() {
           <Image
             sizes="(max-width: 767px) 200px, 420px"
             src="/illustrations/VHl73R9s.png"
-            alt="Mascotte lion qui invite à demander un audit"
+            alt="Mascotte lion qui invite à parler de votre projet"
             width={1536}
             height={1536}
             loading="lazy"
             className="ap-lion"
           />
           <h2>
-            Envie de savoir si votre entreprise est visible dans les{" "}
-            <span className="ap-m ap-m1">réponses IA</span> ?
+            Une tâche répétitive à confier à un{" "}
+            <span className="ap-m ap-m1">agent IA</span> ?
           </h2>
           <p className="ap-lead">
-            Nous analysons votre présence sur Google, ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews, puis nous vous montrons les requêtes, les concurrents et les sources qui comptent.
+            Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
           </p>
         </div>
 

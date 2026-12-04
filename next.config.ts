@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         destination: "/",
         statusCode: 301,
       },
+      {
+        // offre SEO / GEO arretee : la page agence locale renvoie vers l'accueil, page de l'agence IA a Nantes
+        source: "/agence-seo-geo-nantes",
+        destination: "/",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

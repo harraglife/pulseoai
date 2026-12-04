@@ -135,9 +135,9 @@ export default function BlogPage() {
 
           <div className="bl-cta">
             <Link href="/contact" className="bl-btn bl-btn-1">
-              Obtenir un audit
+              Parler de mon projet
             </Link>
-            <Link href="/offre" className="bl-btn bl-btn-2">
+            <Link href="/agents-ia" className="bl-btn bl-btn-2">
               Découvrir notre offre
             </Link>
           </div>
@@ -272,9 +272,9 @@ export default function BlogPage() {
 
           <div className="bl-cta">
             <Link href="/contact" className="bl-btn bl-btn-1">
-              Obtenir un audit
+              Parler de mon projet
             </Link>
-            <Link href="/offre" className="bl-btn bl-btn-2">
+            <Link href="/agents-ia" className="bl-btn bl-btn-2">
               Découvrir notre offre
             </Link>
           </div>

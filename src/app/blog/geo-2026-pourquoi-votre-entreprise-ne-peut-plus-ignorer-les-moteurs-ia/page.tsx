@@ -182,9 +182,7 @@ export default function Geo2026PourquoiVotreEntreprise() {
                 la méthode d’audit SEO / GEO
               </Link>
               {" et "}
-              <Link href="/offre" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                notre accompagnement
-              </Link>
+              {"notre accompagnement"}
               .
             </div>
 
@@ -471,32 +469,29 @@ export default function Geo2026PourquoiVotreEntreprise() {
             ]}
           />
 
-          {/* CTA : formulaire d'audit */}
+          {/* CTA : formulaire de contact */}
           <div className="ba-cta-form">
             <Image
               sizes="(max-width: 767px) 200px, 420px"
               src="/illustrations/VHl73R9s.png"
-              alt="Mascotte lion qui invite à demander un audit"
+              alt="Mascotte lion qui invite à parler de votre projet"
               width={1536}
               height={1536}
               loading="lazy"
               className="ba-lion"
             />
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy">
-              Votre entreprise est elle visible sur les moteurs IA ?
+              Une tâche répétitive à confier à un agent IA ?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-navy/70">
-              Notre audit SEO / GEO analyse la visibilité de votre entreprise
-              sur ChatGPT, Gemini, Claude et Copilot. Vous recevez un diagnostic complet
-              avec un plan d'action personnalisé pour apparaître dans
-              les réponses IA.
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48&nbsp;h maximum, souvent plus vite.
             </p>
             <div className="ba-form-wrap">
               <ContactForm />
             </div>
 
             <p className="ba-form-links">
-              <Link href="/contact">Obtenir un audit</Link>
+              <Link href="/contact">Parler de mon projet</Link>
             </p>
           </div>
 

@@ -1,7 +1,7 @@
 export type ArticleMention = {
   "@type": "Thing";
   name: string;
-  url: string;
+  url?: string;
 };
 
 export type ArticleAbout = {
@@ -46,9 +46,10 @@ const mentionUrls = {
   Gmail: "https://mail.google.com",
   Bpifrance: "https://www.bpifrance.fr",
   Perplexity: "https://www.perplexity.ai",
-  "SEO IA": "https://www.pulseoai.fr/offre",
-  GEO: "https://www.pulseoai.fr/offre",
-  "SEO local": "https://www.pulseoai.fr/agence-seo-geo-nantes",
+  // Pages PulseoAI supprimees (offre SEO / GEO arretee) : mention sans URL.
+  "SEO IA": "",
+  GEO: "",
+  "SEO local": "",
   "Schema.org": "https://schema.org",
   "JSON-LD": "https://json-ld.org",
   Wikipedia: "https://www.wikipedia.org",
@@ -70,7 +71,7 @@ function buildMentions(names: Array<keyof typeof mentionUrls>): ArticleMention[]
   return names.map((name) => ({
     "@type": "Thing",
     name,
-    url: mentionUrls[name],
+    ...(mentionUrls[name] ? { url: mentionUrls[name] } : {}),
   }));
 }
 

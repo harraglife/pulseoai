@@ -4,13 +4,8 @@ import { ExternalLink, Mail } from "lucide-react";
 
 const footerNav = {
   services: [
-    { name: "Notre offre", href: "/offre" },
-    { name: "Agence SEO / GEO Nantes", href: "/agence-seo-geo-nantes" },
-    { name: "GEO Hôtellerie", href: "/geo-hotellerie" },
+    { name: "Agence IA Nantes", href: "/" },
     { name: "Recruter son agent IA", href: "/agents-ia" },
-    { name: "Audit SEO / GEO", href: "/contact" },
-    { name: "Référencement IA", href: "/offre" },
-    { name: "Monitoring IA", href: "/offre" },
   ],
   ressources: [
     { name: "FAQ", href: "/faq" },
@@ -37,7 +32,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-[14px] leading-7 text-white/68">
-              PulseoAI, agence SEO / GEO. Nous aidons les entreprises à être visibles sur Google et dans les réponses IA, et nous installons des agents IA dans leurs outils.
+              PulseoAI, agence IA à Nantes qui conçoit des agents IA sur mesure pour les PME.
             </p>
             <div className="mt-5 flex items-center gap-4">
               <a
@@ -104,7 +99,7 @@ export function Footer() {
                   06 95 77 17 83
                 </a>
               </p>
-              <p>Nantes, France</p>
+              <p>17 rue Océane, 44800 Saint-Herblain</p>
               <p>
                 <a
                   href="https://www.linkedin.com/company/pulseoai-fr"

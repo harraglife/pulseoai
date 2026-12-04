@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
 /**
- * Pop-up des deux offres (audit visibilite IA / agents IA).
+ * Pop-up de l'offre agents IA.
  * - Apparait apres 20 s sur le site, une seule fois par visite (sessionStorage).
  * - Rien dans le HTML serveur : le contenu n'existe qu'apres le minuteur, cote navigateur.
  *   Google et les IA ne le voient pas, il ne modifie ni le texte des pages ni leur mise en page.
@@ -107,22 +107,12 @@ export function SitePopup() {
           <X className="size-5" aria-hidden />
         </button>
         <p id="site-popup-title" className="site-popup-title">
-          On peut vous aider sur deux sujets
+          Une tâche répétitive à confier à un agent IA ?
         </p>
-        <div className="site-popup-grid">
-          <div className="site-popup-offer">
-            <p className="site-popup-kicker">Visibilité IA</p>
-            <p className="site-popup-name">Audit de visibilité IA offert</p>
-            <p className="site-popup-text">
-              On regarde si ChatGPT, Gemini et Perplexity citent votre entreprise, et qui est cité à votre place.
-            </p>
-            <Link href="/contact" className="pa-btn pa-btn-primary site-popup-btn" onClick={close}>
-              Obtenir mon audit
-            </Link>
-          </div>
+        <div className="site-popup-grid site-popup-grid-single">
           <div className="site-popup-offer">
             <p className="site-popup-kicker">Agents IA</p>
-            <p className="site-popup-name">Un agent IA qui bosse pour vous 24h/24</p>
+            <p className="site-popup-name">Un agent IA qui bosse pour vous</p>
             <p className="site-popup-text">
               Décrivez une tâche qui vous prend du temps, on vous dit si un agent IA peut s&apos;en charger.
             </p>

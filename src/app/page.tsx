@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactForm } from "@/components/contact-form";
 import "@/styles/pages/home.css";
 
 /**
@@ -13,13 +12,13 @@ import "@/styles/pages/home.css";
  */
 
 export const metadata: Metadata = {
-  title: "R\u00e9f\u00e9rencement ChatGPT et agence GEO \u00e0 Nantes \u00b7 PulseoAI",
+  title: { absolute: "Agence IA Nantes sur mesure, sp\u00e9cialis\u00e9e pour les PME" },
   description:
-    "Faites appara\u00eetre votre entreprise sur ChatGPT, Claude et Gemini. PulseoAI, agence GEO \u00e0 Nantes. Experts h\u00f4tellerie et PME.",
+    "Agence IA Nantes sur mesure pour PME : agents IA de prospection, service client, e-mails et recrutement. Nantes, France, Suisse.",
   openGraph: {
-    title: "PulseoAI \u00b7 Agence GEO, experts en r\u00e9f\u00e9rencement IA",
+    title: "Agence IA Nantes sur mesure, sp\u00e9cialis\u00e9e pour les PME",
     description:
-      "Faites appara\u00eetre votre entreprise sur ChatGPT, Claude et Gemini. PulseoAI, agence GEO \u00e0 Nantes.",
+      "Agence IA Nantes sur mesure pour PME : agents IA de prospection, service client, e-mails et recrutement. Nantes, France, Suisse.",
     url: "https://www.pulseoai.fr",
     siteName: "PulseoAI",
     locale: "fr_FR",
@@ -29,15 +28,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "PulseoAI \u2013 Agence GEO",
+        alt: "PulseoAI",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PulseoAI \u00b7 Agence GEO, experts en r\u00e9f\u00e9rencement IA",
+    title: "Agence IA Nantes sur mesure, spécialisée pour les PME",
     description:
-      "Faites appara\u00eetre votre entreprise sur ChatGPT, Claude et Gemini.",
+      "Agence IA Nantes sur mesure pour PME : agents IA de prospection, service client, e-mails et recrutement. Nantes, France, Suisse.",
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/" },
@@ -46,28 +45,20 @@ export const metadata: Metadata = {
 /** FAQ affichee en bas de page, source unique du balisage FAQPage. */
 const HOME_FAQ = [
   {
-    q: "Qu\u2019est-ce que le r\u00e9f\u00e9rencement IA ?",
-    a: "Le r\u00e9f\u00e9rencement IA consiste \u00e0 rendre une entreprise compr\u00e9hensible, cr\u00e9dible et citable dans les r\u00e9ponses g\u00e9n\u00e9r\u00e9es par ChatGPT, Gemini, Perplexity, Google AI Overviews et les nouveaux moteurs de recherche.",
+    q: "Qu\u2019est-ce qu\u2019un agent IA ?",
+    a: "Un programme qui prend en charge une t\u00e2che r\u00e9p\u00e9titive de votre entreprise, de bout en bout, selon vos r\u00e8gles et vos outils.",
   },
   {
-    q: "Quelle diff\u00e9rence entre SEO et GEO ?",
-    a: "Le SEO aide votre site \u00e0 appara\u00eetre dans Google. Le GEO ajoute une couche : faire comprendre votre marque aux moteurs IA pour qu\u2019elle puisse \u00eatre cit\u00e9e, recommand\u00e9e ou utilis\u00e9e comme source dans les r\u00e9ponses.",
+    q: "Combien co\u00fbte un agent IA ?",
+    a: "Le prix d\u00e9pend de la t\u00e2che et de son p\u00e9rim\u00e8tre. Le budget est fix\u00e9 avec vous avant le lancement, pour chaque agent.",
   },
   {
-    q: "Comment appara\u00eetre dans ChatGPT ?",
-    a: "Il faut clarifier votre offre, structurer vos contenus, travailler vos entit\u00e9s, renforcer vos sources externes, utiliser un balisage Schema.org coh\u00e9rent et suivre les requ\u00eates o\u00f9 vos clients cherchent une solution.",
+    q: "Mes donn\u00e9es sont-elles en s\u00e9curit\u00e9 ?",
+    a: "L\u2019h\u00e9bergement d\u00e9pend du projet, mais vos donn\u00e9es restent sur des serveurs s\u00e9curis\u00e9s dont vous gardez le contr\u00f4le, au m\u00eame titre que nous. L\u2019agent travaille dans les outils de votre entreprise, avec les acc\u00e8s que vous lui donnez, et vous pouvez les retirer \u00e0 tout moment. Les actions sensibles passent par votre validation.",
   },
   {
-    q: "Le GEO remplace-t-il le SEO ?",
-    a: "Non. Le GEO compl\u00e8te le SEO. Les bases restent importantes : indexation, pages claires, maillage interne, autorit\u00e9, contenus utiles et performance technique.",
-  },
-  {
-    q: "Combien de temps faut-il pour \u00eatre visible dans les r\u00e9ponses IA ?",
-    a: "Cela d\u00e9pend du march\u00e9, de la concurrence et de l\u2019\u00e9tat du site. En g\u00e9n\u00e9ral, le travail se construit sur plusieurs mois : audit, contenus, structuration, citations, suivi et ajustements.",
-  },
-  {
-    q: "PulseoAI travaille avec quels types d\u2019entreprises ?",
-    a: "PulseoAI accompagne les PME, h\u00f4tels, restaurants, commerces, e-commerce, services locaux et entreprises B2B qui veulent am\u00e9liorer leur visibilit\u00e9 sur Google et dans les moteurs IA.",
+    q: "Combien de temps faut-il pour mettre en place un agent ?",
+    a: "Comptez environ un mois entre le premier \u00e9change et un agent qui tourne dans vos outils.",
   },
 ] as const;
 
@@ -103,31 +94,25 @@ export default function Home() {
 
       <section className="th-hero">
         <div className="th-inner">
-          {/* H1 et sous-titre repris tels quels de la home (SEO inchange) */}
           <h1 className="th-title">
-            Pendant que vous lisez ça, vos{" "}
             <span className="th-mark">
-              <span>clients</span>
+              <span>Agence IA</span>
             </span>{" "}
-            choisissent votre{" "}
+            Nantes sur mesure, spécialisée pour les{" "}
             <span className="th-mark">
-              <span>concurrent</span>
-            </span>{" "}
-            sur{" "}
-            <span className="th-mark">
-              <span>ChatGPT</span>
+              <span>PME</span>
             </span>
           </h1>
 
           <p className="th-sub">
-            Vos clients cherchent sur ChatGPT, Gemini, Perplexity, Claude et
-            Google. PulseoAI fait en sorte qu&apos;ils vous trouvent.
+            Des agents IA conçus avec vous, qui prennent en charge les tâches
+            répétitives de votre entreprise.
           </p>
 
           {/* lion au centre, un bouton de chaque cote */}
           <div className="th-stage">
             <a href="/contact" className="th-btn th-btn-primary">
-              <span>Devenir visible sur l&apos;IA</span>
+              <span>Parler de mon projet</span>
             </a>
 
             <div className="th-stage-lion">
@@ -149,63 +134,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- SECTION DOULEUR : frise verticale + lion pas content ---------- */}
+      {/* ---------- SECTION TACHES REPETITIVES : paragraphe court + lion pas content ---------- */}
       <section className="tp">
         <div className="tp-head">
           <h2 className="tp-title">
-            Vos clients ne cherchent plus. Ils demandent.
+            Vos équipes passent trop de temps sur des{" "}
+            <span className="th-mark">
+              <span>tâches répétitives</span>
+            </span>{" "}
+            ?
           </h2>
-          <p className="tp-sub">Et l&apos;IA répond. Avec ou sans vous.</p>
+          <p className="tp-sub">
+            Relancer les devis, répondre aux mêmes questions, trier les
+            e-mails, saisir les mêmes informations : ces tâches reviennent
+            chaque jour et prennent le temps de vos équipes.
+          </p>
         </div>
 
         <div className="tp-body">
-          <ol className="tp-frise">
-            <li className="tp-step tp-step-1">
-              <div className="tp-step-body">
-                <h3 className="tp-step-title">
-                  <span className="tp-mark">L&apos;IA ne vous voit pas</span>
-                </h3>
-                <div className="tp-card">
-                  <p className="tp-step-text">
-                    Votre entreprise n&apos;existe pas là où ChatGPT, Gemini et
-                    Perplexity cherchent leurs réponses.
-                  </p>
-                </div>
-              </div>
-              <span className="tp-num">1</span>
-            </li>
-
-            <li className="tp-step tp-step-2">
-              <div className="tp-step-body">
-                <h3 className="tp-step-title">
-                  <span className="tp-mark">L&apos;IA cite vos concurrents</span>
-                </h3>
-                <div className="tp-card">
-                  <p className="tp-step-text">
-                    Quand un client pose sa question, c&apos;est leur nom qui
-                    apparaît dans la réponse de Claude ou Google, pas le vôtre.
-                  </p>
-                </div>
-              </div>
-              <span className="tp-num">2</span>
-            </li>
-
-            <li className="tp-step tp-step-3">
-              <div className="tp-step-body">
-                <h3 className="tp-step-title">
-                  <span className="tp-mark">Le client va chez votre concurrent</span>
-                </h3>
-                <div className="tp-card">
-                  <p className="tp-step-text">
-                    Il les trouve, les contacte, signe avec eux. Et ce chiffre
-                    d&apos;affaires, vous ne le voyez jamais.
-                  </p>
-                </div>
-              </div>
-              <span className="tp-num">3</span>
-            </li>
-          </ol>
-
           <div className="tp-lion">
             <Image
               sizes="(max-width: 767px) 200px, 420px"
@@ -235,232 +181,92 @@ export default function Home() {
 
           <div className="tm-head-text">
             <h2 className="tm-title">Comment ça marche ?</h2>
-            <p className="tm-sub">
-              Quatre étapes, zéro prise de tête. Un process court, lisible et
-              orienté{" "}
-              <span className="th-mark">
-                <span>résultat</span>
-              </span>{" "}
-              pour{" "}
-              <span className="th-mark">
-                <span>améliorer</span>
-              </span>{" "}
-              votre visibilité Google, vos citations IA et vos demandes
-              qualifiées.
-            </p>
           </div>
         </div>
 
         <div className="tm-grid">
           <article className="tm-card tm-card-1">
             <span className="tm-step">01</span>
-            <h3 className="tm-card-title">Vous nous contactez</h3>
-            <p className="tm-text">
-              Un email ou un formulaire suffit. Vous nous partagez le nom de
-              votre entreprise, votre site et votre objectif.
-            </p>
-            <p className="tm-detail">
-              Réponse sous 24h avec un premier cadrage.
-            </p>
+            <h3 className="tm-card-title">Vous nous décrivez la tâche</h3>
           </article>
 
           <article className="tm-card tm-card-2">
             <span className="tm-step">02</span>
-            <h3 className="tm-card-title">Nous testons votre visibilité</h3>
-            <p className="tm-text">
-              Nous lançons les requêtes que vos clients posent sur Google,
-              ChatGPT, Gemini, Claude et Perplexity.
-            </p>
-            <p className="tm-detail">
-              Vous voyez où vous apparaissez, où vous êtes absent et qui prend
-              la place.
-            </p>
+            <h3 className="tm-card-title">Nous concevons l'agent sur mesure</h3>
           </article>
 
           <article className="tm-card tm-card-3">
             <span className="tm-step">03</span>
-            <h3 className="tm-card-title">Nous mettons en place la stratégie</h3>
-            <p className="tm-text">
-              Nous priorisons les actions SEO / GEO : contenus, structure du
-              site, sources citées, réputation et maillage interne.
-            </p>
-            <p className="tm-detail">
-              Le travail est structuré pour gagner des citations et une
-              meilleure compréhension par les IA.
-            </p>
+            <h3 className="tm-card-title">Nous le mettons en place</h3>
           </article>
 
           <article className="tm-card tm-card-4">
             <span className="tm-step">04</span>
-            <h3 className="tm-card-title">Vous suivez les résultats</h3>
-            <p className="tm-text">
-              Chaque mois, vous recevez une lecture claire de vos scores, de vos
-              citations, de vos sources et de vos concurrents cités.
-            </p>
-            <p className="tm-detail">
-              Une feuille de route actionnable, sans jargon.
-            </p>
+            <h3 className="tm-card-title">Vous suivez ses résultats</h3>
           </article>
         </div>
       </section>
 
-      {/* ---------- FRISE APRES : miroir positif de la frise douleur ---------- */}
-      <section className="tp ta">
-        <div className="tp-head">
-          <h2 className="tp-title">
-            Avec{" "}
+      {/* ---------- SECTION AGENTS : les 8 agents, lien unique vers /agents-ia ---------- */}
+      <section className="tg">
+        <div className="tg-head">
+          <h2 className="tg-title">
+            Huit{" "}
             <span className="th-mark">
-              <span>PulseoAI</span>
-            </span>
-            , c&apos;est{" "}
-            <span className="th-mark">
-              <span>vous</span>
+              <span>agents IA</span>
             </span>{" "}
-            que l&apos;IA{" "}
-            <span className="th-mark">
-              <span>recommande</span>
-            </span>
-            .
+            pour les tâches de votre entreprise
           </h2>
-          <p className="tp-sub">Même question, même moteur. Réponse différente.</p>
         </div>
 
-        <div className="tp-body">
-          <ol className="tp-frise">
-            <li className="tp-step tp-step-1">
-              <div className="tp-step-body">
-                <h3 className="tp-step-title">
-                  <span className="tp-mark">L&apos;IA vous voit</span>
-                </h3>
-                <div className="tp-card">
-                  <p className="tp-step-text">
-                    Votre entreprise apparaît là où ChatGPT, Gemini et
-                    Perplexity cherchent leurs réponses.
-                  </p>
-                </div>
-              </div>
-              <span className="tp-num">1</span>
-            </li>
+        <div className="tg-grid">
+          {[
+            { title: "Agent de prospection", text: "Génération et qualification de leads." },
+            { title: "Agent commercial", text: "Suivi des demandes et des devis sans réponse." },
+            { title: "Agent service client", text: "Réponses aux demandes courantes." },
+            { title: "Agent vocal", text: "Prise en charge des appels." },
+            { title: "Agent e-mails", text: "Tri et traitement de la boîte de réception." },
+            { title: "Agent administratif", text: "Tâches de bureau répétitives." },
+            { title: "Agent de recrutement", text: "Tri des candidatures." },
+            { title: "Assistant IA du dirigeant", text: "Organisation de la journée (agenda, e-mails, suivi)." },
+          ].map((a, i) => (
+            <article key={a.title} className={`tg-card tg-g${i + 1}`}>
+              <h3 className="tg-card-title">{a.title}</h3>
+              <p className="tg-card-text">{a.text}</p>
+            </article>
+          ))}
+        </div>
 
-            <li className="tp-step tp-step-2">
-              <div className="tp-step-body">
-                <h3 className="tp-step-title">
-                  <span className="tp-mark">L&apos;IA vous cite</span>
-                </h3>
-                <div className="tp-card">
-                  <p className="tp-step-text">
-                    Quand un client pose sa question, c&apos;est votre nom qui
-                    apparaît dans la réponse de Claude ou Google.
-                  </p>
-                </div>
-              </div>
-              <span className="tp-num">2</span>
-            </li>
-
-            <li className="tp-step tp-step-3">
-              <div className="tp-step-body">
-                <h3 className="tp-step-title">
-                  <span className="tp-mark">Le client vient chez vous</span>
-                </h3>
-                <div className="tp-card">
-                  <p className="tp-step-text">
-                    Il vous trouve, vous contacte, signe avec vous. Et ce
-                    chiffre d&apos;affaires, c&apos;est vous qui le récupérez.
-                  </p>
-                </div>
-              </div>
-              <span className="tp-num">3</span>
-            </li>
-          </ol>
-
-          <div className="tp-lion">
-            <Image
-              sizes="(max-width: 767px) 200px, 420px"
-              src="/illustrations/numeros1.png"
-              alt="Mascotte lion satisfaite, pouce vers le haut"
-              width={1536}
-              height={1536}
-              className="tp-lion-img"
-            />
-          </div>
+        <div className="tr-foot">
+          <Image
+            sizes="(max-width: 767px) 200px, 420px"
+            src="/illustrations/numeros1.png"
+            alt="Mascotte lion satisfaite, pouce vers le haut"
+            width={1536}
+            height={1536}
+            loading="lazy"
+            className="tr-lion-img"
+          />
+          <a href="/agents-ia" className="th-btn th-btn-ghost">
+            <span>Recruter mon agent IA</span>
+          </a>
         </div>
       </section>
 
-      {/* ---------- SECTION PROOF : resultats clients ---------- */}
+      {/* ---------- SECTION AGENCE LOCALE ---------- */}
       <section className="tr">
         <div className="tr-head">
           <h2 className="tr-title">
-            Des{" "}
+            Une{" "}
             <span className="th-mark">
-              <span>résultats</span>
+              <span>agence IA locale</span>
             </span>
-            , pas des promesses.
+            , centrée sur les PME
           </h2>
-        </div>
-
-        <div className="tr-rows">
-          <div className="tr-row tr-row-1">
-            <div className="tr-frame">
-              <Image
-                src="/illustrations/proof-1.jpg"
-                alt="Résultats Google Search Console d'un client B2B haut de gamme : +3 250 clics qualifiés en 6 mois"
-                width={1080}
-                height={407}
-                loading="lazy"
-                sizes="(max-width: 820px) 100vw, 560px"
-                className="tr-img"
-              />
-            </div>
-            <div className="tr-claim-box">
-              <span className="tr-eyebrow">B2B haut de gamme</span>
-              <p className="tr-claim">
-                <span className="tr-num">×2,5</span> en acquisition ·{" "}
-                <span className="tr-num">+3 250</span> clics qualifiés en 6 mois
-              </p>
-            </div>
-          </div>
-
-          <div className="tr-row tr-row-2">
-            <div className="tr-frame">
-              <Image
-                src="/illustrations/proof-2.jpg"
-                alt="Résultats Google Search Console d'un client e-commerce premium : +180 mots-clés en TOP 3"
-                width={1080}
-                height={407}
-                loading="lazy"
-                sizes="(max-width: 820px) 100vw, 560px"
-                className="tr-img"
-              />
-            </div>
-            <div className="tr-claim-box">
-              <span className="tr-eyebrow">E-commerce premium</span>
-              <p className="tr-claim">
-                <span className="tr-num">+78 000€</span> de CA généré ·{" "}
-                <span className="tr-num">+180</span> mots-clés en TOP 3
-              </p>
-            </div>
-          </div>
-
-          <div className="tr-row tr-row-3">
-            <div className="tr-frame">
-              <Image
-                src="/illustrations/proof-3.jpg"
-                alt="Résultats Google Search Console d'un client BTP et Construction : 45 000€ de CA mensuel"
-                width={1080}
-                height={407}
-                loading="lazy"
-                sizes="(max-width: 820px) 100vw, 560px"
-                className="tr-img"
-              />
-            </div>
-            <div className="tr-claim-box">
-              <span className="tr-eyebrow">BTP &amp; Construction</span>
-              <p className="tr-claim">
-                <span className="tr-num">45 000€</span> de CA mensuel ·{" "}
-                <span className="tr-num">5 leads</span> à 9 000€ minimum
-              </p>
-            </div>
-          </div>
+          <p className="tp-sub">
+            Basée à Saint-Herblain, près de Nantes, nous intervenons en
+            Loire-Atlantique, partout en France et en Suisse.
+          </p>
         </div>
 
         <div className="tr-foot">
@@ -473,9 +279,6 @@ export default function Home() {
             loading="lazy"
             className="tr-lion-img"
           />
-          <a href="/contact" className="th-btn th-btn-primary">
-            <span>Devenir le prochain</span>
-          </a>
         </div>
       </section>
 
@@ -484,18 +287,12 @@ export default function Home() {
         <div className="tw-head">
           <div className="tw-head-text">
             <h2 className="tw-title">
-              L&apos;agence{" "}
+              Des{" "}
               <span className="th-mark">
-                <span>SEO / GEO</span>
+                <span>agents IA</span>
               </span>{" "}
-              qui rend votre visibilité lisible.
+              conçus pour votre entreprise
             </h2>
-            <p className="tw-intro">
-              Une expertise utile pour Google, ChatGPT, Gemini, Claude,
-              Perplexity et Google AI Overviews, avec un suivi clair pour les
-              dirigeants, responsables marketing et les entreprises qui veulent
-              rendre leur visibilité mesurable.
-            </p>
           </div>
 
           <Image
@@ -509,46 +306,25 @@ export default function Home() {
           />
         </div>
 
-        <div className="tw-grid">
+        <div className="tw-grid tw-grid-2x2">
           <article className="tw-card tw-c1">
             <h3 className="tw-card-title">
-              <span className="tw-mark">Expertise SEO / GEO</span>
+              <span className="tw-mark">Agents IA sur mesure</span>
             </h3>
-            <p className="tw-card-text">
-              Nous travaillons à la fois la visibilité Google et la présence
-              dans les réponses IA. Les deux canaux se renforcent pour soutenir
-              l&apos;acquisition organique.
-            </p>
-          </article>
-
-          <article className="tw-card tw-c2">
-            <h3 className="tw-card-title">
-              <span className="tw-mark">50+ entreprises analysées</span>
-            </h3>
-            <p className="tw-card-text">
-              Nous avons déjà audité des hôtels, commerces, PME et marques
-              e-commerce pour comprendre ce qui les rend visibles, citées ou
-              absentes.
-            </p>
-          </article>
-
-          <article className="tw-card tw-c3">
-            <h3 className="tw-card-title">
-              <span className="tw-mark">Résultats mesurables</span>
-            </h3>
-            <p className="tw-card-text">
-              Pas de promesses floues. Nous suivons les scores, les citations
-              IA, les sources utilisées et la place prise par vos concurrents.
+              <p className="tw-card-text">
+              Chaque agent est conçu pour une tâche précise de votre
+              entreprise, selon vos règles et vos outils.
             </p>
           </article>
 
           <article className="tw-card tw-c4">
             <h3 className="tw-card-title">
-              <span className="tw-mark">Basés à Nantes, actifs partout</span>
+              <span className="tw-mark">Basés à Saint-Herblain, près de Nantes</span>
             </h3>
             <p className="tw-card-text">
               Nous travaillons à distance avec des entreprises partout en
-              France, avec des échanges simples en visio et par email.
+              France et en Suisse, avec des échanges simples en visio et par
+              email.
             </p>
           </article>
 
@@ -557,8 +333,7 @@ export default function Home() {
               <span className="tw-mark">Approche pédagogique</span>
             </h3>
             <p className="tw-card-text">
-              Vous comprenez ce que nous faisons, pourquoi nous le faisons et
-              comment cela améliore votre visibilité Google et IA.
+              Vous comprenez ce que nous faisons et pourquoi nous le faisons.
             </p>
           </article>
 
@@ -574,95 +349,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- SECTION FORMULAIRE (formulaire existant, habillage papier) ---------- */}
+      {/* ---------- SECTION APPEL A L'ACTION : bouton vers /contact ---------- */}
       <section className="tf">
         <div className="tf-head">
           <Image
             sizes="(max-width: 767px) 200px, 420px"
             src="/illustrations/VHl73R9s.png"
-            alt="Mascotte lion qui invite à demander un audit"
+            alt="Mascotte lion qui invite à parler de votre projet"
             width={1536}
             height={1536}
             loading="lazy"
             className="tf-lion-img"
           />
           <h2 className="tf-title">
-            Votre entreprise est-elle visible sur{" "}
+            Une{" "}
             <span className="th-mark">
-              <span>ChatGPT</span>
-            </span>
-            ,{" "}
-            <span className="tf-mark-2">Gemini</span> et{" "}
-            <span className="tf-mark-3">Perplexity</span> ?
+              <span>tâche répétitive</span>
+            </span>{" "}
+            à confier à un agent ?
           </h2>
         </div>
 
-        <div className="tf-wrap">
-          <ContactForm />
+        <div className="tr-foot">
+          <a href="/contact" className="th-btn th-btn-primary">
+            <span>Parler de mon projet</span>
+          </a>
         </div>
       </section>
 
-      {/* ---------- SECTION GUIDES ---------- */}
+      {/* ---------- SECTION RESSOURCES ---------- */}
       <section className="tg">
         <div className="tg-head">
-          <h2 className="tg-title">Guides utiles pour aller plus loin</h2>
-          <p className="tg-intro">
-            Quelques ressources pour comprendre le SEO IA, le GEO, ChatGPT,
-            Perplexity et la visibilité dans les moteurs de réponse.
-          </p>
-          <p className="tg-intro">
-            Pour voir notre accompagnement complet, consultez{" "}
-            <a href="/offre">notre offre SEO / GEO</a>. Pour comprendre comment
-            apparaître dans les réponses IA, lisez notre guide sur le{" "}
-            <a href="/blog/referencement-chatgpt-apparaitre-ia">
-              référencement ChatGPT
-            </a>
-            . Pour une recherche locale, découvrez notre{" "}
-            <a href="/agence-seo-geo-nantes">agence GEO à Nantes</a>.
-          </p>
+          <h2 className="tg-title">Ressources pour choisir un agent IA</h2>
         </div>
 
         <div className="tg-grid">
           {[
             {
-              href: "/blog/apparaitre-chatgpt-client-cherche-entreprise",
-              title: "Comment se référencer sur ChatGPT ?",
-              text: "Comprendre les bases du référencement ChatGPT, du SEO IA et des prompts clients.",
+              href: "/blog/agent-ia-telephonique-pme",
+              title: "Agent IA téléphonique : ce qu’il peut faire pour une PME",
+              text: "Ce qu’un agent IA téléphonique sait faire pour une PME, ses limites, les règles à respecter en France et comment le mettre en place.",
             },
             {
-              href: "/blog/comment-se-referencer-sur-perplexity",
-              title: "Comment se référencer sur Perplexity ?",
-              text: "Travailler les sources citées, les entités et les contenus answer-first.",
+              href: "/blog/combien-coute-agent-ia-pme",
+              title: "Combien coûte un agent IA pour une PME ? Budget et ROI 2026",
+              text: "Quatre postes de coût, prix réel des appels au modèle, no-code ou sur mesure, aides publiques et méthode simple de calcul du ROI d’un agent IA.",
             },
             {
-              href: "/blog/google-ai-overviews-entreprises-comprendre",
-              title: "Google AI Overviews : guide entreprises",
-              text: "Lire l’impact des réponses générées de Google sur la visibilité organique.",
-            },
-            {
-              href: "/blog/sources-citees-ia-site-ne-suffit-pas",
-              title: "Pourquoi votre site seul ne suffit pas",
-              text: "Comprendre le rôle des sources externes, profils, annuaires et mentions de marque.",
-            },
-            {
-              href: "/blog/audit-seo-geo-visibilite-ia",
-              title: "Audit SEO / GEO : mesurer sa visibilité IA",
-              text: "Identifier les requêtes, concurrents et sources qui structurent votre visibilité IA.",
-            },
-            {
-              href: "/blog/veille-concurrentielle-seo-ia-serp-locales",
-              title: "Veille concurrentielle SEO & IA",
-              text: "Suivre qui prend votre place dans Google, ChatGPT, Perplexity et les SERP locales.",
-            },
-            {
-              href: "/blog/schema-org-guide-complet-geo",
-              title: "Schema.org pour le GEO",
-              text: "Mieux structurer vos pages pour Google et les moteurs IA.",
-            },
-            {
-              href: "/blog/llms-txt-guide-pratique",
-              title: "llms.txt : rendre son site lisible par les IA",
-              text: "Comprendre le rôle du fichier llms.txt dans la lecture des contenus par les modèles.",
+              href: "/blog/agent-ia-vs-chatbot-difference-pme",
+              title: "Agent IA vs chatbot : quelle différence pour une PME ?",
+              text: "Chatbot, assistant IA, agent IA : ce qui les distingue, quand un chatbot suffit, quand il faut un agent, et les règles à respecter en PME.",
             },
           ].map((g, i) => (
             <a key={g.href} href={g.href} className={`tg-card tg-g${i + 1}`}>
@@ -677,13 +413,7 @@ export default function Home() {
       {/* ---------- SECTION FAQ ---------- */}
       <section className="tq">
         <div className="tq-head">
-          <h2 className="tq-title">
-            Questions fréquentes sur le référencement IA
-          </h2>
-          <p className="tq-intro">
-            Les bases pour comprendre comment votre entreprise peut devenir
-            visible sur Google, ChatGPT, Gemini, Perplexity et les moteurs IA.
-          </p>
+          <h2 className="tq-title">Questions fréquentes sur les agents IA</h2>
         </div>
 
         <div className="tq-list">

@@ -615,11 +615,10 @@ const newArticles: Record<string, BlogArticle> = {
         "Pour apparaître dans les réponses de ChatGPT, Gemini, Perplexity ou Google, une entreprise locale doit être compréhensible et vérifiable en ligne : une fiche Google Business Profile complète, un balisage Schema.org adapté à son activité, des contenus clairs qui répondent aux questions des clients, des avis récents et des citations sur des sources locales fiables.",
     },
     contextualLinks: [
-      { label: "Notre offre SEO / GEO", href: "/offre" },
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
       { label: "Se référencer sur Perplexity", href: "/blog/comment-se-referencer-sur-perplexity" },
       { label: "Référencement Gemini", href: "/blog/comment-se-referencer-sur-gemini" },
-      { label: "Agence SEO / GEO à Nantes", href: "/agence-seo-geo-nantes" },
+      { label: "Agence SEO / GEO à Nantes", href: "/" },
     ],
     bodyCta: {
       intro: "Pour savoir si votre entreprise locale apparaît déjà dans les réponses IA et ce qui vous empêche d'être cité, vous pouvez demander un",
@@ -820,11 +819,10 @@ const newArticles: Record<string, BlogArticle> = {
         "Gemini étant l'IA de Google, votre visibilité repose d'abord sur un SEO Google solide, puis sur les signaux structurés que Google exploite déjà : données Schema.org, fiche Google Business Profile et contenus clairs que Gemini peut comprendre et citer. Plus votre entreprise est lisible pour Google, plus elle a de chances d'apparaître dans Gemini.",
     },
     contextualLinks: [
-      { label: "Notre offre SEO / GEO", href: "/offre" },
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
       { label: "Se référencer sur Perplexity", href: "/blog/comment-se-referencer-sur-perplexity" },
       { label: "Google AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
-      { label: "Agence SEO / GEO à Nantes", href: "/agence-seo-geo-nantes" },
+      { label: "Agence SEO / GEO à Nantes", href: "/" },
     ],
     bodyCta: {
       intro: "Pour savoir si votre entreprise apparaît déjà dans Gemini et dans les autres moteurs IA, vous pouvez demander un",
@@ -1011,10 +1009,9 @@ const newArticles: Record<string, BlogArticle> = {
     },
     contextualLinks: [
       { label: "notre agence de référencement ChatGPT", href: "/" },
-      { label: "Notre offre SEO / GEO", href: "/offre" },
-      { label: "Agence GEO à Nantes", href: "/agence-seo-geo-nantes" },
+      { label: "Agence GEO à Nantes", href: "/" },
       { label: "Comment se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
-      { label: "Demander un audit GEO gratuit", href: "/contact" },
+      { label: "Parler de mon projet", href: "/contact" },
       { label: "Schema.org pour le GEO", href: "/blog/schema-org-guide-complet-geo" },
       { label: "Guide llms.txt", href: "/blog/llms-txt-guide-pratique" },
       { label: "Sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
@@ -1097,7 +1094,7 @@ const newArticles: Record<string, BlogArticle> = {
             title: "Comment référencer son entreprise quand elle n’a aucune présence IA ?",
             paragraphs: [
               "Commencez par les sources externes, pas par votre site. Une entreprise absente de Google Business Profile, des annuaires de son secteur et des sites d’avis n’a presque aucune chance d’être citée, quelle que soit la qualité de son contenu.",
-              "Ensuite seulement, travaillez vos pages de services avec la méthode décrite dans [comment se référencer sur ChatGPT](/blog/apparaitre-chatgpt-client-cherche-entreprise). Notre [offre SEO / GEO](/offre) suit exactement cet ordre.",
+              "Ensuite seulement, travaillez vos pages de services avec la méthode décrite dans [comment se référencer sur ChatGPT](/blog/apparaitre-chatgpt-client-cherche-entreprise). Notre offre SEO / GEO suit exactement cet ordre.",
             ],
           },
         ],
@@ -1205,7 +1202,7 @@ const newArticles: Record<string, BlogArticle> = {
           "Les requêtes locales sont celles où une PME a le plus de chances d’être citée rapidement. ChatGPT croise la ville mentionnée dans la question, ou la localisation approximative de l’utilisateur, avec les sources locales qu’il connaît.",
           "D’après la [documentation d’OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search), ChatGPT collecte en effet une localisation générale à partir de l’adresse IP pour améliorer la pertinence des résultats. Une question posée depuis Toulouse n’obtient donc pas la même réponse qu’à Strasbourg.",
           "Les leviers sont les mêmes partout en France : une fiche Google Business Profile complète avec la ville dans la description, des avis récents, une page par ville ou par zone sur votre site, et des mentions dans la presse ou les annuaires locaux.",
-          "Nous avons détaillé la méthode ville par ville dans [référencement local ChatGPT : apparaître dans sa ville](/blog/referencement-local-chatgpt-apparaitre-ville). Pour un accompagnement de proximité, notre [agence GEO à Nantes](/agence-seo-geo-nantes) travaille avec des entreprises de toute la France.",
+          "Nous avons détaillé la méthode ville par ville dans [référencement local ChatGPT : apparaître dans sa ville](/blog/referencement-local-chatgpt-apparaitre-ville). Pour un accompagnement de proximité, notre [agence GEO à Nantes](/) travaille avec des entreprises de toute la France.",
         ],
       },
       {
@@ -1337,7 +1334,6 @@ const newArticles: Record<string, BlogArticle> = {
         "Le SEO aide votre entreprise à être trouvée sur Google. Le GEO aide votre marque à être citée dans les réponses générées par ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews. Les deux se complètent pour améliorer votre visibilité organique.",
     },
     contextualLinks: [
-      { label: "Notre offre SEO / GEO", href: "/offre" },
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
       { label: "Audit SEO / GEO", href: "/contact" },
       { label: "Google AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
@@ -1488,19 +1484,13 @@ const newArticles: Record<string, BlogArticle> = {
         "Un audit SEO / GEO mesure votre visibilité sur Google et dans les moteurs IA comme ChatGPT, Gemini, Perplexity et les Aperçus IA. Il part d’un jeu de 20 à 30 questions que vos clients posent réellement, relève si votre entreprise est citée, quels concurrents apparaissent à votre place et quelles sources les IA utilisent, puis vérifie votre site : contenus, données structurées, accès des robots IA. Il se conclut par des actions classées par impact, et sert de point de départ au suivi mensuel.",
     },
     contextualLinks: [
-      { label: "Demander un audit SEO / GEO", href: "/contact" },
+      { label: "Parler de mon projet", href: "/contact" },
       { label: "Comprendre le SEO / GEO", href: "/blog/seo-classique-vs-geo-acquisition-client" },
       { label: "Apparaître dans ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
       { label: "Le rôle d’un consultant GEO", href: "/blog/consultant-geo-role-missions-choisir" },
       { label: "Choisir un outil GEO", href: "/blog/outil-geo-suite-seo-ou-plateforme-dediee" },
       { label: "Suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
     ],
-    bodyCta: {
-      intro: "Chez PulseoAI, nous transformons cette lecture en plan d’action avec une méthode de",
-      linkLabel: "stratégie SEO / GEO",
-      href: "/offre",
-      outro: ".",
-    },
     relatedSlugs: [
       "referencement-chatgpt-apparaitre-ia",
       "apparaitre-chatgpt-client-cherche-entreprise",
@@ -1650,14 +1640,14 @@ const newArticles: Record<string, BlogArticle> = {
         paragraphs: [
           "Le tarif d’un audit GEO dépend de quatre paramètres : le nombre de questions et de moteurs relevés, le nombre de villes, le nombre de concurrents analysés et la profondeur de l’audit du site. Un audit pour une PME sur un marché local coûte moins cher qu’un audit multi-pays.",
           "Demandez toujours ce qui est livré : relevé brut des prompts, liste des sources citées, diagnostic technique, plan d’action priorisé, et si un premier mois de suivi est inclus. Deux devis au même prix peuvent couvrir des périmètres très différents.",
-          "Notre article sur le [consultant GEO](/blog/consultant-geo-role-missions-choisir) donne des repères de tarifs et les questions à poser avant de signer. Pour notre part, chaque mission de [stratégie SEO / GEO](/offre) commence par cet audit.",
+          "Notre article sur le [consultant GEO](/blog/consultant-geo-role-missions-choisir) donne des repères de tarifs et les questions à poser avant de signer. Pour notre part, chaque mission de stratégie SEO / GEO commence par cet audit.",
         ],
         subsections: [
           {
             title: "Qui peut réaliser un audit GEO ?",
             paragraphs: [
               "Un consultant SEO formé au GEO, une agence de référencement IA ou une équipe interne outillée. Le critère n’est pas le titre mais la méthode : un jeu de prompts explicite, des relevés datés, des sources citées et un plan d’action mesurable.",
-              "[France Num liste dix questions à poser à un prestataire en référencement pour les moteurs IA afin de décrypter ses promesses, et signale comme alerte les pourcentages spectaculaires dont la méthode ou le point de départ ne sont pas expliqués](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia). Nos guides pour choisir une [agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) et notre [agence SEO / GEO à Nantes](/agence-seo-geo-nantes) reprennent ces critères.",
+              "[France Num liste dix questions à poser à un prestataire en référencement pour les moteurs IA afin de décrypter ses promesses, et signale comme alerte les pourcentages spectaculaires dont la méthode ou le point de départ ne sont pas expliqués](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia). Nos guides pour choisir une [agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) et notre [agence SEO / GEO à Nantes](/) reprennent ces critères.",
             ],
           },
         ],
@@ -1745,7 +1735,6 @@ const newArticles: Record<string, BlogArticle> = {
         "Pour se référencer sur Perplexity, il faut publier des contenus qui répondent directement aux questions, structurer vos pages clairement, renforcer vos sources externes, travailler votre entité de marque et suivre les requêtes où Perplexity cite vos concurrents.",
     },
     contextualLinks: [
-      { label: "Notre offre SEO / GEO", href: "/offre" },
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
       { label: "Comment se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
       { label: "Sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
@@ -1934,9 +1923,8 @@ const newArticles: Record<string, BlogArticle> = {
     },
     contextualLinks: [
       { label: "notre agence de référencement ChatGPT", href: "/" },
-      { label: "Notre offre SEO / GEO", href: "/offre" },
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
-      { label: "Agence SEO / GEO à Nantes", href: "/agence-seo-geo-nantes" },
+      { label: "Agence SEO / GEO à Nantes", href: "/" },
       { label: "Audit SEO / GEO", href: "/blog/audit-seo-geo-visibilite-ia" },
       { label: "Schema.org pour le GEO", href: "/blog/schema-org-guide-complet-geo" },
       { label: "Sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
@@ -2287,7 +2275,7 @@ const newArticles: Record<string, BlogArticle> = {
           "Pas forcément. [France Num](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia) rappelle qu’une TPE ou une PME peut agir seule sur les leviers de base : relevé de questions, fiche Google, avis, pages de services. Une agence devient utile quand le temps manque ou quand la concurrence impose des leviers plus techniques.",
           "Avant de signer, posez les dix questions listées par France Num : quel résultat concret attendre, sur quels moteurs et quelles questions, comment la visibilité est mesurée avant de commencer, quelles preuves de résultats passés et quels résultats ne peuvent pas être garantis.",
           "Méfiez-vous des promesses de position ou de présence systématique dans les réponses. Aucun prestataire ne contrôle les modèles, leurs mises à jour ni les contenus de vos concurrents. Notre guide pour [choisir une agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) détaille les critères et les signaux d’alerte.",
-          "Entre faire seul et déléguer, un [consultant GEO](/blog/consultant-geo-role-missions-choisir) peut aussi cadrer la méthode, former l’équipe et auditer la situation de départ. [Notre offre](/offre) couvre l’audit, les pages, les sources et le suivi.",
+          "Entre faire seul et déléguer, un [consultant GEO](/blog/consultant-geo-role-missions-choisir) peut aussi cadrer la méthode, former l’équipe et auditer la situation de départ. Notre offre couvre l’audit, les pages, les sources et le suivi.",
         ],
         bullets: [
           "Exigez un relevé initial daté sur un corpus de questions validé avec vous",
@@ -2322,7 +2310,7 @@ const newArticles: Record<string, BlogArticle> = {
           "Le SEO reste la base, le GEO ajoute l’entité, les sources et le suivi des questions clients",
           "Mesurez une fréquence de mention sur un jeu fixe de questions, chaque semaine, jamais une réponse isolée",
           "Les résultats arrivent d’abord sur les questions locales et précises, en quelques semaines, puis s’élargissent avec les sources",
-          "Un [audit SEO / GEO](/blog/audit-seo-geo-visibilite-ia) fixe le point de départ et les priorités, et [notre offre](/offre) couvre la mise en place",
+          "Un [audit SEO / GEO](/blog/audit-seo-geo-visibilite-ia) fixe le point de départ et les priorités, et notre offre couvre la mise en place",
         ],
       },
     ],
@@ -2391,8 +2379,7 @@ const newArticles: Record<string, BlogArticle> = {
         "Vos concurrents ne gagnent plus seulement dans Google. Ils peuvent aussi être cités dans ChatGPT, Gemini, Perplexity, Google AI Overviews et les SERP locales. Une veille SEO / GEO permet d’identifier qui capte la demande avant vous et pourquoi.",
     },
     contextualLinks: [
-      { label: "Notre offre SEO / GEO", href: "/offre" },
-      { label: "Agence SEO / GEO à Nantes", href: "/agence-seo-geo-nantes" },
+      { label: "Agence SEO / GEO à Nantes", href: "/" },
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
       { label: "Google AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
       { label: "Comment se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
@@ -2599,7 +2586,6 @@ const newArticles: Record<string, BlogArticle> = {
     contextualLinks: [
       { label: "Sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
       { label: "Google AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
-      { label: "Notre offre SEO / GEO", href: "/offre" },
     ],
     bodyCta: {
       intro: "Pour savoir si vos fiches, catégories et contenus apparaissent dans les recommandations IA, vous pouvez demander un",
@@ -2766,7 +2752,6 @@ const newArticles: Record<string, BlogArticle> = {
     contextualLinks: [
       { label: "Audit SEO / GEO", href: "/contact" },
       { label: "Apparaître dans ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
-      { label: "Notre offre SEO / GEO", href: "/offre" },
     ],
     bodyCta: {
       intro: "Pour relier vos positions Google, vos citations IA et vos concurrents recommandés, vous pouvez demander un",
@@ -2852,12 +2837,6 @@ const newArticles: Record<string, BlogArticle> = {
       { label: "Apparaître dans ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
       { label: "Référencement Gemini", href: "/blog/comment-se-referencer-sur-gemini" },
     ],
-    bodyCta: {
-      intro: "Chez PulseoAI, nous accompagnons les entreprises sur leur visibilité Google et IA avec une méthode de",
-      linkLabel: "SEO / GEO",
-      href: "/offre",
-      outro: ".",
-    },
     relatedSlugs: [
       "geo-local-guide-entreprises",
       "comment-se-referencer-sur-gemini",
@@ -2929,11 +2908,6 @@ export const blogTopics = [
     title: "Google AI Overviews",
     description: "Lire les nouveaux impacts des réponses générées de Google sur votre visibilité organique.",
     href: "/blog/google-ai-overviews-entreprises-comprendre",
-  },
-  {
-    title: "GEO hôtellerie",
-    description: "Explorer les enjeux de réservation directe, d’OTA et de visibilité IA pour les hôtels.",
-    href: "/geo-hotellerie",
   },
   {
     title: "SEO IA pour PME",

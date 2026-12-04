@@ -54,10 +54,7 @@ Conception et installation d'agents IA connectes aux outils deja utilises par l'
 ## Pages du site
 
 - [Accueil](https://www.pulseoai.fr/): Presentation de PulseoAI, agence SEO / GEO, et de son approche de la visibilite dans les moteurs IA.
-- [Offre SEO / GEO](https://www.pulseoai.fr/offre): Detail de l'offre : audit, contenus answer-first, entites, Schema.org, citations et monitoring mensuel.
 - [Recruter son agent IA](https://www.pulseoai.fr/agents-ia): Conception et installation d'agents IA connectes aux outils deja utilises par l'entreprise.
-- [GEO Hotellerie](https://www.pulseoai.fr/geo-hotellerie): Page sectorielle hotellerie : requetes voyageurs, reservations directes, dependance aux OTA.
-- [Agence SEO / GEO Nantes](https://www.pulseoai.fr/agence-seo-geo-nantes): Page locale, Nantes et Saint-Herblain, avec l'adresse et la zone d'intervention.
 - [FAQ](https://www.pulseoai.fr/faq): 43 questions-reponses sur le SEO, le GEO, la visibilite IA et les agents IA.
 - [A propos](https://www.pulseoai.fr/a-propos): Equipe, mission et methode de PulseoAI.
 - [Blog](https://www.pulseoai.fr/blog): Guides et analyses sur le referencement IA et la visibilite dans les moteurs de reponse.
