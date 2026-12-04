@@ -2902,7 +2902,16 @@ const newArticles: Record<string, BlogArticle> = {
  * agents IA d'abord (blocs A, B, C), puis les ressources visibilité Google et IA (bloc D).
  * Un slug introuvable fait échouer le build, pour ne jamais publier de lien cassé.
  */
-const blogSectionPlan = [
+const blogSectionPlan: Array<{
+  id: string;
+  title: string;
+  /** Libellé court dans la navigation entre blocs, si différent du titre. */
+  navLabel?: string;
+  mark: string;
+  /** Phrase sous le titre du bloc. */
+  intro?: string;
+  slugs: string[];
+}> = [
   {
     id: "par-ou-commencer",
     title: "Par où commencer",
@@ -2930,7 +2939,7 @@ const blogSectionPlan = [
     ],
   },
   {
-    id: "secteurs-cadre-et-budget",
+    id: "secteurs-cadre-budget",
     title: "Secteurs, cadre et budget",
     mark: "budget",
     slugs: [
@@ -2947,8 +2956,12 @@ const blogSectionPlan = [
   {
     id: "ressources",
     title: "Ressources : visibilité Google et IA",
+    navLabel: "Ressources",
     mark: "Google et IA",
+    intro:
+      "Ces guides traitent de la visibilité sur Google et dans les réponses des IA. Ils restent en ligne ; notre offre actuelle porte sur les agents IA, présentés plus haut.",
     slugs: [
+      "seo-geo-rendre-entreprise-visible-google-chatgpt-gemini",
       "referencement-chatgpt-apparaitre-ia",
       "apparaitre-chatgpt-client-cherche-entreprise",
       "google-ai-overviews-entreprises-comprendre",
@@ -2992,34 +3005,6 @@ export const blogSections = blogSectionPlan.map(({ slugs, ...section }) => ({
     return post;
   }),
 }));
-
-export const blogTopics = [
-  {
-    title: "Guides SEO / GEO",
-    description: "Comprendre comment le référencement naturel et le référencement IA se complètent.",
-    href: "/blog/seo-geo-rendre-entreprise-visible-google-chatgpt-gemini",
-  },
-  {
-    title: "Visibilité ChatGPT",
-    description: "Mieux apparaître dans les réponses générées quand un prospect cherche une entreprise.",
-    href: "/blog/apparaitre-chatgpt-client-cherche-entreprise",
-  },
-  {
-    title: "Google AI Overviews",
-    description: "Lire les nouveaux impacts des réponses générées de Google sur votre visibilité organique.",
-    href: "/blog/google-ai-overviews-entreprises-comprendre",
-  },
-  {
-    title: "SEO IA pour PME",
-    description: "Voir comment les PME, commerces et services locaux peuvent être cités par les IA.",
-    href: "/blog/geo-local-guide-entreprises",
-  },
-  {
-    title: "Technique : schema.org et llms.txt",
-    description: "Comprendre le rôle des données structurées et des signaux utiles aux moteurs IA.",
-    href: "/blog/schema-org-guide-complet-geo",
-  },
-];
 
 export function getNewBlogArticleBySlug(slug: string) {
   return newArticles[slug];

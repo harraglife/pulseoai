@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { blogSections, blogTopics } from "@/lib/blog-posts";
+import { blogSections } from "@/lib/blog-posts";
 import "@/styles/pages/blog.css";
 
 /** Title, description, H1 et intro : brief Semchat du 4 décembre 2026. */
@@ -67,28 +67,14 @@ const blogJsonLd = {
   })),
 };
 
-/** Étiquettes de filtre : « Agents IA » en premier (brief Semchat). */
-const filterChips = [
-  "Agents IA",
-  "Tous",
-  "SEO / GEO",
-  "ChatGPT",
-  "Google AI",
-  "Hôtellerie",
-  "Commerce local",
-  "E-commerce",
-  "Technique",
-];
-
-/** Thèmes du blog, repris de la meta description. */
+/** Étiquettes sous l'intro, en liens (réponse Semchat du 4 décembre 2026). */
 const heroTags = [
-  "Agents IA",
-  "PME",
-  "Prospection",
-  "Service client",
-  "E-mails",
-  "Recrutement",
-  "Coût et mise en place",
+  { label: "Agents IA", href: "#par-ou-commencer" },
+  { label: "Prospection", href: "/blog/agent-ia-prospection-commerciale-pme" },
+  { label: "Service client", href: "/blog/agent-ia-service-client-pme" },
+  { label: "E-mails", href: "/blog/agent-ia-outlook-gestion-emails-pme" },
+  { label: "Recrutement", href: "/blog/agent-ia-recrutement-pme-trier-candidatures" },
+  { label: "Coût et mise en place", href: "/blog/combien-coute-agent-ia-pme" },
 ];
 
 /** Surligne le mot clé d'un titre de bloc au feutre. */
@@ -145,7 +131,9 @@ export default function BlogPage() {
 
           <div className="bl-tags">
             {heroTags.map((tag) => (
-              <span key={tag}>{tag}</span>
+              <Link key={tag.label} href={tag.href}>
+                {tag.label}
+              </Link>
             ))}
           </div>
 
@@ -160,22 +148,25 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* ---------------------------- FILTRES -------------------------- */}
+      {/* ---------------------- NAVIGATION ENTRE LES BLOCS ---------------- */}
       <section className="bl" style={{ paddingTop: 0, paddingBottom: 24 }}>
-        <div className="bl-filters">
-          {filterChips.map((chip) => (
-            <span key={chip}>{chip}</span>
+        <nav aria-label="Blocs du blog" className="bl-filters">
+          {blogSections.map((section) => (
+            <Link key={section.id} href={`#${section.id}`}>
+              {section.navLabel ?? section.title}
+            </Link>
           ))}
-        </div>
+        </nav>
       </section>
 
       {/* ---------------- ARTICLES : AGENTS IA D'ABORD, PUIS RESSOURCES -------- */}
       {blogSections.map((section, sectionIndex) => (
-        <section key={section.id} id={section.id} className="bl">
+        <section key={section.id} id={section.id} className="bl scroll-mt-24">
           <div className="bl-inner">
             <h2>
               <MarkedTitle title={section.title} mark={section.mark} tone={`bl-m${(sectionIndex % 4) + 1}`} />
             </h2>
+            {section.intro ? <p className="bl-lead">{section.intro}</p> : null}
           </div>
 
           <div className={section.posts.length > 8 ? "bl-grid bl-grid-3" : "bl-grid"}>
@@ -197,49 +188,6 @@ export default function BlogPage() {
           </div>
         </section>
       ))}
-
-      {/* ------------------------ EXPLORER PAR SUJET ------------------- */}
-      <section className="bl">
-        <div className="bl-inner">
-          <h2>
-            <span className="bl-m bl-m4">Explorer</span> par sujet
-          </h2>
-        </div>
-
-        <div className="bl-grid bl-grid-3">
-          {blogTopics.map((topic, i) => (
-            <Link key={topic.title} href={topic.href} className={`bl-card ${tone(i)}`}>
-              <h3>
-                <span>{topic.title}</span>
-              </h3>
-              <p>{topic.description}</p>
-              <div className="bl-meta">
-                <span />
-                <span className="bl-read">Explorer</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------------------------- RESSOURCES ----------------------- */}
-      <section className="bl">
-        <div className="bl-inner">
-          <span className="bl-eyebrow">RESSOURCES</span>
-          <h2>
-            Un blog pour rendre le <span className="bl-m bl-m2">SEO / GEO</span> plus clair.
-          </h2>
-        </div>
-
-        <div className="bl-box">
-          <p>
-            Le référencement IA est encore nouveau, souvent flou et parfois mal expliqué. Ce blog sert à rendre le sujet concret : comment les moteurs IA choisissent leurs sources, pourquoi certaines marques sont citées, comment mesurer sa visibilité IA et quelles actions prioriser.
-          </p>
-          <p>
-            Notre objectif est simple : aider les entreprises à comprendre ce qui change dans la recherche, sans jargon inutile, avec des guides actionnables.
-          </p>
-        </div>
-      </section>
 
       {/* ---------------------------- BLOC FINAL ----------------------- */}
       <section className="bl">

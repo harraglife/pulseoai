@@ -88,7 +88,8 @@
   gap: 10px 22px;
   max-width: 780px;
 }
-.bl-tags span {
+.bl-tags span,
+.bl-tags a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -96,14 +97,18 @@
   font-weight: 500;
   color: rgba(17, 17, 16, 0.58);
 }
-.bl-tags span::before {
+.bl-tags a { text-decoration: none; }
+.bl-tags a:hover { color: #111110; }
+.bl-tags span::before,
+.bl-tags a::before {
   content: "";
   width: 5px;
   height: 5px;
   border-radius: 999px;
   background: rgba(17, 17, 16, 0.4);
 }
-.bl-filters span {
+.bl-filters span,
+.bl-filters a {
   position: relative;
   isolation: isolate;
   padding: 8px 15px;
@@ -111,7 +116,10 @@
   font-weight: 500;
   color: rgba(17, 17, 16, 0.76);
 }
-.bl-filters span::before {
+.bl-filters a { text-decoration: none; }
+.bl-filters a:hover { color: #111110; }
+.bl-filters span::before,
+.bl-filters a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -262,58 +270,3 @@
 }
 /* la carte a la une respire un peu plus */
 .bl-hero-card h3 { font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
-
-/* ------------------------------ RESSOURCES ------------------------------ */
-.bl-box {
-  position: relative;
-  isolation: isolate;
-  margin: 36px auto 0;
-  max-width: 880px;
-  padding: 30px 30px 32px;
-  text-align: left;
-}
-.bl-box::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--p-contour-crayon-111110-13);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-.bl-box p {
-  margin: 16px 0 0;
-  font-size: 0.95rem;
-  line-height: 1.72;
-  color: rgba(17, 17, 16, 0.82);
-}
-
-/* --------------------------- BLOC FINAL --------------------------------- */
-.bl-points {
-  margin: 34px auto 0;
-  display: grid;
-  gap: 12px;
-  max-width: 820px;
-  text-align: left;
-}
-@media (min-width: 700px) { .bl-points { grid-template-columns: 1fr 1fr; } }
-.bl-points div {
-  position: relative;
-  isolation: isolate;
-  padding: 15px 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: rgba(17, 17, 16, 0.78);
-}
-.bl-points div::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-.bl-p1::before { background-image: var(--p-contour-crayon-111110-14); }
-.bl-p2::before { background-image: var(--p-contour-crayon-111110-15); }
-.bl-p3::before { background-image: var(--p-contour-crayon-111110-16); }
-.bl-p4::before { background-image: var(--p-contour-crayon-111110-17); }
