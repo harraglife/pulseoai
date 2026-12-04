@@ -194,6 +194,14 @@
   line-height: 1.72;
   color: rgba(17, 17, 16, 0.66);
 }
+/* Liens sous une réponse : hors du texte de la réponse, pour garder le JSON-LD en texte brut. */
+.fq-list p.fq-more { margin-top: -10px; color: rgba(17, 17, 16, 0.5); }
+.fq-list p.fq-more a {
+  color: #111110;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
 
 /* ------------------ CARTES ACCOMPAGNEMENT PULSEOAI ---------------------- */
 .fq-cards {
