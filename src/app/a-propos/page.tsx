@@ -6,14 +6,17 @@ import { ChevronRight } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import "@/styles/pages/a-propos.css";
 
+const TITLE = "Agence IA Nantes pour PME · Agents IA sur mesure · PulseoAI";
+const DESCRIPTION =
+  "PulseoAI, agence IA à Nantes, est portée par Romain Duclos et Sofiane Aiche : agents IA sur mesure pour PME, en France et en Suisse.";
+
 export const metadata: Metadata = {
-  title: "À propos · Agence IA Nantes pour les PME",
-  description:
-    "PulseoAI, agence IA à Nantes, conçoit des agents IA sur mesure pour les PME. Découvrez les fondateurs, notre méthode et nos zones : France et Suisse.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "À propos · PulseoAI, agence IA à Nantes pour les PME",
-    description:
-      "PulseoAI, agence IA à Nantes, conçoit des agents IA sur mesure pour les PME. Découvrez les fondateurs, notre méthode et nos zones : France et Suisse.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://www.pulseoai.fr/a-propos",
     siteName: "PulseoAI",
     locale: "fr_FR",
@@ -22,9 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "À propos · PulseoAI, agence IA à Nantes pour les PME",
-    description:
-      "PulseoAI, agence IA à Nantes, conçoit des agents IA sur mesure pour les PME. Découvrez les fondateurs, notre méthode et nos zones : France et Suisse.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/a-propos" },
