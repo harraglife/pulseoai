@@ -45,6 +45,7 @@ const GUIDE_BLOCKS: { nom: string; cls: string; items?: string[]; guides: { href
     guides: [
       guide("agent-ia-vs-chatbot-difference-pme"),
       guide("combien-coute-agent-ia-pme"),
+      { href: "/aides-financement-agent-ia-pays-de-la-loire", label: "Aides pour financer un agent IA en Pays de la Loire" },
       guide("agence-agents-ia-comment-choisir-prestataire"),
     ],
   },

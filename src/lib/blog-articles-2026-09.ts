@@ -4388,6 +4388,7 @@ const coutAgentIa: ArticleWithTables = {
         "Le dispositif le plus directement utile avant un projet d’agent est le diagnostic. Selon la même page, les Diags Data IA sont mis en œuvre par Bpifrance Conseil pour le compte de l’État, coûtent 10 000 euros HT avec une prise en charge de 40 % par France 2030, et sont ouverts aux PME et ETI de 10 à 2 000 salariés immatriculées au RCS.",
         "Le [communiqué de la DGE du 17 juin 2026](https://www.entreprises.gouv.fr/espace-presse/renforcement-du-plan-national-osez-lia-pour-sensibiliser-les-entreprises) précise que ce diagnostic représente une prestation de 8 jours-hommes, que les diagnostics sont financés à hauteur de 9,6 millions d’euros par France 2030, et que les actions de sensibilisation du plan ont déjà touché plus de 35 000 entreprises.",
         "Pour une TPE sous le seuil de 10 salariés, ces dispositifs ne s’appliquent pas, mais le réseau des ambassadeurs de l’IA et les chambres consulaires proposent des sensibilisations gratuites. Le même communiqué compte 615 ambassadeurs répartis dans 20 régions et collectivités.",
+        "En Pays de la Loire, la Région ajoute ses propres aides. Nous les détaillons, avec leurs conditions et leurs sources officielles, dans notre page [aides pour financer un agent IA en Pays de la Loire](/aides-financement-agent-ia-pays-de-la-loire).",
       ],
     },
     {

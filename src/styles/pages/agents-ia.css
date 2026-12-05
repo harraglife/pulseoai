@@ -526,6 +526,26 @@ html { scroll-behavior: smooth; }
 .pa-tools thead th { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.55); }
 .pa-tools tbody th { width: 34%; font-weight: 600; }
 .pa-tools td { color: rgba(17, 17, 16, 0.78); }
+/* tableau empilé en cartes sur téléphone (page aides Pays de la Loire) */
+@media (max-width: 640px) {
+  .pa-tools-stack { display: block; }
+  .pa-tools-stack thead { display: none; }
+  .pa-tools-stack tbody, .pa-tools-stack tr, .pa-tools-stack th, .pa-tools-stack td { display: block; width: auto; }
+  .pa-tools-stack tr { padding: 10px 0; border-bottom: 1px solid rgba(17, 17, 16, 0.12); }
+  .pa-tools-stack tbody tr:last-child { border-bottom: 0; }
+  .pa-tools-stack tbody th, .pa-tools-stack td { padding: 4px 0; border-bottom: 0; }
+  .pa-tools-stack tbody th { width: auto; }
+  .pa-tools-stack td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(17, 17, 16, 0.55);
+  }
+}
 
 /* ---- section agents IA : hub et pages par agent (spec Semchat, 5 déc. 2026) ---- */
 /* phrase de positionnement au-dessus du H1 */
@@ -590,6 +610,8 @@ html { scroll-behavior: smooth; }
 .pa-article-sub { margin-top: 26px; }
 .pa-article-h3 { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.35; letter-spacing: -0.015em; font-weight: 600; color: #111110; }
 .pa-article-sub .pa-article-text { margin-top: 8px; }
+/* ligne « Sources » sous chaque aide (page aides Pays de la Loire) */
+.pa-article-text.pa-source { font-size: 0.9rem; line-height: 1.6; color: rgba(17, 17, 16, 0.6); }
 .pa-article-list { margin: 16px 0 0; padding: 0; list-style: none; }
 .pa-article-list li { position: relative; padding-left: 18px; margin-top: 10px; font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.75; color: rgba(17, 17, 16, 0.78); }
 .pa-article-list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 8px; height: 1.5px; background: rgba(17, 17, 16, 0.45); }
