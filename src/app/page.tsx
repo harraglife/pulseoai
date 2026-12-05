@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import "@/styles/pages/home.css";
 
@@ -54,7 +55,7 @@ const HOME_FAQ = [
   },
   {
     q: "Mes donn\u00e9es sont-elles en s\u00e9curit\u00e9 ?",
-    a: "L\u2019h\u00e9bergement d\u00e9pend du projet, mais vos donn\u00e9es restent sur des serveurs s\u00e9curis\u00e9s dont vous gardez le contr\u00f4le. L\u2019agent travaille dans les outils de votre entreprise, avec les acc\u00e8s que vous lui donnez, et vous pouvez les retirer \u00e0 tout moment. Les actions sensibles passent par votre validation.",
+    a: "L\u2019h\u00e9bergement d\u00e9pend du projet, mais vos donn\u00e9es restent sur des serveurs s\u00e9curis\u00e9s dont vous gardez le contr\u00f4le. L\u2019agent travaille dans les outils de votre entreprise, avec les acc\u00e8s que vous lui donnez, et vous pouvez les retirer \u00e0 tout moment. Au d\u00e9marrage, les actions sensibles passent par votre validation, puis l\u2019agent gagne en autonomie une fois que vous \u00eates en confiance.",
   },
   {
     q: "Combien de temps faut-il pour mettre en place un agent ?",
@@ -127,9 +128,9 @@ export default function Home() {
               />
             </div>
 
-            <a href="/agents-ia" className="th-btn th-btn-ghost">
+            <Link href="/agents-ia" className="th-btn th-btn-ghost">
               <span>Recruter mon agent IA</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -247,9 +248,9 @@ export default function Home() {
             loading="lazy"
             className="tr-lion-img"
           />
-          <a href="/agents-ia" className="th-btn th-btn-ghost">
+          <Link href="/agents-ia" className="th-btn th-btn-ghost">
             <span>Recruter mon agent IA</span>
-          </a>
+          </Link>
         </div>
       </section>
 

@@ -1,11 +1,19 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
 import { blogPosts, parseFrenchDate } from "@/lib/blog-posts";
+import { AGENTS } from "@/lib/agents";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { path: "/",                      lastModified: "2026-06-01", changeFrequency: "weekly"  as const, priority: 1.0 },
-    { path: "/agents-ia",             lastModified: "2026-08-20", changeFrequency: "monthly" as const, priority: 0.9 },
+    { path: "/agents-ia",             lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.9 },
+    // Une page par agent IA (spec Semchat du 5 décembre 2026).
+    ...AGENTS.map((a) => ({
+      path: `/agents-ia/${a.slug}`,
+      lastModified: "2026-12-05",
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { path: "/faq",                   lastModified: "2026-05-10", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/a-propos",              lastModified: "2026-04-28", changeFrequency: "yearly"  as const, priority: 0.6 },
     { path: "/blog",                  lastModified: "2026-06-04", changeFrequency: "weekly"  as const, priority: 0.8 },

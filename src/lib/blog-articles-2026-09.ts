@@ -3252,6 +3252,7 @@ const agentIaTelephonique: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent vocal IA sur mesure", href: "/agents-ia/agent-vocal" },
     { label: "l’agent IA sur mesure", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
     { label: "les outils IA pour PME", href: "/blog/outils-ia-pme" },
@@ -3473,6 +3474,7 @@ const agentIaArtisan: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent commercial", href: "/agents-ia/agent-commercial" },
     { label: "l’agent IA sur mesure", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "l’agent IA téléphonique", href: "/blog/agent-ia-telephonique-pme" },
     { label: "choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
@@ -3933,6 +3935,7 @@ const agentIaVsChatbot: ArticleWithTables = {
     { label: "l’agent IA téléphonique", href: "/blog/agent-ia-telephonique-pme" },
     { label: "choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
     { label: "les outils IA pour PME", href: "/blog/outils-ia-pme" },
+    { label: "les dots d’OpenAI", href: "/blog/dots-openai-agents-ia-pme" },
   ],
   bodyCta: {
     intro: "Vous hésitez entre un chatbot et un agent pour votre activité ?",
@@ -4691,6 +4694,7 @@ const agentIaServiceClient: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent IA service client sur mesure", href: "/agents-ia/agent-service-client" },
     { label: "l’agent IA sur mesure", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "agent IA ou chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
     { label: "l’agent IA téléphonique", href: "/blog/agent-ia-telephonique-pme" },
@@ -5461,6 +5465,7 @@ const agentIaProspection: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent IA de prospection sur mesure", href: "/agents-ia/agent-prospection" },
     { label: "l’agent IA sur mesure", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "l’agent IA service client", href: "/blog/agent-ia-service-client-pme" },
     { label: "agent IA et RGPD", href: "/blog/agent-ia-rgpd-ai-act-pme" },
@@ -5690,6 +5695,7 @@ const agentIaComptabilite: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent administratif", href: "/agents-ia/agent-administratif" },
     { label: "l’agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "combien coûte un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
     { label: "agent IA et RGPD", href: "/blog/agent-ia-rgpd-ai-act-pme" },
@@ -6150,6 +6156,7 @@ const agentIaOutlook: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent IA pour trier vos e-mails", href: "/agents-ia/agent-emails" },
     { label: "l’agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "l’agent IA pour le service client", href: "/blog/agent-ia-service-client-pme" },
     { label: "agent IA et RGPD", href: "/blog/agent-ia-rgpd-ai-act-pme" },
@@ -7712,6 +7719,7 @@ const agentVocalTransfertHumain: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent vocal IA sur mesure", href: "/agents-ia/agent-vocal" },
     { label: "un agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "ce qu’un agent IA téléphonique fait pour une PME", href: "/blog/agent-ia-telephonique-pme" },
     { label: "la différence entre agent IA et chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
@@ -7955,6 +7963,7 @@ const agentIaRecrutement: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent IA de recrutement sur mesure", href: "/agents-ia/agent-recrutement" },
     { label: "un agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "les obligations RGPD et AI Act d’un agent IA", href: "/blog/agent-ia-rgpd-ai-act-pme" },
     { label: "la différence entre agent IA et chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
@@ -8188,6 +8197,7 @@ const agentIaWhatsapp: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
+    { label: "notre agent IA service client sur mesure", href: "/agents-ia/agent-service-client" },
     { label: "un agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "un agent IA pour le service client", href: "/blog/agent-ia-service-client-pme" },
     { label: "la différence entre agent IA et chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },

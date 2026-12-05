@@ -2,14 +2,72 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AgentContactForm } from "@/components/agent-contact-form";
+import { AGENTS } from "@/lib/agents";
+import { blogPosts } from "@/lib/blog-posts";
 import "@/styles/pages/agents-ia.css";
 
+/** Title de la spec Semchat du 5 décembre 2026 ; description inchangée. */
+const TITLE = "Agents IA pour PME : agence IA Nantes · PulseoAI";
+const DESCRIPTION =
+  "Agence d’agents IA : création d’agent IA sur mesure connecté à votre CRM et vos outils. Automatisez relance client, devis et emails. PME, artisans, hôtels.";
+
 export const metadata: Metadata = {
-  title: "Agent IA sur mesure : agence et intégrateur IA pour PME",
-  description:
-    "Agence d’agents IA : création d’agent IA sur mesure connecté à votre CRM et vos outils. Automatisez relance client, devis et emails. PME, artisans, hôtels.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/agents-ia" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://www.pulseoai.fr/agents-ia",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "PulseoAI" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
+  },
 };
+
+/** Titre d'un article du blog, pour les liens des guides. Un slug inconnu fait échouer le build. */
+const guide = (slug: string) => {
+  const post = blogPosts.find((p) => p.slug === slug);
+  if (!post) throw new Error(`/agents-ia : guide introuvable (${slug})`);
+  return { href: `/blog/${slug}`, label: post.title };
+};
+
+/** Blocs de guides sous les cartes d'agents (spec Semchat, section 5.1). */
+const GUIDE_BLOCKS: { nom: string; cls: string; items?: string[]; guides: { href: string; label: string }[] }[] = [
+  {
+    nom: "Choisir et budgéter",
+    cls: "pa-f2",
+    guides: [
+      guide("agent-ia-vs-chatbot-difference-pme"),
+      guide("combien-coute-agent-ia-pme"),
+      guide("agence-agents-ia-comment-choisir-prestataire"),
+    ],
+  },
+  {
+    nom: "Métier et sectoriel",
+    cls: "pa-f7",
+    items: [
+      "IA pour artisan : devis, planning, suivi de chantier",
+      "IA pour hôtel : demandes de réservation directe et réponses aux voyageurs",
+      "Agent IA pour PME et automatisation pour TPE, taillés pour votre métier",
+    ],
+    guides: [
+      guide("agent-ia-restaurant-reservations-avis"),
+      guide("agent-ia-agence-immobiliere-contacts-visites"),
+      guide("agent-ia-sur-mesure-pme"),
+    ],
+  },
+  {
+    nom: "Conformité",
+    cls: "pa-f4",
+    guides: [guide("agent-ia-rgpd-ai-act-pme")],
+  },
+];
 
 // --- outils que l'agent peut brancher, par domaine ---
 const OUTILS: { domaine: string; outils: string }[] = [
@@ -32,7 +90,7 @@ const FAQ = [
   },
   {
     q: "Est-ce que l'agent peut se tromper ?",
-    a: "Oui, comme tout système automatisé. C'est pour cette raison que l'on définit dès le cadrage ce que l'agent fait seul et ce qu'il vous soumet avant envoi. Les actions sensibles passent par une validation humaine.",
+    a: "Oui, comme tout système automatisé. C'est pour cette raison que l'on définit dès le cadrage ce que l'agent fait seul et ce qu'il vous soumet avant envoi. Au démarrage, les actions sensibles passent par une validation humaine ; l'agent gagne en autonomie une fois que vous êtes en confiance.",
   },
   {
     q: "Qui garde le contrôle ?",
@@ -72,6 +130,7 @@ export default function AgentsIaPage() {
         {/* ---------- 1. HERO ---------- */}
         <section className="pa-section">
           <div className="pa-inner">
+            <p className="pa-eyebrow">Agence IA Nantes sur mesure, spécialisée pour les PME</p>
             <h1 className="pa-h1">
               Recrutez votre{" "}
               <span className="pa-mark pa-mark-peche">agent IA</span>.
@@ -197,98 +256,55 @@ export default function AgentsIaPage() {
             </div>
           </div>
 
+          {/* une carte par agent, lien sur le nom vers sa page */}
           <div className="pa-fams">
-              {[
-                {
-                  nom: "Commercial et prospection",
-                  cls: "pa-f1",
-                  items: [
-                    "Qualifier les demandes entrantes avant votre première lecture",
-                    "Automatiser la relance client quand un devis reste sans réponse",
-                    "Préparer vos rendez-vous avec l’historique déjà réuni depuis votre CRM",
-                  ],
-                },
-                {
-                  nom: "Devis et facturation",
-                  cls: "pa-f2",
-                  items: [
-                    "Automatiser les devis à partir de notes prises sur le terrain",
-                    "Automatiser la relance des factures impayées, avec le ton adapté au retard",
-                    "Automatiser la facturation récurrente et le suivi des acomptes",
-                  ],
-                },
-                {
-                  nom: "Support et relation client",
-                  cls: "pa-f3",
-                  items: [
-                    "Automatiser le traitement des emails entrants, tri et priorisation",
-                    "Répondre au premier niveau sur les questions qui reviennent chaque semaine",
-                    "Rassembler et résumer les avis clients",
-                  ],
-                },
-                {
-                  nom: "Agent vocal",
-                  cls: "pa-f8",
-                  texte:
-                    "Il décroche à la place d’un standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA.",
-                  lien: "/blog/agent-ia-telephonique-pme",
-                },
-                {
-                  nom: "Email et administratif",
-                  cls: "pa-f4",
-                  items: [
-                    "Automatiser les tâches administratives qui reviennent chaque semaine",
-                    "Résumer votre boîte mail et sortir les points qui demandent une décision",
-                    "Mettre à jour vos données entre deux logiciels, sans ressaisie",
-                  ],
-                },
-                {
-                  nom: "RH et recrutement",
-                  cls: "pa-f5",
-                  items: [
-                    "Trier les candidatures et préparer les entretiens",
-                    "Suivre l’arrivée d’un nouveau salarié, étape par étape",
-                    "Réduire les tâches répétitives de réponse aux questions internes",
-                  ],
-                },
-                {
-                  nom: "Pilotage et direction",
-                  cls: "pa-f6",
-                  items: [
-                    "Construire un rapport de situation à partir de plusieurs outils",
-                    "Suivre votre marché et vos concurrents sans y passer vos soirées",
-                    "Automatisation de workflow entre vos outils de pilotage",
-                  ],
-                },
-                {
-                  nom: "Métier et sectoriel",
-                  cls: "pa-f7",
-                  items: [
-                    "IA pour artisan : devis, planning, suivi de chantier",
-                    "IA pour hôtel : demandes de réservation directe et réponses aux voyageurs",
-                    "Agent IA pour PME et automatisation pour TPE, taillés pour votre métier",
-                  ],
-                },
-              ].map((f: { nom: string; cls: string; items?: string[]; texte?: string; lien?: string }) => (
-                <article key={f.nom} className={`pa-fam ${f.cls}`}>
-                  <h3 className="pa-fam-title">
-                    <span className="pa-fam-mark">{f.nom}</span>
-                  </h3>
-                  {f.items && (
-                    <ul className="pa-fam-list">
-                      {f.items.map((it) => (
-                        <li key={it}>{it}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {f.texte && <p className="pa-fam-text">{f.texte}</p>}
-                  {f.lien && (
-                    <p className="pa-fam-link">
-                      <Link href={f.lien}>Lire le guide</Link>
-                    </p>
-                  )}
-                </article>
-              ))}
+            {AGENTS.map((agent, i) => (
+              <article key={agent.slug} className={`pa-fam pa-f${(i % 8) + 1}`}>
+                <h3 className="pa-fam-title">
+                  <Link href={`/agents-ia/${agent.slug}`}>
+                    <span className="pa-fam-mark">{agent.name}</span>
+                  </Link>
+                </h3>
+                {agent.cardItems && (
+                  <ul className="pa-fam-list">
+                    {agent.cardItems.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                )}
+                {agent.cardText && <p className="pa-fam-text">{agent.cardText}</p>}
+                {agent.slug === "agent-vocal" && (
+                  <p className="pa-fam-link">
+                    <Link href="/blog/agent-ia-telephonique-pme">Lire le guide</Link>
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+
+          {/* guides pour choisir, par secteur et sur la conformité */}
+          <div className="pa-fams pa-fams-guides">
+            {GUIDE_BLOCKS.map((bloc) => (
+              <article key={bloc.nom} className={`pa-fam ${bloc.cls}`}>
+                <h3 className="pa-fam-title">
+                  <span className="pa-fam-mark">{bloc.nom}</span>
+                </h3>
+                {bloc.items && (
+                  <ul className="pa-fam-list">
+                    {bloc.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                )}
+                <ul className="pa-link-list">
+                  {bloc.guides.map((g) => (
+                    <li key={g.href}>
+                      <Link href={g.href}>{g.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </section>
 

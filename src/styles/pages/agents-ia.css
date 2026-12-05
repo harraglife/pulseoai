@@ -526,3 +526,63 @@ html { scroll-behavior: smooth; }
 .pa-tools thead th { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.55); }
 .pa-tools tbody th { width: 34%; font-weight: 600; }
 .pa-tools td { color: rgba(17, 17, 16, 0.78); }
+
+/* ---- section agents IA : hub et pages par agent (spec Semchat, 5 déc. 2026) ---- */
+/* phrase de positionnement au-dessus du H1 */
+.pa-eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 16, 0.5);
+}
+/* nom de l'agent cliquable sur sa carte */
+.pa-fam-title a { color: inherit; text-decoration: none; }
+.pa-fam-title a .pa-fam-mark { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.pa-fam-title a:hover .pa-fam-mark { text-decoration-thickness: 2.5px; }
+/* deuxieme rangee : guides pour choisir, par secteur, conformite */
+.pa-fams-guides { margin-top: 32px; }
+/* liste de liens (guides, agents voisins) */
+.pa-link-list { margin: 14px 0 0; padding: 0; list-style: none; text-align: left; }
+.pa-link-list li { margin-top: 10px; font-size: 0.95rem; line-height: 1.5; }
+.pa-link-list a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.pa-link-list a:hover { text-decoration-thickness: 2.5px; }
+/* fil d'Ariane des pages agents */
+.pa-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+  color: rgba(17, 17, 16, 0.5);
+}
+.pa-crumb a { color: rgba(17, 17, 16, 0.5); text-decoration: none; }
+.pa-crumb a:hover { color: #111110; }
+.pa-crumb-now { color: #111110; font-weight: 500; }
+.pa-h1-agent { margin: 0 auto; max-width: 22ch; font-size: clamp(2rem, 4.4vw, 3.1rem); text-wrap: balance; }
+.pa-agent-hero { padding-bottom: 24px; }
+@media (min-width: 1024px) { .pa-agent-hero { padding-bottom: 32px; } }
+.pa-agent-links { padding-top: 24px; }
+.pa-agent-links .pa-card { text-align: left; }
+.pa-duo-single { max-width: 440px; margin-left: auto; margin-right: auto; }
+@media (min-width: 820px) { .pa-duo-single { grid-template-columns: 1fr; } }
+/* corps des pages agents : colonne de lecture, titres plus petits que les H2 du hub */
+.pa-agent-body { padding-top: 16px; padding-bottom: 24px; }
+.pa-article { max-width: 720px; margin: 0 auto; text-align: left; }
+.pa-article-block + .pa-article-block { margin-top: 44px; }
+.pa-article-h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: #111110;
+}
+.pa-article-text { margin: 14px 0 0; font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.8; color: rgba(17, 17, 16, 0.78); }
+.pa-article-text a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.pa-article .pa-faq { margin-top: 20px; }

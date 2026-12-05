@@ -89,7 +89,7 @@ const whyCards = [
   {
     k: "ap-k3",
     title: "Vous gardez la main",
-    text: "Les actions sensibles passent par votre validation. Vos données restent sur des serveurs sécurisés dont vous gardez le contrôle.",
+    text: "Au démarrage, les actions sensibles passent par votre validation, puis l’agent gagne en autonomie. Vos données restent sur des serveurs sécurisés dont vous gardez le contrôle.",
   },
 ];
 

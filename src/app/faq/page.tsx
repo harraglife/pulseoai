@@ -77,7 +77,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "Que se passe-t-il si l’agent IA se trompe ?",
         answer:
-          "Un agent n’est pas mis en service tant qu’il n’a pas été testé sur vos cas réels. Les actions sensibles passent par votre validation : l’agent vous soumet ce qu’il a préparé au lieu de l’envoyer seul. Si quelque chose doit être ajusté avant la mise en service, on le reprend sans surcoût par rapport au budget fixé. Ensuite, l’abonnement mensuel couvre la maintenance, les mises à jour et les modifications.",
+          "Un agent n’est pas mis en service tant qu’il n’a pas été testé sur vos cas réels. Au démarrage, les actions sensibles passent par votre validation : l’agent vous soumet ce qu’il a préparé au lieu de l’envoyer seul. Une fois que vous êtes en confiance, il agit seul sur ce que vous lui confiez. Si quelque chose doit être ajusté avant la mise en service, on le reprend sans surcoût par rapport au budget fixé. Ensuite, l’abonnement mensuel couvre la maintenance, les mises à jour et les modifications.",
       },
       {
         question: "Un agent IA remplace-t-il un salarié ?",
