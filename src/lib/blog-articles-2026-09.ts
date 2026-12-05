@@ -5697,7 +5697,7 @@ const agentIaProspection: ArticleWithTables = {
       title: "Ce qu’il faut retenir",
       paragraphs: [],
       bullets: [
-        "Un agent IA de prospection commerciale enchaîne ciblage, qualification, messages, relances et saisie CRM ; au démarrage, le commercial valide l’envoi du premier contact, puis l’agent gagne en autonomie une fois la confiance installée. L’appel et le rendez-vous restent au commercial.",
+        "Un agent IA de prospection commerciale enchaîne ciblage, qualification, messages, relances et saisie CRM ; au démarrage, le commercial valide l’envoi du premier contact, puis l’agent gagne en autonomie une fois la confiance installée. L’appel et la tenue du rendez-vous restent au commercial.",
         "Commencez par un workflow à règles fixes et un échantillon de 30 à 50 comptes, puis élargissez l’autonomie quand le ton est stable.",
         "La base de données propre et la cible écrite comptent plus que le choix de l’outil.",
         "En B2B, pas de consentement préalable exigé si le message est lié à la fonction du destinataire et qu’il peut s’opposer ; en B2C, consentement obligatoire ; depuis le 2 août 2026, dites qu’une IA répond.",
