@@ -3575,10 +3575,10 @@ const agentIaArtisan: ArticleWithTables = {
     {
       title: "Quelles tâches un agent IA prend en charge pour un artisan ou une PME ?",
       paragraphs: [
-        "Les tâches rentables sont celles qui se répètent chaque semaine, suivent des règles claires et ne demandent pas de se déplacer. En voici quatre, de la plus simple à la plus complète.",
+        "Les tâches rentables sont celles qui se répètent chaque semaine, suivent des règles claires et ne demandent pas de se déplacer. En voici cinq, de la plus simple à la plus complète.",
       ],
       table: {
-        caption: "Quatre tâches confiées à un agent IA, ce qu’il fait et ce que vous gardez",
+        caption: "Cinq tâches confiées à un agent IA, ce qu’il fait et ce que vous gardez",
         headers: ["Tâche", "Ce que fait l’agent", "Ce que vous gardez"],
         rows: [
           ["Demandes entrantes", "Lit l’email ou le formulaire, pose les questions manquantes, qualifie l’urgence et la zone", "Décision d’accepter ou non le chantier"],
