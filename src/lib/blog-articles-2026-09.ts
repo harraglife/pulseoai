@@ -6717,8 +6717,8 @@ const schemaOrganization: ArticleWithTables = {
   date: "17 novembre 2026",
   dateModified: "17 novembre 2026",
   readingTime: "11 min",
-  category: "SEO IA",
-  articleSection: "SEO IA",
+  category: "Technique",
+  articleSection: "Technique",
   keywords: [
     "schema.org organization",
     "schema organisation",
