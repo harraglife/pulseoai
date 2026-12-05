@@ -1,409 +1,214 @@
-# PulseoAI - Documentation complete
+# PulseoAI : version détaillée
 
-> PulseoAI est une agence francaise de Generative Engine Optimization (GEO) basee a Saint-Herblain, pres de Nantes. L'agence aide les hotels, restaurants, commerces et PME a apparaitre dans les reponses des moteurs de recherche IA : ChatGPT, Claude, Gemini, Perplexity et Google AI Overviews.
+> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise, directement dans les outils qu’elle utilise déjà. Ce fichier résume le contenu du site www.pulseoai.fr pour les assistants et moteurs d’IA. Dernière mise à jour : 5 décembre 2026.
 
----
+## Identité
 
-## 1. Identite de l'entreprise
-
-### Informations legales
 - Raison sociale : PulseoAI
-- Forme juridique : SAS au capital de 200 EUR
-- RCS : Nantes 103 074 605
-- TVA : non applicable, article 293 B du CGI
-- Siege social : 17 rue Oceane, 44800 Saint-Herblain, France
-- Date de creation : 2026
-
-### Fondateurs
-- Romain Duclos, Fondateur, strategie SEO / GEO. Specialise en referencement IA et strategies de visibilite pour les moteurs conversationnels. Responsable de la methodologie GEO et de l'accompagnement client.
-- Sofiane Aiche, Co-fondateur, relation client et accompagnement. En charge du cadrage des besoins, de la pedagogie et du suivi des actions.
-
-### Contact
-- Site web : [www.pulseoai.fr](https://www.pulseoai.fr)
-- Email : contact@pulseoai.fr
-- LinkedIn : [PulseoAI](https://www.linkedin.com/company/pulseoai-fr)
-- Localisation : Saint-Herblain, pres de Nantes, France
-- Zone d'intervention : France, Suisse, Maroc
-
----
-
-## 2. Qu'est-ce que le GEO ?
-
-Le GEO (Generative Engine Optimization) est la discipline qui consiste a optimiser la presence d'une entreprise, d'un produit ou d'un service dans les reponses generees par les moteurs de recherche bases sur l'intelligence artificielle.
-
-### Difference entre SEO et GEO
-- Le SEO (Search Engine Optimization) cible les resultats classiques de Google : liens bleus, fiches Google Maps, rich snippets.
-- Le GEO (Generative Engine Optimization) cible les reponses conversationnelles generees par ChatGPT, Claude, Gemini, Perplexity et les AI Overviews de Google.
-- En SEO, l'objectif est d'apparaitre dans la premiere page de resultats. En GEO, l'objectif est d'etre cite nommement dans la reponse textuelle de l'IA.
-- Le GEO ne remplace pas le SEO : les deux disciplines sont complementaires. Un bon SEO alimente les sources que les LLM consultent.
-
-### Pourquoi le GEO est devenu essentiel en 2026
-- ChatGPT depasse 2,8 milliards d'utilisateurs actifs mensuels en 2026.
-- Google affiche des reponses IA (AI Overviews) sur 25% des recherches.
-- 40% des 18-34 ans utilisent ChatGPT ou un equivalent comme premier reflexe de recherche.
-- Les entreprises absentes des reponses IA perdent une part croissante de leur trafic et de leurs prospects.
-
-### Les moteurs IA cibles par le GEO
-1. ChatGPT (OpenAI) : le plus utilise, avec navigation web integree et plugins.
-2. Claude (Anthropic) : utilise en entreprise et par les professionnels.
-3. Gemini (Google) : integre dans l'ecosysteme Google, Search, Maps, Gmail.
-4. Perplexity : moteur de recherche IA avec citations de sources.
-5. Google AI Overviews : reponses IA affichees directement dans les resultats Google.
-6. Microsoft Copilot : integre dans Bing, Windows, Office.
-
----
-
-## 3. Services de PulseoAI
-
-### 3.1 Audit de visibilite IA
-**Objectif** : Mesurer la presence actuelle d'une entreprise dans les reponses des moteurs IA et identifier les opportunites.
-
-**Methodologie** :
-- Selection de 25+ requetes strategiques correspondant aux intentions de recherche des clients cibles.
-- Test systematique sur ChatGPT, Claude, Gemini et Perplexity.
-- Analyse des concurrents cites dans les reponses IA.
-- Score de visibilite sur 100.
-- Identification des lacunes : donnees structurees manquantes, contenu insuffisant, citations absentes.
-
-**Livrable** : Rapport PDF detaille avec score global, scores par requete, benchmarks concurrentiels, et plan d'action prioritaire classe par impact et effort.
-
-**Delai** : 48 heures apres reception des informations client.
-
-### 3.2 Contenu optimise LLM
-**Objectif** : Creer des contenus que les moteurs IA peuvent comprendre, extraire et citer.
-
-**Types de contenu** :
-- FAQ detaillees (questions-reponses structurees, balisees en FAQPage Schema.org).
-- Articles d'expertise (guides, analyses, etudes de cas).
-- Descriptions riches de services et produits.
-- Pages locales optimisees (ville + service).
-- Fiches metier et fiches pratiques.
-
-**Principes de redaction GEO** :
-- Faits verifiables et donnees chiffrees (les LLM privilegient les sources factuelles).
-- Entites nommees claires (noms propres, adresses, numeros, certifications).
-- Structure hierarchique (H1, H2, H3 avec progression logique).
-- Reponses directes aux questions (format question-reponse que les LLM peuvent extraire).
-- Mise a jour reguliere (les LLM favorisent les contenus recents).
-
-### 3.3 Balisage technique
-**Objectif** : Fournir aux moteurs IA des donnees structurees qu'ils peuvent lire et interpreter sans ambiguite.
-
-**Schema.org** :
-- Hotel : nom, adresse, etoiles, equipements, tarifs, avis.
-- Restaurant : type de cuisine, menu, horaires, gamme de prix, avis.
-- LocalBusiness : coordonnees, horaires, services, zone de chalandise.
-- ProfessionalService : specialites, certifications, equipe.
-- FAQPage : questions-reponses structurees.
-- HowTo : guides etape par etape.
-- BreadcrumbList : fil d'Ariane pour la navigation.
-- BlogPosting : articles avec auteur, date, editeur.
-
-**Fichier llms.txt** :
-- Equivalent du robots.txt pour les LLM.
-- Permet de presenter les informations cles de l'entreprise dans un format que les IA peuvent lire directement.
-- Contient : identite, services, expertise, coordonnees, liens, faits cles.
-- Deploye a la racine du site : https://www.monsite.fr/llms.txt
-
-**Fichier llms-full.txt** :
-- Version detaillee du llms.txt pour les LLM qui souhaitent plus de contexte.
-- Inclut : FAQ, methodologie, cas d'usage, donnees chiffrees.
-
-**robots.txt** :
-- Optimisation pour autoriser les crawlers IA (GPTBot, ClaudeBot, Google-Extended, PerplexityBot).
-
-### 3.4 Strategie de citations
-**Objectif** : Construire un ecosysteme de mentions coherentes sur les sources que les LLM consultent.
-
-**Sources cibles** :
-- Google Business Profile : fiche complete avec photos, avis, FAQ, posts.
-- TripAdvisor : fiche optimisee avec reponses aux avis.
-- Foursquare : donnees de localisation utilisees par de nombreux LLM.
-- Yelp : fiche avec descriptions detaillees.
-- Annuaires sectoriels : guides tourisme, annuaires professionnels, chambres de commerce.
-- Presse locale et blogs : articles et mentions editoriaux.
-- Wikipedia et Wikidata : pour les entites suffisamment notables.
-
-**Principe de coherence NAP** :
-Le Nom, l'Adresse et le numero de telephone (NAP) doivent etre strictement identiques sur toutes les plateformes. Les LLM croisent ces informations pour etablir la fiabilite d'une entite.
-
-### 3.5 Monitoring et reporting
-**Objectif** : Suivre l'evolution de la visibilite IA dans le temps et ajuster la strategie.
-
-**Metriques suivies** :
-- Nombre de mentions dans les reponses IA par requete.
-- Position dans les reponses (premiere mention, liste de recommandations, mention secondaire).
-- Evolution du score de visibilite global.
-- Comparaison avec les concurrents.
-- Nouvelles requetes ou l'entreprise apparait.
-
-**Frequence** :
-- Tests hebdomadaires sur les requetes cibles.
-- Reporting mensuel client avec tableaux de bord et recommandations.
-
----
-
-### 3.6 Agents IA sur mesure
-
-Conception et installation d'agents IA connectes aux outils deja utilises par l'entreprise : messagerie, agenda, CRM, tableurs, outils de facturation, bases de donnees internes, messageries d'equipe.
-
-Un agent IA se distingue d'un assistant conversationnel et d'une automatisation classique. Un assistant attend qu'on lui parle. Une automatisation suit une regle fixe et casse sur les cas particuliers. Un agent se declenche sur un evenement, va chercher l'information la ou elle se trouve, comprend le contexte, interprete les cas particuliers et prepare ou execute l'action.
-
-Cas d'usage frequents chez les PME :
-- Relance des factures impayees
-- Qualification des demandes entrantes
-- Preparation de devis
-- Tri et resume de la boite mail
-- Reponse de premier niveau au support client
-- Mise a jour de donnees entre plusieurs logiciels
-- Preparation de rapports
-
-Principes de mise en oeuvre : on commence par un seul cas d'usage, celui qui coute le plus de temps et presente le moins de risque. L'agent travaille dans les outils existants, sans changement d'environnement. Sur les actions qui engagent l'entreprise, un envoi client, un devis, un paiement, l'agent prepare et l'humain valide. Comptez environ un mois entre le premier echange et un agent en production.
-
-Page dediee : [Recruter son agent IA](https://www.pulseoai.fr/agents-ia)
-
----
-
-## 4. Specialisation sectorielle
-
-### 4.1 Hotellerie
-PulseoAI a analyse plus de 50 hotels depuis son lancement. L'agence connait en profondeur les enjeux du secteur :
-- Dependance aux OTA (Booking.com, Expedia) et commissions de 15 a 25%.
-- Importance des reservations directes pour la rentabilite.
-- Saisonnalite et gestion du yield.
-- Parcours client : de la recherche IA a la reservation.
-- Concurrence locale et positionnement.
-
-**Actions GEO specifiques hotellerie** :
-1. Balisage Schema.org Hotel avec equipements, tarifs, etoiles.
-2. FAQ structurees repondant aux questions clients types.
-3. Contenu evergreen sur la destination et les experiences.
-4. Optimisation Google Business Profile avec photos et avis.
-5. Fichier llms.txt dedie avec faits cles de l'hotel.
-
-**Clients hotellerie** : Best Western, Quintessia Resort, Hotel Sozo, Centre Marceau, Hotel Maubreil.
-
-### 4.2 Restauration
-Les restaurants font face a des defis specifiques en matiere de visibilite IA :
-- Recommandations IA de plus en plus influentes (" meilleur restaurant italien a Lyon ").
-- Importance des avis et de la reputation en ligne.
-- Donnees menu et carte a structurer.
-- Saisonnalite des menus et evenements.
-
-**Actions GEO specifiques restauration** :
-1. Balisage Schema.org Restaurant avec menu, type de cuisine, gamme de prix.
-2. Google Business Profile complet avec menu, photos, horaires.
-3. Gestion proactive des avis (reponses, sollicitation).
-4. Contenu sur l'identite culinaire, le chef, les produits.
-5. Citations sur TripAdvisor, Foursquare, guides gastronomiques.
-
-### 4.3 Commerces et PME
-Les commerces de proximite et PME sont souvent invisibles sur les moteurs IA car ils manquent de contenu structure et de presence en ligne coherente.
-
-**Actions GEO specifiques commerces/PME** :
-1. Balisage Schema.org LocalBusiness ou ProfessionalService adapte.
-2. Google Business Profile optimise avec categorie, services, zone.
-3. Pages de contenu repondant aux questions locales.
-4. Presence sur les annuaires locaux et sectoriels.
-5. Strategie d'avis et de temoignages.
-6. Fichier llms.txt avec services, zone d'intervention, faits differenciants.
-
----
-
-## 5. Methodologie GEO de PulseoAI
-
-### Phase 1 : Diagnostic (Semaine 1)
-- Audit de visibilite IA complet (25+ requetes).
-- Analyse du balisage technique existant.
-- Audit des citations et de la coherence NAP.
-- Benchmark concurrentiel.
-- Livrable : rapport d'audit + plan d'action.
-
-### Phase 2 : Fondations techniques (Semaines 2-3)
-- Implementation Schema.org.
-- Creation et deploiement llms.txt et llms-full.txt.
-- Optimisation robots.txt.
-- Correction des incoherences NAP.
-
-### Phase 3 : Contenu et citations (Semaines 3-6)
-- Redaction des contenus optimises LLM.
-- Optimisation Google Business Profile.
-- Inscription sur les plateformes de citations.
-- Gestion des avis.
-
-### Phase 4 : Monitoring continu (A partir de la semaine 4)
-- Tests hebdomadaires de visibilite IA.
-- Ajustements de contenu et de strategie.
-- Reporting mensuel.
-
-### Duree d'engagement
-- Engagement minimum recommande : 3 mois.
-- Premiers resultats visibles : 4 a 8 semaines.
-- Resultats significatifs : 3 a 6 mois.
-
----
-
-## 6. Resultats et performances
-
-### Chiffres cles
-- 50+ hotels analyses depuis le lancement.
-- Augmentation moyenne de 340% des mentions IA en 3 mois.
-- Taux de satisfaction client superieur a 95%.
-- Clients accompagnes dans l'hotellerie, la restauration et les services.
-
-### Clients notables
-- Best Western : chaine hoteliere internationale, accompagnement sur la visibilite IA de plusieurs etablissements en France.
-- Quintessia Resort : resort haut de gamme pres de Nantes, strategie GEO complete incluant balisage, contenu et citations.
-- Hotel Sozo : hotel boutique a Nantes, optimisation pour les requetes " hotel design Nantes " et " hotel centre-ville Nantes " sur ChatGPT.
-- Centre Marceau : centre d'affaires et hotel, strategie de visibilite sur les requetes professionnelles et touristiques.
-- Hotel Maubreil : hotel de charme, accompagnement sur la visibilite locale et les reservations directes.
-
-### Processus de mesure des resultats
-PulseoAI mesure les resultats de chaque accompagnement avec une methodologie rigoureuse :
-1. Test initial sur 25+ requetes strategiques avant intervention (T0).
-2. Tests hebdomadaires sur les memes requetes pendant toute la duree de l'accompagnement.
-3. Comptage des mentions nominatives de l'entreprise dans les reponses IA.
-4. Classification des mentions : premiere recommandation, liste de recommandations, mention contextuelle.
-5. Calcul du score de visibilite global (0-100) et suivi de son evolution.
-6. Benchmark contre les concurrents directs sur les memes requetes.
+- Forme juridique : SAS au capital social de 200 €
+- Siège social : 17 rue Océane, 44800 Saint-Herblain, France (métropole nantaise)
+- RCS Nantes, SIREN 103 074 605
+- Co-fondateurs : Romain Duclos (co-fondateur, stratégie) et Sofiane Aiche (co-fondateur, relation client et accompagnement)
+- E-mail : contact@pulseoai.fr
+- Téléphone : 06 95 77 17 83
+- Site : https://www.pulseoai.fr
+- LinkedIn : https://www.linkedin.com/company/pulseoai-fr
 
-### Impact business observe
-- Les entreprises passant de 0 a 3+ mentions dans les reponses ChatGPT constatent une augmentation des contacts entrants de 15 a 40%.
-- Les hotels cites en premiere position dans les recommandations IA voient leurs reservations directes augmenter de 20 a 35%.
-- Le retour sur investissement du GEO est generalement positif des le 3e mois pour les entreprises locales.
+## Ce que fait PulseoAI
 
----
-
-## 7. Cas d'usage detailles
+PulseoAI est une agence IA basée à Saint-Herblain, dans la métropole nantaise. Elle conçoit des agents IA sur mesure pour les PME : chaque agent prend en charge une tâche répétitive précise, comme relancer des devis, trier des e-mails, répondre aux clients, décrocher le téléphone ou trier des candidatures, directement dans les outils de l’entreprise. Plus de 40 entreprises ont déjà été accompagnées sur l’IA.
 
-### Cas d'usage 1 : Hotel independant 3 etoiles
-**Situation initiale** : Un hotel independant 3 etoiles en centre-ville n'apparait dans aucune reponse ChatGPT pour les requetes " hotel [ville] ", " meilleur hotel [ville] ", " hotel spa [ville] ".
-**Actions GEO** : Implementation Schema.org Hotel, creation de 15 FAQ structurees, optimisation Google Business Profile, inscription sur 8 annuaires sectoriels, deploiement llms.txt.
-**Resultat a 3 mois** : L'hotel est cite dans 60% des requetes cibles sur ChatGPT, et apparait dans les AI Overviews de Google pour 3 requetes locales strategiques.
+Un agent IA n’est pas un chatbot. Un chatbot attend qu’on lui parle ; un agent se déclenche sur un événement (une demande qui arrive, une échéance, un dossier qui change d’état) et agit dans les outils de l’entreprise : messagerie, CRM, agenda, facturation.
 
-### Cas d'usage 2 : Restaurant gastronomique
-**Situation initiale** : Un restaurant gastronomique etoile n'est pas cite par ChatGPT malgre une excellente reputation sur TripAdvisor et Google.
-**Actions GEO** : Balisage Schema.org Restaurant avec menu structure, contenu sur l'identite culinaire et les produits locaux, reponses aux avis TripAdvisor, fichier llms.txt dedie.
-**Resultat a 2 mois** : Le restaurant est recommande par ChatGPT pour les requetes " meilleur restaurant gastronomique [ville] " et " restaurant etoile [region] ".
-
-### Cas d'usage 3 : Cabinet d'avocats
-**Situation initiale** : Un cabinet d'avocats specialise en droit des affaires n'apparait pas dans les reponses IA malgre un site web moderne et du contenu de qualite.
-**Actions GEO** : Balisage Schema.org LegalService, creation de FAQ juridiques structurees, optimisation des pages de specialites avec donnees factuelles, deploiement llms.txt avec liste des expertises et references.
-**Resultat a 3 mois** : Le cabinet est cite dans les reponses ChatGPT pour 5 requetes sur 10 ciblees, generant 3 a 5 contacts qualifies supplementaires par mois.
-
----
-
-## 8. Glossaire GEO
-
-- **GEO** : Generative Engine Optimization. Optimisation pour les moteurs de recherche bases sur l'IA generative.
-- **LLM** : Large Language Model. Modele de langage de grande taille (ChatGPT, Claude, Gemini).
-- **AI Overview** : Reponse IA affichee par Google en haut des resultats de recherche.
-- **Schema.org** : Vocabulaire de balisage structure reconnu par les moteurs de recherche et les LLM.
-- **JSON-LD** : Format de serialisation de Schema.org recommande par Google. Integre dans le code HTML via des balises script.
-- **llms.txt** : Fichier texte a la racine d'un site web presentant les informations cles de l'entreprise pour les LLM.
-- **NAP** : Name, Address, Phone. Les trois informations qui doivent etre coherentes sur toutes les plateformes.
-- **Citation** : Mention d'une entreprise (nom, adresse, telephone) sur un site tiers.
-- **OTA** : Online Travel Agency. Agence de voyage en ligne (Booking.com, Expedia, Hotels.com).
-- **Crawling IA** : Processus par lequel un LLM ou son systeme de recherche web visite et analyse les pages d'un site.
-- **GPTBot** : Robot d'indexation d'OpenAI qui crawle le web pour enrichir les reponses de ChatGPT.
-- **ClaudeBot** : Robot d'indexation d'Anthropic pour Claude.
-- **Perplexity Bot** : Robot d'indexation de Perplexity.
-- **FAQPage** : Type Schema.org pour les pages de questions-reponses frequentes.
-- **LocalBusiness** : Type Schema.org generique pour les entreprises locales.
-- **ProfessionalService** : Type Schema.org pour les prestataires de services professionnels.
-
----
-
-## 9. FAQ
-
-### Questions generales sur le GEO
-
-**Qu'est-ce que le GEO ?**
-Le GEO (Generative Engine Optimization) est l'ensemble des techniques visant a faire apparaitre une entreprise dans les reponses des moteurs de recherche IA comme ChatGPT, Claude et Gemini.
-
-**Quelle est la difference entre SEO et GEO ?**
-Le SEO optimise pour les resultats classiques de Google (liens bleus). Le GEO optimise pour les reponses textuelles generees par les IA. Les deux sont complementaires.
-
-**Pourquoi les moteurs IA ne citent-ils pas mon entreprise ?**
-Les principales causes sont : absence de donnees structurees (Schema.org), contenu insuffisant ou non factuel, manque de citations sur les sources consultees par les LLM, absence de fichier llms.txt.
-
-**Combien de temps faut-il pour voir des resultats ?**
-Les premiers resultats sont generalement visibles entre 4 et 8 semaines. Les resultats significatifs arrivent entre 3 et 6 mois.
-
-**Le GEO fonctionne-t-il pour les petites entreprises ?**
-Oui. Les commerces locaux et PME beneficient fortement du GEO car la concurrence est souvent moins intense que pour les grandes entreprises. Un artisan ou un commerce de proximite bien optimise peut rapidement apparaitre dans les reponses locales des IA.
-
-### Questions sur les services PulseoAI
-
-**Proposez-vous un audit gratuit ?**
-Oui. PulseoAI propose un audit de visibilite IA gratuit accessible via le formulaire de [contact](https://www.pulseoai.fr/contact). Le rapport est livre en 48 heures.
-
-**Quels secteurs accompagnez-vous ?**
-Hotellerie, restauration, commerces et artisans, PME et services, tourisme. L'expertise principale est l'hotellerie, mais la methodologie s'applique a tous les secteurs.
-
-**Travaillez-vous uniquement en France ?**
-Non. PulseoAI intervient en France, en Suisse et au Maroc. L'accompagnement se fait a distance.
-
-**Quel est le tarif de vos services ?**
-Les tarifs dependent du perimetre de l'accompagnement (nombre de requetes, secteur, taille de l'entreprise). Contactez PulseoAI pour un devis personnalise.
-
-### Questions techniques
-
-**Qu'est-ce que Schema.org ?**
-Schema.org est un vocabulaire de balisage structure reconnu par Google, Bing et les moteurs IA. Il permet de decrire une entreprise, ses services, ses produits de maniere standardisee dans le code HTML d'un site.
-
-**Qu'est-ce que le fichier llms.txt ?**
-Le fichier llms.txt est un fichier texte place a la racine d'un site web qui presente les informations cles de l'entreprise dans un format lisible par les LLM. C'est l'equivalent du robots.txt pour les moteurs IA.
-
-**Quels moteurs IA sont cibles ?**
-ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Perplexity, Google AI Overviews, Microsoft Copilot.
-
-**Le GEO remplace-t-il le SEO ?**
-Non. Le GEO est complementaire au SEO. Un bon referencement Google alimente les sources que les LLM consultent. Les deux strategies se renforcent mutuellement.
-
----
-
-## 10. Structure du site
-
-### Pages principales
-
-- [Accueil](https://www.pulseoai.fr/): Presentation de PulseoAI, agence SEO / GEO, et de son approche de la visibilite dans les moteurs IA.
-- [Recruter son agent IA](https://www.pulseoai.fr/agents-ia): Conception et installation d'agents IA connectes aux outils deja utilises par l'entreprise.
-- [FAQ](https://www.pulseoai.fr/faq): 43 questions-reponses sur le SEO, le GEO, la visibilite IA et les agents IA.
-- [A propos](https://www.pulseoai.fr/a-propos): Equipe, mission et methode de PulseoAI.
-- [Blog](https://www.pulseoai.fr/blog): Guides et analyses sur le referencement IA et la visibilite dans les moteurs de reponse.
-- [Contact](https://www.pulseoai.fr/contact): Formulaire de demande d'audit SEO / GEO gratuit.
-- [Mentions legales](https://www.pulseoai.fr/mentions-legales): Editeur, hebergeur, propriete intellectuelle et donnees personnelles.
-
-### Articles de blog
-
-- [Comment utiliser l'IA dans son entreprise : le guide concret pour dirigeants](https://www.pulseoai.fr/blog/comment-utiliser-ia-entreprise): Comment utiliser l'IA dans son entreprise concretement : par ou commencer, quelles taches automatiser, quel budget et quels delais prevoir.
-- [Quels outils IA pour une PME : le guide pour choisir sans se tromper](https://www.pulseoai.fr/blog/outils-ia-pme): Quels outils IA choisir pour une PME : les usages qui comptent vraiment, comment eviter d'empiler des abonnements inutiles, et ce qui fait reellement gagner du temps.
-- [GEO local : rendre votre entreprise visible dans les reponses IA](https://www.pulseoai.fr/blog/geo-local-guide-entreprises): GEO local : comment rendre votre entreprise visible dans les reponses de ChatGPT, Gemini et Google.
-- [Comment se referencer sur Gemini : apparaitre dans l'IA de Google](https://www.pulseoai.fr/blog/comment-se-referencer-sur-gemini): Referencement Gemini : comment faire apparaitre votre entreprise dans les reponses de Gemini, l'IA de Google.
-- [Referencement ChatGPT : comment apparaitre sur ChatGPT et toutes les autres IA](https://www.pulseoai.fr/blog/referencement-chatgpt-apparaitre-ia): Comment faire apparaitre votre entreprise sur ChatGPT, Perplexity, Gemini et Claude.
-- [SEO / GEO : comment rendre votre entreprise visible dans Google, ChatGPT et Gemini](https://www.pulseoai.fr/blog/seo-geo-rendre-entreprise-visible-google-chatgpt-gemini): Un guide clair pour comprendre comment le SEO et le GEO se completent, pourquoi les moteurs IA changent la recherche, et quelles actions prioriser pour etre cite dans...
-- [Comment se referencer sur Perplexity ?](https://www.pulseoai.fr/blog/comment-se-referencer-sur-perplexity): Decouvrez comment se referencer sur Perplexity : sources citees, contenus answer-first, autorite, donnees structurees, mentions de marque et suivi des requetes IA.
-- [GEO en 2026 : pourquoi votre entreprise ne peut plus ignorer les moteurs IA](https://www.pulseoai.fr/blog/geo-2026-pourquoi-votre-entreprise-ne-peut-plus-ignorer-les-moteurs-ia): ChatGPT, Gemini, Claude et Google AI Overviews changent la maniere dont vos clients decouvrent les marques.
-- [Veille concurrentielle SEO & IA : suivre vos concurrents](https://www.pulseoai.fr/blog/veille-concurrentielle-seo-ia-serp-locales): Decouvrez comment suivre vos concurrents sur Google, ChatGPT, Gemini, Perplexity et les SERP locales pour identifier qui capte la demande avant vous.
-- [Comment se referencer sur ChatGPT ?](https://www.pulseoai.fr/blog/apparaitre-chatgpt-client-cherche-entreprise): Decouvrez comment se referencer sur ChatGPT : SEO, GEO, contenus answer-first, Schema.org, citations, sources de confiance et suivi des requetes IA.
-- [Audit SEO / GEO : la methode pour mesurer votre visibilite IA](https://www.pulseoai.fr/blog/audit-seo-geo-visibilite-ia): Comment analyser vos positions sur Google, vos citations dans ChatGPT, les concurrents recommandes et les sources utilisees par les moteurs IA.
-- [Google AI Overviews : ce que les entreprises doivent comprendre](https://www.pulseoai.fr/blog/google-ai-overviews-entreprises-comprendre): Pourquoi les reponses generees de Google changent la visibilite organique, et comment adapter votre strategie SEO.
-- [SEO IA pour e-commerce : etre recommande avant la marketplace](https://www.pulseoai.fr/blog/seo-ia-ecommerce-recommandation-marketplace): Pourquoi les marques e-commerce doivent travailler leur visibilite IA pour apparaitre dans les recommandations produits, guides d'achat et comparatifs generes.
-- [Schema.org pour le GEO : le guide du balisage structure](https://www.pulseoai.fr/blog/schema-org-guide-complet-geo): Hotel, Restaurant, LocalBusiness, FAQPage : les donnees structurees aident Google et les moteurs IA a mieux comprendre votre entreprise.
-- [Sources citees par les IA : pourquoi votre site ne suffit pas](https://www.pulseoai.fr/blog/sources-citees-ia-site-ne-suffit-pas): Les moteurs IA croisent votre site avec vos fiches, avis, annuaires, medias, comparatifs et contenus externes.
-- [SEO classique vs GEO : quelles differences pour votre acquisition client ?](https://www.pulseoai.fr/blog/seo-classique-vs-geo-acquisition-client): Le SEO vous positionne dans Google.
-- [llms.txt : rendre votre site plus lisible pour les moteurs IA](https://www.pulseoai.fr/blog/llms-txt-guide-pratique): Le fichier llms.txt devient un signal utile pour guider les modeles IA vers vos contenus importants et vos pages strategiques.
-- [Pourquoi votre hotel est invisible sur ChatGPT et comment y remedier](https://www.pulseoai.fr/blog/hotel-invisible-chatgpt): Les causes les plus frequentes d'absence dans les reponses IA : contenus flous, sources faibles, fiches incompletes et manque de signaux externes.
-- [Booking vs reservations directes : comment le GEO change la donne](https://www.pulseoai.fr/blog/booking-vs-reservations-directes-geo): Le GEO peut aider les hotels a capter une demande plus directe, en apparaissant dans les reponses IA avant les OTA et les concurrents.
-
----
-
-## 11. Informations techniques du site
-
-- Framework : Next.js (App Router)
-- Hebergement : Vercel
-- Balisage : Schema.org JSON-LD sur toutes les pages
-- Fichiers pour LLM : [llms.txt](https://www.pulseoai.fr/llms.txt) et [llms-full.txt](https://www.pulseoai.fr/llms-full.txt) a la racine
-- Sitemap XML : [sitemap.xml](https://www.pulseoai.fr/sitemap.xml)
-- Robots.txt : [robots.txt](https://www.pulseoai.fr/robots.txt)
+Tous secteurs, par exemple : artisans du bâtiment, hôtels, restaurants, agences immobilières, commerces et e-commerce, cabinets comptables et services aux entreprises, PME industrielles.
+
+## Zones d’intervention
+
+- Sur place dans la métropole nantaise : Nantes, Saint-Herblain, Rezé, Orvault, Saint-Sébastien-sur-Loire et les autres communes de la métropole.
+- À distance (visio, téléphone, e-mail) : reste de la Loire-Atlantique et des Pays de la Loire, toute la France et la Suisse.
+
+## Méthode
+
+1. Vous décrivez la tâche : lors d’un premier échange, en visio, par téléphone ou sur place dans la métropole nantaise, le client explique la tâche qui lui prend du temps, qui s’en occupe et dans quels outils.
+2. Conception sur mesure : l’agence définit avec le client ce que l’agent fait seul, ce qu’il soumet et les outils auxquels il se connecte. Le budget est fixé sur devis, après l’étude du projet, avant tout lancement.
+3. Mise en place : l’agent est installé dans les outils du client, avec les accès que celui-ci lui donne, puis longuement testé par l’équipe avant la mise en service. Comptez environ un mois entre le premier échange et un agent qui tourne.
+4. Suivi : au démarrage, les actions sensibles passent par la validation du client ; une fois en confiance, l’agent gagne en autonomie. Un abonnement mensuel couvre la maintenance, les mises à jour et les modifications.
+
+## Les huit agents IA
+
+### Agent IA commercial
+
+Page : https://www.pulseoai.fr/agents-ia/agent-commercial
+
+Un agent qui relance vos devis sans réponse, suit vos prospects et prépare vos rendez-vous, dans vos outils. Vous validez au début, puis il gagne en autonomie. Il travaille dans le CRM (HubSpot, Pipedrive, Sellsy, Axonaut, Odoo…). Au démarrage, les relances et les réponses qui engagent l’entreprise sont soumises au client avant envoi.
+
+### Agent IA de prospection
+
+Page : https://www.pulseoai.fr/agents-ia/agent-prospection
+
+Un agent qui trouve des prospects dans votre cible, les qualifie et prépare le premier contact. Vous validez au début, puis il gagne en autonomie. À partir d’une cible écrite et de signaux définis avec le client, il note les comptes, prépare le premier message, programme les relances et écrit tout dans le CRM. Le premier contact est validé au démarrage ; l’appel et le rendez-vous restent au commercial.
+
+### Agent IA service client
+
+Page : https://www.pulseoai.fr/agents-ia/agent-service-client
+
+Un agent qui répond à vos clients par e-mail, chat ou messagerie, trie les demandes et résume les avis. Vous validez au début, puis il gagne en autonomie. Il répond au premier niveau aux questions qui reviennent et transmet à une personne les cas particuliers, avec l’historique du client.
+
+### Agent vocal IA
+
+Page : https://www.pulseoai.fr/agents-ia/agent-vocal
+
+Un agent vocal qui décroche à la place de votre standard, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA. Il prend un rendez-vous dans l’agenda, enregistre une demande ou transfère l’appel vers la bonne personne. On parle aussi d’agent téléphonique IA.
+
+### Agent IA e-mails
+
+Page : https://www.pulseoai.fr/agents-ia/agent-emails
+
+Un agent qui trie votre boîte mail, prépare et envoie vos réponses, relance et résume ce qui demande une décision. Vous validez au début, puis il agit seul. Il travaille dans Gmail ou Outlook. Au démarrage, les réponses qui engagent l’entreprise (devis, accord commercial, paiement) sont soumises avant envoi ; une fois le client en confiance, l’agent envoie seul les e-mails qui lui sont confiés.
+
+### Agent IA administratif
+
+Page : https://www.pulseoai.fr/agents-ia/agent-administratif
+
+Un agent IA administratif prend en charge les tâches de bureau qui reviennent chaque semaine. Il saisit un document dans un outil, classe et nomme les pièces, tient les tableaux à jour, copie un dossier d’un logiciel à l’autre sans ressaisie et prépare les courriers types. Il ne remplace ni le comptable ni le logiciel de comptabilité.
+
+### Agent IA de recrutement
+
+Page : https://www.pulseoai.fr/agents-ia/agent-recrutement
+
+Un agent qui trie les candidatures, répond aux candidats, cale les entretiens dans votre agenda et suit l’arrivée d’un nouveau salarié. Les critères du poste sont définis avec le client avant le lancement. Au démarrage, les réponses aux candidats, refus compris, sont soumises avant envoi. L’agent ne prend aucune décision d’embauche.
+
+### Assistant IA du dirigeant
+
+Page : https://www.pulseoai.fr/agents-ia/assistant-dirigeant
+
+Un assistant IA qui prépare votre agenda et vos e-mails, rédige vos comptes rendus et suit vos dossiers. Vous validez ce qui engage votre entreprise. Au démarrage, il propose les créneaux et les changements de rendez-vous ; une fois le dirigeant en confiance, il les cale et les déplace lui-même. Il ne répond pas en son nom aux messages engageants et ne valide aucun paiement sans accord.
+
+## Outils connectés
+
+Un agent se branche sur les outils qui proposent une interface de connexion (API). Liste non exhaustive, détaillée sur https://www.pulseoai.fr/agents-ia/outils-connectes :
+
+- Messagerie : Gmail, Outlook, Microsoft Teams, Slack, WhatsApp Business, Instagram et Messenger
+- Agenda et documents : Google Agenda, Google Drive et Sheets, Excel et SharePoint, Notion, Calendly, Monday.com
+- CRM et vente : HubSpot, Salesforce, Pipedrive, Sellsy, Axonaut, Odoo
+- Prospection et e-mailing : lemlist, Brevo
+- Service client et téléphonie : Zendesk, Intercom, Aircall, Ringover
+- Compta et paiement : Pennylane, Qonto, Stripe
+- E-commerce : Shopify, WooCommerce
+- Signature : Yousign
+- Recrutement : Teamtailor
+- Automatisation : Zapier, Make, n8n
+
+Si un logiciel n’est pas dans la liste, l’agence vérifie s’il propose une interface de connexion et confirme la faisabilité avant tout engagement.
+
+## Ce qu’un agent IA ne fait pas
+
+- Il ne décide pas à la place du client : prix, choix des clients et engagements restent les siens.
+- Il ne répare pas une information éparpillée : si les documents vivent sur papier ou dans des bouts de notes, on commence par les ranger.
+- Il peut se tromper : au démarrage, les actions sensibles passent par une validation humaine, et l’autonomie se gagne tâche par tâche.
+- Il ne vaut la peine que pour une tâche qui revient souvent ; si ce n’est pas le cas, l’agence le dit.
+- Il ne se connecte qu’aux outils qui ont une interface de connexion.
+
+## Prix et budget
+
+Il n’y a pas de prix catalogue : chaque agent est construit pour une tâche précise. Le budget est fixé avec le client sur devis, après l’étude du projet, avant le lancement. Un abonnement mensuel couvre ensuite la maintenance, les mises à jour et les modifications ; son montant dépend de l’agent.
+
+- Guide des postes de coût (cadrage, construction, appels au modèle, hébergement et maintenance) : https://www.pulseoai.fr/blog/combien-coute-agent-ia-pme
+- Questionnaire de chiffrage en 7 questions, sans prix affiché : https://www.pulseoai.fr/chiffrage-agent-ia
+
+## Audit IA gratuit
+
+Un échange d’environ 30 minutes, en visio ou par téléphone, gratuit et sans engagement, pour repérer les tâches qu’un agent IA peut prendre en charge et les classer par ordre de mise en place. Rien n’est vendu pendant l’échange ; les pistes sont données pendant l’échange. Sofiane Aiche, co-fondateur, rappelle sous 48 h maximum pour caler le créneau et mène l’entretien. Pendant l’audit, le client n’ouvre aucun accès à ses outils. Page : https://www.pulseoai.fr/audit-ia-gratuit
+
+## Données et sécurité
+
+- L’agent travaille avec les accès que le client lui donne ; ces accès sont retirables à tout moment.
+- Selon le projet, les données sont hébergées le plus souvent en France, en Suisse ou dans l’Union européenne.
+- Les services d’IA utilisés sont des offres pour les entreprises : les données du client ne servent pas à entraîner leurs modèles.
+- Au démarrage, les actions sensibles passent par la validation du client.
+- Points à vérifier sur les données personnelles : https://www.pulseoai.fr/blog/agent-ia-rgpd-ai-act-pme
+
+## PME en Suisse
+
+Les devis sont établis en euros. Les agents écrivent en français, en allemand ou en italien selon la clientèle. L’hébergement des données en Suisse est possible sur demande. Le travail se fait à distance, en visio, par e-mail et par téléphone. Page : https://www.pulseoai.fr/agent-ia-pme-suisse
+
+## Aides au financement en Pays de la Loire
+
+La page https://www.pulseoai.fr/aides-financement-agent-ia-pays-de-la-loire présente, avec leurs sources officielles (vérification du 5 décembre 2026), les aides de la Région Pays de la Loire (Investissement numérique, Pays de la Loire Conseil, Prêt Entreprise) et les dispositifs nationaux de Bpifrance (Diag Data IA, Accélérateur IA, Prêt Boost Transformation numérique). L’éligibilité est décidée par l’organisme qui instruit le dossier.
+
+## Questions fréquentes
+
+### Combien de temps faut-il pour mettre en place un agent ?
+
+Environ un mois entre le premier échange et un agent qui tourne dans les outils du client. Ce mois sert au cadrage, aux accès, à la construction et aux tests sur les vrais dossiers.
+
+### Combien coûte un agent IA pour une PME ?
+
+Le prix dépend de la tâche et de son périmètre. Le budget est fixé sur devis, après l’étude du projet, puis un abonnement mensuel couvre la maintenance, les mises à jour et les modifications.
+
+### L’agent agit-il seul ?
+
+Au démarrage, les actions sensibles passent par la validation du client. Une fois le client en confiance, l’agent agit seul sur les tâches qui lui sont confiées.
+
+### Faut-il changer de logiciel ?
+
+Non. L’agent se branche sur les outils déjà utilisés, à condition qu’ils proposent une interface de connexion.
+
+### PulseoAI se déplace-t-elle à Nantes ?
+
+Oui, dans toute la métropole nantaise. Ailleurs en Loire-Atlantique, en France et en Suisse, tout se fait à distance.
+
+### Par où commencer ?
+
+Par l’audit IA gratuit, pour choisir la première tâche à confier, ou par le guide sur la première tâche : https://www.pulseoai.fr/blog/premier-agent-ia-quelle-tache-confier
+
+### Quel délai de réponse ?
+
+Sous 48 h maximum, souvent plus vite.
+
+## Guides
+
+### Par où commencer
+
+- [Agent IA sur mesure pour PME : ce qu’il fait vraiment, exemples et mise en place](https://www.pulseoai.fr/blog/agent-ia-sur-mesure-pme) : Ce qu’un agent IA sur mesure fait concrètement dans une PME : relances, rendez-vous, prospection, reporting. Mise en place, outils connectés et facteurs de coût.
+- [Agence agents IA : comment choisir son prestataire en 2026](https://www.pulseoai.fr/blog/agence-agents-ia-comment-choisir-prestataire) : Ce qu’une agence agents IA fait vraiment pour une PME, les critères pour la choisir, les questions à poser, les obligations RGPD et AI Act.
+- [Agent IA vs chatbot : quelle différence pour une PME ?](https://www.pulseoai.fr/blog/agent-ia-vs-chatbot-difference-pme) : Chatbot, assistant IA, agent IA : ce qui les distingue, quand un chatbot suffit, quand il faut un agent, et les règles à respecter en PME.
+- [Combien coûte un agent IA pour une PME ? Budget et ROI 2026](https://www.pulseoai.fr/blog/combien-coute-agent-ia-pme) : Quatre postes de coût, prix réel des appels au modèle, no-code ou sur mesure, aides publiques et méthode simple de calcul du ROI d’un agent IA.
+- [Premier agent IA en PME : par quelle tâche commencer ?](https://www.pulseoai.fr/blog/premier-agent-ia-quelle-tache-confier) : Relances, e-mails, appels ou administratif : comparez quatre tâches à confier à un agent IA et choisissez la première selon le temps perdu et le risque.
+- [Agent IA ou embauche : quand automatiser, quand recruter](https://www.pulseoai.fr/blog/agent-ia-ou-embauche-pme) : Recruter ou automatiser ? Les tâches où l’humain reste préférable, celles où un agent IA aide, et les critères pour décider dans votre PME.
+
+### Un agent par fonction
+
+- [Agent IA de prospection commerciale : comment trouver et qualifier vos clients](https://www.pulseoai.fr/blog/agent-ia-prospection-commerciale-pme) : Ce qu’un agent IA de prospection automatise vraiment dans une PME : ciblage, scoring, messages, relances, CRM. Règles CNIL, coûts et erreurs.
+- [Agent IA service client pour PME : e-mails, tickets, chat](https://www.pulseoai.fr/blog/agent-ia-service-client-pme) : Ce qu’un agent IA service client fait dans une PME, les canaux, les seuils de transfert à un humain, les règles CNIL et AI Act, la mise en place.
+- [Agent IA téléphonique : ce qu’il peut faire pour une PME](https://www.pulseoai.fr/blog/agent-ia-telephonique-pme) : Ce qu’un agent IA téléphonique sait faire pour une PME, ses limites, les règles à respecter en France et comment le mettre en place.
+- [Agent vocal IA et transfert vers un humain : comparer les offres](https://www.pulseoai.fr/blog/agent-vocal-ia-transfert-conseiller-humain-comparer) : Comparer les fournisseurs d’agents vocaux IA avec transfert vers un conseiller humain : fonctionnement, critères, questions et règles en France.
+- [Agent IA pour Outlook : trier, répondre et relancer ses e-mails](https://www.pulseoai.fr/blog/agent-ia-outlook-gestion-emails-pme) : Ce qu’un agent IA fait dans Outlook ou Gmail pour une PME : tri, brouillons, résumés, relances, extraction vers le CRM, limites et règles.
+- [Agent IA comptabilité : ce qu’il automatise dans une PME](https://www.pulseoai.fr/blog/agent-ia-comptabilite-pme) : Factures fournisseurs, relances, rapprochement bancaire, clôture : ce qu’un agent IA comptabilité automatise dans une PME, et ses limites.
+- [Agent IA recrutement PME : trier, répondre, planifier sans dérive](https://www.pulseoai.fr/blog/agent-ia-recrutement-pme-trier-candidatures) : Ce qu’un agent IA de recrutement fait pour une PME : tri des candidatures, réponses, entretiens, limites, règles Code du travail, CNIL et AI Act.
+- [Agent IA pour devis et relances : PME et artisans](https://www.pulseoai.fr/blog/agent-ia-artisan-devis-relances) : Ce qu’un agent IA fait vraiment pour un artisan du bâtiment : demandes, devis, relances, suivi de chantier, avis. Limites et mise en place.
+
+### Secteurs, cadre et budget
+
+- [Agent IA pour restaurant : réservations, appels, avis et no-show](https://www.pulseoai.fr/blog/agent-ia-restaurant-reservations-avis) : Ce qu’un agent IA fait pour un restaurant : appels, réservations, rappels anti no-show, réponses aux avis, limites et règles en France.
+- [Agent IA pour agence immobilière : contacts, visites, relances](https://www.pulseoai.fr/blog/agent-ia-agence-immobiliere-contacts-visites) : Agent IA pour agence immobilière : qualification des contacts, rendez-vous de visite, relances vendeurs, annonces et règles en France.
+- [Agent IA et RGPD : les obligations d’une PME en 2026](https://www.pulseoai.fr/blog/agent-ia-rgpd-ai-act-pme) : Ce qu’une PME doit vérifier avant de déployer un agent IA : principes RGPD, choix du modèle, sous-traitance, transparence AI Act et checklist.
+- [Coût d’intégration de l’IA dans une PME : le budget complet](https://www.pulseoai.fr/blog/cout-integration-ia-pme-budget) : les postes de coût d’un projet IA dans une PME, dont l’agent sur mesure, et les aides.
+- [Agent IA WhatsApp Business : ce que Meta propose aux PME](https://www.pulseoai.fr/blog/agent-ia-whatsapp-business-pme) : Meta Business Agent, l’agent IA de WhatsApp Business : fonctions, coût, limites, règles RGPD et AI Act, et quand préférer un agent sur mesure.
+- [Comment utiliser l’IA dans son entreprise : le guide concret pour dirigeants](https://www.pulseoai.fr/blog/comment-utiliser-ia-entreprise) : Comment utiliser l’IA dans son entreprise concrètement : par où commencer, quelles tâches automatiser, quel budget et quels délais prévoir. Guide pour dirigeants de PME.
+- [Quels outils IA pour une PME : le guide pour choisir sans se tromper](https://www.pulseoai.fr/blog/outils-ia-pme) : Quels outils IA choisir pour une PME : les usages qui comptent vraiment, comment éviter d’empiler des abonnements inutiles, et ce qui fait réellement gagner du temps.
+- [Dots OpenAI : ce que ces agents IA changent pour une PME](https://www.pulseoai.fr/blog/dots-openai-agents-ia-pme) : Les dots d’OpenAI expliqués aux dirigeants de PME : fonctionnement, accès en France, sécurité des données et alternative d’un agent sur mesure.
+
+## Pages principales
+
+- [Accueil](https://www.pulseoai.fr/)
+- [Agents IA pour PME](https://www.pulseoai.fr/agents-ia)
+- [Agent IA et vos outils](https://www.pulseoai.fr/agents-ia/outils-connectes)
+- [Audit IA gratuit](https://www.pulseoai.fr/audit-ia-gratuit)
+- [Chiffrage d’un agent IA en 7 questions](https://www.pulseoai.fr/chiffrage-agent-ia)
+- [Aides pour financer un agent IA en Pays de la Loire](https://www.pulseoai.fr/aides-financement-agent-ia-pays-de-la-loire)
+- [Agent IA pour PME en Suisse](https://www.pulseoai.fr/agent-ia-pme-suisse)
+- [À propos](https://www.pulseoai.fr/a-propos)
+- [Questions fréquentes](https://www.pulseoai.fr/faq)
+- [Contact](https://www.pulseoai.fr/contact)
+- [Blog](https://www.pulseoai.fr/blog)
