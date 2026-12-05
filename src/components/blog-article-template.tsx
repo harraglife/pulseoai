@@ -146,6 +146,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
       section.title,
       ...section.paragraphs,
       ...(section.bullets ?? []),
+      ...(section.closing ?? []),
       ...(section.subsections?.flatMap((subsection) => [
         subsection.title,
         ...subsection.paragraphs,
@@ -316,7 +317,14 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
 
         <div className="mx-auto max-w-[820px] px-6 py-10 lg:py-14">
           <div className="ba-box rounded-[28px] border border-[#DEE6F3] p-5 sm:p-6">
-            <p className="text-[16px] font-medium leading-7 text-navy/86 sm:text-[18px] sm:leading-8">{article.intro}</p>
+            {article.intro.split("\n\n").map((paragraph, i) => (
+              <p
+                key={paragraph}
+                className={`text-[16px] font-medium leading-7 text-navy/86 sm:text-[18px] sm:leading-8${i > 0 ? " mt-3" : ""}`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           {article.quickAnswer ? (
@@ -359,6 +367,9 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                     </ul>
                   ) : null}
                   {tableOf(section) ? <ArticleTable table={tableOf(section)!} /> : null}
+                  {section.closing?.map((paragraph) => (
+                    <p key={paragraph}>{renderInline(paragraph)}</p>
+                  ))}
                   {index === 1 && article.bodyCta ? (
                     <p className="ba-box ba-box-light rounded-[20px] border border-[#DDE7F4] px-4 py-4 text-[15px] leading-7 text-navy/72">
                       {article.bodyCta.intro}{" "}

@@ -3446,12 +3446,15 @@ const agentIaTelephonique: ArticleWithTables = {
 
 const agentIaArtisan: ArticleWithTables = {
   slug: "agent-ia-artisan-devis-relances",
-  title: "Agent IA pour artisan : devis, relances et suivi de chantier",
-  seoTitle: "Agent IA artisan : demandes, devis, relances, avis",
+  // Élargissement PME : spec Semchat du 5 décembre 2026. URL, liens et passages artisan conservés.
+  title: "Agent IA pour devis et relances : PME et artisans",
+  seoTitle: "Agent IA devis et relances pour PME et artisans",
   description:
     "Ce qu’un agent IA fait vraiment pour un artisan du bâtiment : demandes, devis, relances, suivi de chantier, avis. Limites et mise en place.",
+  metaDescription:
+    "Un agent IA relance les devis restés sans réponse, prépare les brouillons et suit les prospects, pour une PME ou un artisan. Vous validez au démarrage.",
   date: "15 octobre 2026",
-  dateModified: "15 octobre 2026",
+  dateModified: "5 décembre 2026",
   readingTime: "10 min",
   category: "Agents IA",
   articleSection: "Agents IA",
@@ -3466,11 +3469,11 @@ const agentIaArtisan: ArticleWithTables = {
     "fidélisation clients artisan",
   ],
   intro:
-    "Un artisan passe ses journées sur les chantiers et ses soirées sur les devis, les relances et les messages restés sans réponse. Un agent IA peut reprendre une partie de ce travail de bureau, à condition de lui confier les bonnes tâches et de garder la main sur le chiffrage. Voici ce qu’il fait, ce qu’il ne fait pas et par où commencer.",
+    "Un artisan passe ses journées sur les chantiers et ses soirées sur les devis, les relances et les messages restés sans réponse. Un agent IA peut reprendre une partie de ce travail de bureau, à condition de lui confier les bonnes tâches et de garder la main sur le chiffrage. Voici ce qu’il fait, ce qu’il ne fait pas et par où commencer.\n\nLa même situation existe dans une PME : un devis part, puis le suivi repose sur la mémoire de chacun. Un agent IA commercial garde ce fil, sans remplacer la relation humaine.",
   quickAnswer: {
     question: "Qu’est-ce qu’un agent IA pour un artisan ?",
     answer:
-      "Un agent IA pour artisan est un assistant logiciel qui traite les tâches administratives répétitives d’une entreprise artisanale. Il qualifie les demandes de devis reçues par email, téléphone ou formulaire, et prépare un brouillon de devis à partir de vos tarifs. Il relance les devis et les factures en attente, informe le client pendant le chantier et répond aux avis en ligne. Il travaille dans vos outils existants et vous validez chaque envoi. Le chiffrage, le diagnostic technique et la responsabilité restent à l’artisan.",
+      "Un agent IA pour artisan est un assistant logiciel qui traite les tâches administratives répétitives d’une entreprise artisanale. Dans une PME, le même type d’agent suit les devis envoyés et relance ceux restés sans réponse. Il qualifie les demandes de devis reçues par email, téléphone ou formulaire, et prépare un brouillon de devis à partir de vos tarifs. Il relance les devis et les factures en attente, informe le client pendant le chantier et répond aux avis en ligne. Il travaille dans vos outils existants : au démarrage, vous validez chaque envoi, puis il gagne en autonomie une fois que vous êtes en confiance. Le chiffrage, le diagnostic technique et la responsabilité restent à l’artisan.",
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
@@ -3512,12 +3515,22 @@ const agentIaArtisan: ArticleWithTables = {
     {
       question: "Combien de temps pour mettre en place un premier agent ?",
       answer:
-        "Comptez deux à trois semaines pour un premier périmètre, comme la qualification des demandes et la relance des devis, puis quatre à huit semaines de réglages à partir des cas réels. Le plus long est de formaliser vos règles : délais, tarifs, zones, exceptions.",
+        "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils, par exemple sur la qualification des demandes et la relance des devis, puis des réglages au fil des cas réels, couverts par l’abonnement mensuel. Le plus long est de formaliser vos règles : délais, tarifs, zones, exceptions.",
     },
     {
       question: "Un agent IA peut-il répondre seul aux avis en ligne ?",
       answer:
         "Il peut rédiger une réponse adaptée à chaque avis, mais la publication doit rester validée par vous, surtout pour les avis négatifs. Une réponse factuelle, polie et rapide compte plus qu’une réponse longue.",
+    },
+    {
+      question: "Un agent commercial peut-il relancer les devis d’une PME de services ?",
+      answer:
+        "Oui, à condition de le brancher à l’outil où vos devis et vos prospects sont suivis (CRM ou logiciel de facturation). Il relance selon les délais que vous fixez et, au démarrage, vous soumet les relances importantes avant envoi. Le détail des étapes est sur la page agent commercial.",
+    },
+    {
+      question: "Faut-il un CRM pour un agent commercial ?",
+      answer:
+        "Non. L’agent se branche aux outils comme HubSpot, Pipedrive, Salesforce, Sellsy ou Axonaut. Sans CRM, le point de départ du suivi se définit au premier échange.",
     },
   ],
   sections: [
@@ -3554,7 +3567,13 @@ const agentIaArtisan: ArticleWithTables = {
       ],
     },
     {
-      title: "Quelles tâches un agent IA prend en charge pour un artisan ?",
+      title: "Pourquoi un devis reste sans réponse, dans une PME comme chez un artisan",
+      paragraphs: [
+        "Dans beaucoup de PME, un devis part et le suivi repose sur la mémoire de chacun. Le dirigeant ou le commercial oublie la relance, le prospect attend plusieurs jours, puis choisit un concurrent qui a répondu. Le problème n’est pas le devis lui-même, mais l’absence de suivi entre l’envoi et la réponse du client. Un agent commercial garde ce fil, à condition d’avoir accès aux outils où se trouvent vos devis et vos échanges.",
+      ],
+    },
+    {
+      title: "Quelles tâches un agent IA prend en charge pour un artisan ou une PME ?",
       paragraphs: [
         "Les tâches rentables sont celles qui se répètent chaque semaine, suivent des règles claires et ne demandent pas de se déplacer. En voici quatre, de la plus simple à la plus complète.",
       ],
@@ -3566,6 +3585,7 @@ const agentIaArtisan: ArticleWithTables = {
           ["Préparation des devis", "Remplit un brouillon à partir de votre grille de prix et des photos", "Métrés, quantités, prix final, envoi"],
           ["Relances", "Relance les devis sans réponse et les factures échues, à vos dates", "Ton des messages, cas sensibles, décision de recouvrement"],
           ["Suivi et avis", "Informe le client des étapes du chantier, demande un avis, prépare les réponses", "Validation des réponses publiées"],
+          ["Suivi commercial en PME", "Suit les devis envoyés dans votre CRM, relance après le délai fixé, prépare le rendez-vous avec l’historique", "Prix, remises, décision de répondre à un prospect"],
         ],
       },
       subsections: [
@@ -3593,9 +3613,23 @@ const agentIaArtisan: ArticleWithTables = {
           paragraphs: [
             "La fidélisation se joue après le chantier : un message de fin de travaux, un rappel d’entretien un an plus tard, une demande d’avis au bon moment. L’agent planifie ces messages à partir de la date de fin de chantier.",
             "Les avis comptent beaucoup. D’après l’enquête [Local Consumer Review Survey 2026 de BrightLocal](https://www.brightlocal.com/research/local-consumer-review-survey/), 97 % des consommateurs lisent des avis sur les entreprises locales et 89 % attendent que le propriétaire réponde aux avis.",
-            "La même enquête indique que l’usage des outils d’IA générative pour trouver une entreprise locale est passé de 6 % à 45 % en un an. Des avis récents et des réponses soignées servent donc aussi votre [référencement local dans ChatGPT](/blog/referencement-local-chatgpt-apparaitre-ville).",
+            "La même enquête indique que l’usage des outils d’IA générative pour trouver une entreprise locale est passé de 6 % à 45 % en un an. Des avis récents et des réponses soignées aident aussi un client local à vous choisir. Voir notre guide [avis et présence locale](/blog/referencement-local-chatgpt-apparaitre-ville).",
           ],
         },
+      ],
+    },
+    {
+      title: "Comment un agent commercial évite qu’un devis reste sans réponse",
+      paragraphs: [],
+      bullets: [
+        "Il suit chaque devis comme une opportunité ouverte. Dans votre CRM (HubSpot, Pipedrive, Salesforce, Sellsy ou Axonaut), un devis envoyé reste en attente tant que le client ne répond pas.",
+        "Il relance selon des délais que vous fixez. Dans l’exemple de cet article, la première relance part à J+3 et la seconde à J+10, puis le devis est signalé pour un appel. Ces délais se règlent avec vous selon votre cycle de vente.",
+        "Il rappelle après une demande d’information ou un premier rendez-vous, avec l’historique du client sous les yeux.",
+        "Il prépare le rendez-vous de relance : échanges passés, questions restées ouvertes, devis en cours.",
+        "Il vous soumet d’abord chaque relance importante. Quand vous avez vu comment il travaille, vous pouvez le laisser envoyer seul les relances que vous avez choisies.",
+      ],
+      closing: [
+        "Pour le détail de l’offre, voir [notre agent commercial](/agents-ia/agent-commercial). Avant le devis, la prospection est couverte dans le guide sur [l’agent IA de prospection commerciale](/blog/agent-ia-prospection-commerciale-pme).",
       ],
     },
     {
@@ -3622,20 +3656,22 @@ const agentIaArtisan: ArticleWithTables = {
         "Pas d’engagement sur un délai ou un prix non confirmé",
         "Pas de réponse publiée à un avis négatif sans relecture",
         "Pas d’accès aux données clients au-delà du nécessaire",
+        "Il ne fixe ni prix ni remise commerciale : votre équipe les décide.",
+        "Au démarrage, il ne fait partir aucune relance importante sans votre validation.",
       ],
     },
     {
       title: "Par quelle tâche un artisan doit-il commencer ?",
       paragraphs: [
         "Commencez par la tâche qui vous coûte le plus de chantiers perdus, pas par la plus impressionnante. Pour la plupart des artisans, ce sont les demandes entrantes non traitées et les devis envoyés trop tard.",
-        "Un premier périmètre tient en deux semaines : l’agent lit les demandes, pose les questions manquantes, crée la fiche client et prépare le brouillon de devis. Les relances viennent ensuite, puis le suivi de chantier et les avis.",
+        "Un premier périmètre se met en place en environ un mois : l’agent lit les demandes, pose les questions manquantes, crée la fiche client et prépare le brouillon de devis. Les relances viennent ensuite, puis le suivi de chantier et les avis.",
         "Si vous hésitez entre faire seul avec des outils du marché ou passer par un prestataire, notre article pour [choisir une agence agents IA](/blog/agence-agents-ia-comment-choisir-prestataire) liste les questions à poser. Notre guide [comment utiliser l’IA dans son entreprise](/blog/comment-utiliser-ia-entreprise) donne le cadre général.",
       ],
       subsections: [
         {
           title: "Combien de temps pour mettre en place une première automatisation ?",
           paragraphs: [
-            "Deux à trois semaines pour le premier périmètre, puis quatre à huit semaines de réglages à partir des demandes réelles. Le travail le plus long est le vôtre : écrire vos règles de délais, de zones, de tarifs et d’exceptions, que l’agent appliquera ensuite.",
+            "Environ un mois entre le premier échange et un agent qui tourne dans vos outils, puis des réglages au fil des cas réels, couverts par l’abonnement mensuel. Le travail le plus long est le vôtre : écrire vos règles de délais, de zones, de tarifs et d’exceptions, que l’agent appliquera ensuite.",
           ],
         },
       ],
@@ -3661,10 +3697,11 @@ const agentIaArtisan: ArticleWithTables = {
       ],
       bullets: [
         "Un agent IA pour artisan traite les demandes, prépare les devis, relance et assure le suivi, dans vos outils actuels",
-        "Le chiffrage, le diagnostic et la relation client restent à l’artisan, qui valide chaque envoi",
+        "Le chiffrage, le diagnostic et la relation client restent à l’artisan, qui valide les envois au démarrage",
+        "Dans une PME comme chez un artisan, l’agent suit les devis et relance ceux restés sans réponse, avec votre validation au démarrage",
         "Commencez par les demandes entrantes et les devis en retard, les tâches qui font perdre des chantiers",
         "Les relances de devis et de factures sont le gain de trésorerie le plus rapide",
-        "Comptez deux à trois semaines de mise en place, puis quatre à huit semaines de réglages",
+        "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils, puis des réglages au fil des cas réels, couverts par l’abonnement mensuel",
         "Pour un périmètre adapté à votre métier, découvrez [nos agents IA](/agents-ia) et notre offre",
       ],
     },

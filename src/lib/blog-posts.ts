@@ -43,6 +43,8 @@ export type BlogArticle = BlogPostMeta & {
     title: string;
     paragraphs: string[];
     bullets?: string[];
+    /** Paragraphes affichés après la liste et le tableau de la section. */
+    closing?: string[];
     subsections?: Array<{
       title: string;
       paragraphs: string[];
