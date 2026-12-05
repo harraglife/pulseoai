@@ -586,3 +586,11 @@ html { scroll-behavior: smooth; }
 .pa-article-text { margin: 14px 0 0; font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.8; color: rgba(17, 17, 16, 0.78); }
 .pa-article-text a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .pa-article .pa-faq { margin-top: 20px; }
+/* sous-sections et listes des pages agents */
+.pa-article-sub { margin-top: 26px; }
+.pa-article-h3 { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.35; letter-spacing: -0.015em; font-weight: 600; color: #111110; }
+.pa-article-sub .pa-article-text { margin-top: 8px; }
+.pa-article-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.pa-article-list li { position: relative; padding-left: 18px; margin-top: 10px; font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.75; color: rgba(17, 17, 16, 0.78); }
+.pa-article-list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 8px; height: 1.5px; background: rgba(17, 17, 16, 0.45); }
+.pa-article-list a, .pa-lead a, .pa-faq-answer a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }

@@ -27,6 +27,9 @@ function withLinks(text: string) {
   });
 }
 
+/** Texte brut d'un texte à liens, pour le JSON-LD (identique à l'affichage, sans les liens). */
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
 export async function generateMetadata({
   params,
 }: {
@@ -75,9 +78,28 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
     mainEntity: a.faq.map((item) => ({
       "@type": "Question",
       name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      acceptedAnswer: { "@type": "Answer", text: plain(item.a) },
     })),
   };
+
+  /** Service propre à la page, seulement quand le brief le demande (serviceType). */
+  const serviceJsonLd = a.serviceType
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        serviceType: a.serviceType,
+        name: a.h1,
+        description: a.description,
+        url,
+        provider: { "@id": "https://www.pulseoai.fr/#organization" },
+        areaServed: [
+          { "@type": "City", name: "Nantes" },
+          { "@type": "AdministrativeArea", name: "Loire-Atlantique" },
+          { "@type": "Country", name: "France" },
+          { "@type": "Country", name: "Suisse" },
+        ],
+      }
+    : null;
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -93,6 +115,9 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      {serviceJsonLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      ) : null}
 
       <div className="pa">
         <section className="pa-section pa-agent-hero">
@@ -116,7 +141,7 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
             </nav>
 
             <h1 className="pa-h1 pa-h1-agent">{a.h1}</h1>
-            <p className="pa-lead">{a.intro}</p>
+            <p className="pa-lead">{withLinks(a.intro)}</p>
           </div>
         </section>
 
@@ -126,6 +151,19 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
               <div key={section.title} className="pa-article-block">
                 <h2 className="pa-article-h2">{section.title}</h2>
                 <p className="pa-article-text">{withLinks(section.text)}</p>
+                {section.subsections?.map((sub) => (
+                  <div key={sub.title} className="pa-article-sub">
+                    <h3 className="pa-article-h3">{sub.title}</h3>
+                    <p className="pa-article-text">{withLinks(sub.text)}</p>
+                  </div>
+                ))}
+                {section.bullets?.length ? (
+                  <ul className="pa-article-list">
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>{withLinks(bullet)}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 {i === 0 && a.firstTaskLink ? (
                   <p className="pa-article-text">
                     <Link href="/blog/premier-agent-ia-quelle-tache-confier">
@@ -155,7 +193,7 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
                         +
                       </span>
                     </summary>
-                    <p className="pa-faq-answer">{item.a}</p>
+                    <p className="pa-faq-answer">{withLinks(item.a)}</p>
                   </details>
                 ))}
               </div>

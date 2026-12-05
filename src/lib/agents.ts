@@ -23,8 +23,15 @@ export type Agent = {
   cardGuide?: { href: string; label: string };
   /** Lien vers la comparaison des premières tâches, après la première section. */
   firstTaskLink?: boolean;
-  /** Sections H2 sous l'intro. */
-  sections: { title: string; text: string }[];
+  /** Sections H2 sous l'intro, avec sous-sections H3 et liste facultatives. */
+  sections: {
+    title: string;
+    text: string;
+    subsections?: { title: string; text: string }[];
+    bullets?: string[];
+  }[];
+  /** Balisage Service propre à la page, quand le brief le demande. */
+  serviceType?: string;
   /** Phrase propre à l'agent, à la fin du bloc « Comment on démarre ». */
   start: string;
   faq: { q: string; a: string }[];
@@ -269,12 +276,14 @@ export const AGENTS: Agent[] = [
     slug: "agent-administratif",
     firstTaskLink: true,
     name: "Agent IA administratif",
-    title: "Agent IA administratif pour PME · PulseoAI",
+    // Page étoffée : spec Semchat du 5 décembre 2026 (même URL, pas de doublon dans le blog).
+    title: "Agent IA administratif PME : tâches de bureau et limites",
     description:
-      "Un agent qui prend en charge les tâches administratives répétitives : relances de factures, saisie, données entre deux logiciels.",
-    h1: "Agent IA administratif pour PME",
+      "Saisie entre logiciels, classement des pièces, tableaux à jour : les tâches de bureau qu’un agent IA prend en charge, ce qu’il ne fait pas et comment démarrer.",
+    h1: "Agent IA administratif pour PME : les tâches de bureau qu’il prend en charge",
     intro:
-      "Automatiser les tâches administratives qui reviennent chaque semaine, et mettre à jour vos données entre deux logiciels, sans ressaisie.",
+      "Un agent IA administratif prend en charge les tâches de bureau qui reviennent chaque semaine : saisir un document dans un outil, classer les pièces, tenir des tableaux à jour, préparer des courriers types. Il agit à partir des accès que vous lui ouvrez et, au démarrage, vous soumet ce qui engage l’entreprise. Il ne remplace ni votre comptable ni votre logiciel de comptabilité. Pour les factures et les relances, voir notre [guide comptabilité](/blog/agent-ia-comptabilite-pme).",
+    serviceType: "Agent IA administratif",
     cardItems: [
       "Automatiser les tâches administratives qui reviennent chaque semaine",
       "Mettre à jour vos données entre deux logiciels, sans ressaisie",
@@ -284,11 +293,49 @@ export const AGENTS: Agent[] = [
     sections: [
       {
         title: "Les tâches de bureau répétitives",
-        text: "Saisie d’informations d’un document vers un outil, relances de factures impayées, facturation récurrente, suivi des acomptes, classement des pièces, mise à jour de vos tableaux : ce sont des tâches répétitives qui prennent du temps chaque semaine. L’agent les prend en charge à partir des accès que vous lui ouvrez. Construit sur mesure, il peut reprendre toute autre tâche administrative qui revient chez vous.",
+        text: "Voici les tâches de bureau que l’agent peut reprendre, à partir des accès que vous lui ouvrez. Construit sur mesure, il s’adapte aussi à toute autre tâche administrative qui revient chez vous chaque semaine.",
+        subsections: [
+          {
+            title: "Saisie d’un document vers un outil",
+            text: "L’agent lit le document reçu, bon de commande, formulaire ou fiche client, et remplit les champs de l’outil cible. Au démarrage, une personne valide les champs avant l’enregistrement ; une fois en confiance, l’agent enregistre seul.",
+          },
+          {
+            title: "Classement et nommage des pièces",
+            text: "Il range et nomme les pièces dans Google Drive ou SharePoint, selon une règle écrite avec vous. Les pièces douteuses, ou celles qu’aucune règle ne couvre, vous sont remontées.",
+          },
+          {
+            title: "Mise à jour de vos tableaux",
+            text: "Il reporte dans vos tableaux Excel ou Google Sheets les données qui viennent d’autres sources. Les écarts et les exceptions vous sont signalés.",
+          },
+          {
+            title: "Données entre deux logiciels, sans ressaisie",
+            text: "Il copie un dossier d’un outil à l’autre, par exemple un dossier client du CRM vers l’outil de facturation, sans ressaisie. Si les deux sources ne concordent pas, l’incohérence vous est remontée.",
+          },
+          {
+            title: "Courriers et documents types",
+            text: "Il prépare le brouillon d’un courrier ou d’un document à partir de vos modèles. Au démarrage, vous le relisez avant l’envoi.",
+          },
+          {
+            title: "Facturation récurrente et suivi des acomptes",
+            text: "Il prépare les factures récurrentes et suit les acomptes. Au démarrage, chaque facture est validée avant son émission. Les relances de factures impayées relèvent du même travail : notre article [agent IA comptabilité](/blog/agent-ia-comptabilite-pme) les détaille, avec les factures fournisseurs, le rapprochement bancaire et la clôture.",
+          },
+        ],
       },
       {
         title: "Ce qu’il traite seul, et ce qu’il vous remonte",
         text: "Au démarrage, l’agent vous soumet chaque écriture et chaque paiement avant de les passer. Une fois que vous êtes en confiance, vous choisissez ce qu’il traite seul. Les cas que vous préférez garder en main, comme les montants inhabituels, les exceptions ou les pièces douteuses, continuent de vous être envoyés.",
+      },
+      {
+        title: "Ce qu’un agent administratif ne fait pas",
+        text: "Mieux vaut connaître ses limites avant de commencer.",
+        bullets: [
+          "Il ne décide pas à votre place : prix, engagements et écritures comptables restent à vous ou à votre comptable.",
+          "Il ne répare pas une information éparpillée. Si les documents vivent sur papier ou dans des bouts de notes, il n’a rien à lire : on commence par les ranger.",
+          "Il peut se tromper. Au démarrage, les actions sensibles passent par une validation humaine ; l’autonomie se gagne tâche par tâche.",
+          "Il ne vaut la peine que pour une tâche qui revient chaque semaine. Si ce n’est pas le cas, nous vous le disons.",
+          "Il ne se connecte qu’aux outils qui exposent une interface de connexion.",
+          "Il ne règle pas à lui seul la question des données personnelles de vos clients et salariés : notre guide [agent IA et RGPD](/blog/agent-ia-rgpd-ai-act-pme) détaille les points à vérifier.",
+        ],
       },
       {
         title: "Comment il s’intègre à vos outils",
@@ -297,6 +344,30 @@ export const AGENTS: Agent[] = [
     ],
     start: "Pour l’administratif, le premier échange porte sur les documents qui reviennent chaque semaine.",
     faq: [
+      {
+        q: "Quelles tâches administratives un agent IA peut-il prendre en charge ?",
+        a: "Les tâches de bureau répétitives décrites plus haut : saisie d’un document, classement des pièces, tableaux à jour, données entre deux outils, courriers types. Les relances de factures sont traitées dans notre article [agent IA comptabilité](/blog/agent-ia-comptabilite-pme).",
+      },
+      {
+        q: "Un agent administratif remplace-t-il mon assistante ?",
+        a: "Il prend les tâches répétitives. La personne garde les exceptions, les décisions et, au démarrage, la relecture de ce qui sort.",
+      },
+      {
+        q: "Quelle est la différence avec l’agent comptabilité ?",
+        a: "L’agent comptabilité traite les factures fournisseurs, les relances, le rapprochement bancaire et la clôture : voir notre article [agent IA comptabilité](/blog/agent-ia-comptabilite-pme). L’agent administratif couvre les autres tâches de bureau.",
+      },
+      {
+        q: "Quelle tâche confier en premier ?",
+        a: "Celle qui revient chaque semaine, avec un risque faible. Notre comparatif [par quelle tâche commencer](/blog/premier-agent-ia-quelle-tache-confier) vous aide à choisir.",
+      },
+      {
+        q: "Combien de temps avant qu’il tourne ?",
+        a: "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils.",
+      },
+      {
+        q: "Mes données sont-elles protégées ?",
+        a: "Les accès se limitent à ce que vous ouvrez, et vous pouvez les retirer à tout moment. Les points à vérifier sur les données personnelles sont détaillés dans notre guide [agent IA et RGPD](/blog/agent-ia-rgpd-ai-act-pme).",
+      },
       {
         q: "Cela remplace-t-il mon comptable ?",
         a: "Non. L’agent prépare et range le travail administratif ; les décisions comptables restent à votre comptable ou à vous.",
@@ -307,7 +378,7 @@ export const AGENTS: Agent[] = [
       },
     ],
     neighbours: ["agent-emails", "agent-recrutement", "assistant-dirigeant"],
-    guides: [{ href: "/blog/agent-ia-comptabilite-pme", label: "Lire le guide comptabilité" }],
+    guides: [{ href: "/blog/agent-ia-comptabilite-pme", label: "Agent IA comptabilité : factures, relances et clôture" }],
   },
   {
     slug: "agent-recrutement",

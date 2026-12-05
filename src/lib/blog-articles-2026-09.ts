@@ -5738,7 +5738,7 @@ const agentIaComptabilite: ArticleWithTables = {
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
-    { label: "notre agent administratif", href: "/agents-ia/agent-administratif" },
+    { label: "agent IA administratif : saisie, classement et tableaux", href: "/agents-ia/agent-administratif" },
     { label: "l’agent IA sur mesure pour PME", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "combien coûte un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
     { label: "agent IA et RGPD", href: "/blog/agent-ia-rgpd-ai-act-pme" },
