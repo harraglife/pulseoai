@@ -5502,7 +5502,7 @@ const agentIaProspection: ArticleWithTables = {
   intro:
     "Pour une PME sans équipe de SDR, trouver des clients et qualifier ceux qui répondent vraiment prend du temps, et c’est souvent le premier travail qu’on repousse. Un agent IA de prospection prend en charge cette étape. À partir de votre cible écrite (secteur, taille, zone, fonction du contact) et des signaux qui déclenchent un contact (recrutement, ouverture, appel d’offres), il repère les comptes, les note selon vos règles, prépare le premier message, programme les relances et écrit tout dans votre CRM. Vous gardez la décision : la cible, le seuil de contact, la validation des messages au démarrage et l’appel.",
   quickAnswer: {
-    question: "Comment un agent IA trouve et qualifie vos clients ?",
+    question: "Comment trouver et qualifier des clients avec un agent IA ?",
     answer:
       "Il applique une cible écrite à une base de comptes propre, classe les comptes selon des règles que vous fixez, prépare un premier message adapté au contexte, et saisit chaque échange dans le CRM. Commencez par un échantillon de 30 à 50 comptes, validez chaque message, puis élargissez.",
   },
@@ -5532,7 +5532,7 @@ const agentIaProspection: ArticleWithTables = {
     {
       question: "Un agent IA de prospection peut-il envoyer les e-mails tout seul ?",
       answer:
-        "Techniquement oui, mais nous le déconseillons au démarrage. Faites-le préparer les messages et les relances, puis validez chaque envoi pendant les premières semaines. Une fois que le ton et la pertinence sont stables, vous pouvez autoriser l’envoi automatique sur les relances simples, jamais sur le premier contact avec un compte stratégique.",
+        "Techniquement oui, mais nous le déconseillons au démarrage. Faites-le préparer les messages et les relances, puis validez chaque envoi pendant les premières semaines. Une fois que le ton et la pertinence sont stables, vous pouvez autoriser l’envoi automatique, d’abord sur les relances simples, puis sur le premier contact quand vous êtes en confiance.",
     },
     {
       question: "Faut-il un CRM pour utiliser un agent IA de prospection ?",
@@ -5697,7 +5697,7 @@ const agentIaProspection: ArticleWithTables = {
       title: "Ce qu’il faut retenir",
       paragraphs: [],
       bullets: [
-        "Un agent IA de prospection commerciale enchaîne ciblage, qualification, messages, relances et saisie CRM ; le commercial garde l’envoi du premier contact, l’appel et le rendez-vous.",
+        "Un agent IA de prospection commerciale enchaîne ciblage, qualification, messages, relances et saisie CRM ; au démarrage, le commercial valide l’envoi du premier contact, puis l’agent gagne en autonomie une fois la confiance installée. L’appel et le rendez-vous restent au commercial.",
         "Commencez par un workflow à règles fixes et un échantillon de 30 à 50 comptes, puis élargissez l’autonomie quand le ton est stable.",
         "La base de données propre et la cible écrite comptent plus que le choix de l’outil.",
         "En B2B, pas de consentement préalable exigé si le message est lié à la fonction du destinataire et qu’il peut s’opposer ; en B2C, consentement obligatoire ; depuis le 2 août 2026, dites qu’une IA répond.",
