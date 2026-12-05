@@ -50,7 +50,7 @@ export function OrganizationJsonLd() {
       },
     ],
     founder: [
-      { "@type": "Person", name: "Romain Duclos", jobTitle: "Fondateur" },
+      { "@type": "Person", name: "Romain Duclos", jobTitle: "Co-fondateur" },
       { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Co-fondateur" },
     ],
     foundingDate: "2026-01-15",

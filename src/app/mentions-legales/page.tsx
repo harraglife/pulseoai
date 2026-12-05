@@ -71,7 +71,7 @@ const sections = [
     content: (
       <>
         <p>Le directeur de la publication du site est Romain Duclos.</p>
-        <p className="mt-3">Dirigeants : Romain Duclos, Fondateur, et Sofiane Aiche, Co-fondateur.</p>
+        <p className="mt-3">Dirigeants : Romain Duclos et Sofiane Aiche, co-fondateurs.</p>
       </>
     ),
   },

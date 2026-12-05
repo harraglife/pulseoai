@@ -56,7 +56,7 @@ const personJsonLd = [
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Romain Duclos",
-    jobTitle: "Fondateur, stratégie",
+    jobTitle: "Co-fondateur, stratégie",
     image: "https://www.pulseoai.fr/team/romain.jpg",
     worksFor: {
       "@id": "https://www.pulseoai.fr/#organization",
@@ -89,7 +89,7 @@ const whyCards = [
   {
     k: "ap-k3",
     title: "Vous gardez la main",
-    text: "Au démarrage, les actions sensibles passent par votre validation, puis l’agent gagne en autonomie. Vos données restent sur des serveurs sécurisés dont vous gardez le contrôle.",
+    text: "Au démarrage, les actions sensibles passent par votre validation, puis l’agent gagne en autonomie une fois que vous êtes en confiance. Vos données restent sur des serveurs sécurisés dont vous gardez le contrôle.",
   },
 ];
 
@@ -120,10 +120,10 @@ const founderCards = [
   {
     k: "ap-k5",
     name: "Romain Duclos",
-    role: "Fondateur · stratégie",
+    role: "Co-fondateur · stratégie",
     photo: "/team/romain.jpg",
     objectPosition: "50% 30%",
-    text: "Romain a fondé PulseoAI et en pilote la stratégie. Son travail a d’abord porté sur la façon dont Google et les moteurs IA comprennent les entreprises, avant d’orienter l’agence vers les agents IA pour les PME.",
+    text: "Romain a cofondé PulseoAI et en pilote la stratégie. Son travail a d’abord porté sur la façon dont Google et les moteurs IA comprennent les entreprises, avant d’orienter l’agence vers les agents IA pour les PME.",
     focus: "Focus : stratégie et vision de l’agence.",
   },
   {

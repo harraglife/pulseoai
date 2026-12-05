@@ -166,7 +166,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
     author: {
       "@type": "Person",
       name: "Romain Duclos",
-      jobTitle: "Fondateur, stratégie",
+      jobTitle: "Co-fondateur, stratégie",
       url: "https://www.pulseoai.fr/a-propos",
     },
     publisher: {
