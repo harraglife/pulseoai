@@ -138,8 +138,8 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "comment-se-referencer-sur-perplexity",
-    title: "Comment se référencer sur Perplexity ?",
-    seoTitle: "Comment se référencer sur Perplexity ? Guide GEO",
+    title: "Comment être référencé sur Perplexity ?",
+    seoTitle: "Être référencé sur Perplexity : 6 leviers concrets",
     description:
       "Découvrez comment se référencer sur Perplexity : sources citées, contenus answer-first, autorité, données structurées, mentions de marque et suivi des requêtes IA.",
     date: "13 mai 2026",
@@ -1724,11 +1724,16 @@ const newArticles: Record<string, BlogArticle> = {
   },
   "comment-se-referencer-sur-perplexity": {
     slug: "comment-se-referencer-sur-perplexity",
-    title: "Comment se référencer sur Perplexity ?",
-    seoTitle: "Comment se référencer sur Perplexity ? Guide GEO",
+    // Title, meta, H1 et intro : brief Semchat du 5 décembre 2026 (guide gardé, sans vendre le GEO).
+    title: "Comment être référencé sur Perplexity ?",
+    seoTitle: "Être référencé sur Perplexity : 6 leviers concrets",
+    titleWithoutBrand: true,
     description:
       "Découvrez comment se référencer sur Perplexity : sources citées, contenus answer-first, autorité, données structurées, mentions de marque et suivi des requêtes IA.",
+    metaDescription:
+      "Comment être référencé sur Perplexity : contenus qui répondent aux questions, sources fiables, données structurées et suivi des requêtes, étape par étape.",
     date: "13 mai 2026",
+    dateModified: "5 décembre 2026",
     readingTime: "8 min",
     category: "SEO IA",
     articleSection: "Référencement Perplexity",
@@ -1755,12 +1760,6 @@ const newArticles: Record<string, BlogArticle> = {
       { label: "Guide llms.txt", href: "/blog/llms-txt-guide-pratique" },
       { label: "Référencement Gemini", href: "/blog/comment-se-referencer-sur-gemini" },
     ],
-    bodyCta: {
-      intro: "Pour savoir si votre marque apparaît déjà dans Perplexity et dans les autres moteurs IA, vous pouvez demander un",
-      linkLabel: "audit SEO / GEO",
-      href: "/contact",
-      outro: ".",
-    },
     relatedSlugs: [
       "comment-se-referencer-sur-gemini",
       "referencement-chatgpt-apparaitre-ia",
@@ -1769,7 +1768,7 @@ const newArticles: Record<string, BlogArticle> = {
       "veille-concurrentielle-seo-ia-serp-locales",
     ],
     intro:
-      "Perplexity fonctionne comme un moteur de réponse sourcé. L’enjeu n’est pas seulement d’avoir un site. Il faut aussi être présent dans les sources que Perplexity peut lire, comparer et citer quand un utilisateur cherche une solution.",
+      "Pour être référencé sur Perplexity, votre site doit répondre clairement aux questions de vos clients, être confirmé par des sources fiables et présenter des informations faciles à vérifier. Perplexity affiche souvent ses sources : une page claire, bien titrée et cohérente avec vos profils en ligne a plus de chances d’être reprise. Voici les six leviers, puis comment suivre les questions de vos clients sur Perplexity.",
     sections: [
       {
         title: "Pourquoi Perplexity est important pour le référencement IA",
@@ -1856,7 +1855,7 @@ const newArticles: Record<string, BlogArticle> = {
       {
         title: "Comment suivre votre visibilité sur Perplexity",
         paragraphs: [
-          "Le plus simple est de partir des requêtes clients concrètes. Testez des formulations commerciales, comparatives et locales pour observer si votre marque est citée et comment elle est décrite.",
+          "Le plus simple est de partir des requêtes clients concrètes. Testez des formulations commerciales, comparatives et locales pour observer si votre marque est citée et comment elle est décrite. Suivre ces questions chaque semaine, puis répondre aux demandes qui en découlent, prend du temps. Si votre équipe traite déjà des demandes répétitives (questions clients, e-mails, devis), un agent IA peut prendre une partie de ce travail en charge. Découvrez [nos agents IA pour PME](/agents-ia).",
           "Ce suivi doit être rapproché de votre stratégie globale. Une marque plus visible dans Perplexity l’est souvent aussi grâce à un meilleur travail de contenu, de sources et de structure sur Google et les autres moteurs IA.",
         ],
         bullets: [
@@ -1892,11 +1891,6 @@ const newArticles: Record<string, BlogArticle> = {
         question: "Combien de temps faut-il pour apparaître sur Perplexity ?",
         answer:
           "Cela dépend de la clarté de votre site, de vos sources externes et de la concurrence sur vos requêtes. Les premiers signaux peuvent évoluer en quelques semaines, mais le travail se construit dans la durée.",
-      },
-      {
-        question: "Le GEO remplace-t-il le SEO ?",
-        answer:
-          "Non. Le GEO complète le SEO. Le SEO reste la base pour Google, et le GEO prolonge cette base vers les moteurs IA comme Perplexity, ChatGPT ou Gemini.",
       },
     ],
   },
