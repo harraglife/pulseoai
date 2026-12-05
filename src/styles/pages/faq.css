@@ -54,10 +54,10 @@
   justify-content: center;
   gap: 8px;
   font-size: 0.84rem;
-  color: rgba(17, 17, 16, 0.5);
+  color: rgba(17, 17, 16, 0.62);
   margin-bottom: 34px;
 }
-.fq-crumb a { color: rgba(17, 17, 16, 0.5); text-decoration: none; }
+.fq-crumb a { color: rgba(17, 17, 16, 0.62); text-decoration: none; }
 .fq-crumb a:hover { color: #111110; }
 .fq-crumb-now { color: #111110; font-weight: 500; }
 .fq h1 {
@@ -148,7 +148,7 @@
   gap: 8px;
   font-size: 0.86rem;
   font-weight: 500;
-  color: rgba(17, 17, 16, 0.58);
+  color: rgba(17, 17, 16, 0.62);
 }
 .fq-chip::before {
   content: "";
@@ -195,7 +195,7 @@
   color: rgba(17, 17, 16, 0.66);
 }
 /* Liens sous une réponse : hors du texte de la réponse, pour garder le JSON-LD en texte brut. */
-.fq-list p.fq-more { margin-top: -10px; color: rgba(17, 17, 16, 0.5); }
+.fq-list p.fq-more { margin-top: -10px; color: rgba(17, 17, 16, 0.62); }
 .fq-list p.fq-more a {
   color: #111110;
   text-decoration: underline;
@@ -317,7 +317,7 @@
   color: #111110 !important;
 }
 .fq-form-wrap input::placeholder,
-.fq-form-wrap textarea::placeholder { color: rgba(17, 17, 16, 0.42) !important; }
+.fq-form-wrap textarea::placeholder { color: rgba(17, 17, 16, 0.6) !important; }
 .fq-form-wrap input:focus,
 .fq-form-wrap textarea:focus,
 .fq-form-wrap select:focus,

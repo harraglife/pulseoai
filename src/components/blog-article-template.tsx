@@ -258,7 +258,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         <div className="border-b border-[#E8EDF7] bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFD_100%)]">
           <div className="mx-auto max-w-[980px] px-6 pb-10 pt-7 lg:pb-14 lg:pt-10">
             <nav aria-label="Fil d'Ariane">
-              <ol className="flex items-center gap-2 text-sm text-navy/58">
+              <ol className="flex items-center gap-2 text-sm text-navy/64">
                 <li>
                   <Link href="/" className="transition-colors hover:text-cyan">
                     Accueil
@@ -297,7 +297,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               <p className="mt-4 text-[16px] leading-7 text-navy/64 sm:mt-5 sm:text-[17px]">{article.description}</p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy/52">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy/64">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="size-4" />
                 {article.date}

@@ -104,7 +104,7 @@ export default function ContactPage() {
               Confiez une tâche répétitive à un{" "}
               <span className="text-cyan">agent IA</span> sur mesure
             </h1>
-            <p className="mt-6 text-[15px] text-[#6B7280] leading-relaxed">
+            <p className="mt-6 text-[15px] text-[#5E5E5C] leading-relaxed">
               Vous êtes dirigeant ou responsable d’une PME et une tâche vous
               prend du temps chaque semaine ? Relances, e-mails, appels, tri de
               candidatures, saisie administrative : décrivez-la-nous. Cette page
@@ -112,7 +112,7 @@ export default function ContactPage() {
               Loire-Atlantique, de France et de Suisse qui veulent confier ces
               tâches à un agent IA.
             </p>
-            <p className="mt-4 text-[15px] text-[#6B7280] leading-relaxed">
+            <p className="mt-4 text-[15px] text-[#5E5E5C] leading-relaxed">
               Pour aller vite, indiquez la tâche, à quelle fréquence elle
               revient, les outils où elle se fait et la personne qui la fait
               aujourd’hui.
@@ -204,7 +204,7 @@ export default function ContactPage() {
               <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-navy">
                 Quelles tâches pouvons-nous confier ?
               </h2>
-              <p className="mt-3 text-[15px] text-[#6B7280] leading-relaxed">
+              <p className="mt-3 text-[15px] text-[#5E5E5C] leading-relaxed">
                 Nous concevons des agents IA sur mesure pour les PME :
                 prospection et qualification de leads, agent commercial, service
                 client, agent vocal, gestion des e-mails, administratif,
@@ -227,7 +227,7 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-3 text-[15px] text-[#6B7280] leading-relaxed">
+              <p className="mt-3 text-[15px] text-[#5E5E5C] leading-relaxed">
                 Nous vous répondons sous 48 h maximum, souvent plus vite.
               </p>
             </div>
@@ -236,7 +236,7 @@ export default function ContactPage() {
               <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-navy">
                 Où nous intervenons
               </h2>
-              <p className="mt-3 text-[15px] text-[#6B7280] leading-relaxed">
+              <p className="mt-3 text-[15px] text-[#5E5E5C] leading-relaxed">
                 Nantes et la Loire-Atlantique, partout en France et en Suisse.
                 Notre agence est basée à Saint-Herblain, près de Nantes.
               </p>

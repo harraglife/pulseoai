@@ -74,10 +74,10 @@
   justify-content: center;
   gap: 8px;
   font-size: 0.84rem;
-  color: rgba(17, 17, 16, 0.5);
+  color: rgba(17, 17, 16, 0.62);
   margin-bottom: 34px;
 }
-.ap-crumb a { color: rgba(17, 17, 16, 0.5); text-decoration: none; }
+.ap-crumb a { color: rgba(17, 17, 16, 0.62); text-decoration: none; }
 .ap-crumb a:hover { color: #111110; }
 .ap-crumb-now { color: #111110; font-weight: 500; }
 .ap h1 {
@@ -105,7 +105,7 @@
   gap: 8px;
   font-size: 0.86rem;
   font-weight: 500;
-  color: rgba(17, 17, 16, 0.58);
+  color: rgba(17, 17, 16, 0.62);
 }
 .ap-chip::before {
   content: "";
@@ -289,6 +289,8 @@
 
 /* ------------------------- NOUS JOINDRE --------------------------------- */
 .ap-contact { display: block; width: fit-content; font-style: normal; }
+/* cible d'au moins 24 px de haut pour l'e-mail et le téléphone (accessibilité) */
+.ap-contact a { display: inline-block; padding: 3px 0; }
 
 /* --------------------- FORMULAIRE + MASCOTTE ---------------------------- */
 .ap-form-head {
@@ -351,7 +353,7 @@
   color: #111110 !important;
 }
 .ap-form-wrap input::placeholder,
-.ap-form-wrap textarea::placeholder { color: rgba(17, 17, 16, 0.42) !important; }
+.ap-form-wrap textarea::placeholder { color: rgba(17, 17, 16, 0.6) !important; }
 .ap-form-wrap input:focus,
 .ap-form-wrap textarea:focus,
 .ap-form-wrap select:focus,

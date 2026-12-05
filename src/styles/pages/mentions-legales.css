@@ -16,12 +16,12 @@
   align-items: center;
   gap: 8px;
   font-size: 0.84rem;
-  color: rgba(17, 17, 16, 0.5);
+  color: rgba(17, 17, 16, 0.62);
   margin-bottom: 32px;
   list-style: none;
   padding: 0;
 }
-.ml-crumb a { color: rgba(17, 17, 16, 0.5); text-decoration: none; }
+.ml-crumb a { color: rgba(17, 17, 16, 0.62); text-decoration: none; }
 .ml-crumb a:hover { color: #111110; }
 .ml-crumb-now { color: #111110; font-weight: 500; }
 .ml-eyebrow {
@@ -31,7 +31,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(17, 17, 16, 0.5);
+  color: rgba(17, 17, 16, 0.62);
 }
 .ml h1 {
   margin: 0;

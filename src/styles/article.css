@@ -222,7 +222,7 @@
   color: #111110 !important;
 }
 .ba-form-wrap input::placeholder,
-.ba-form-wrap textarea::placeholder { color: rgba(17, 17, 16, 0.42) !important; }
+.ba-form-wrap textarea::placeholder { color: rgba(17, 17, 16, 0.6) !important; }
 .ba-form-wrap input:focus,
 .ba-form-wrap textarea:focus,
 .ba-form-wrap select:focus,

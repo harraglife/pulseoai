@@ -103,9 +103,14 @@ export default function RootLayout({
         <Script id="ga4" strategy="lazyOnload">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SCDJ15J0KC');`}
         </Script>
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
         <div className="th-grain" aria-hidden />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="contenu" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
         <Footer />
         <FloatingCta agentSlugs={agentSlugs} />
         <SitePopup />

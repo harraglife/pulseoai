@@ -138,14 +138,14 @@ export function ResultsCarousel() {
                   {item.name}
                 </h3>
                 {item.nda && (
-                  <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-navy/40">
+                  <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-navy/64">
                     NDA
                   </span>
                 )}
               </div>
 
               {/* Description */}
-              <p className="text-[13px] leading-relaxed text-navy/55 mb-4">
+              <p className="text-[13px] leading-relaxed text-navy/64 mb-4">
                 {item.description}
               </p>
 
@@ -154,7 +154,7 @@ export function ResultsCarousel() {
                 {item.stats.map((stat, j) => (
                   <div key={j} className={`flex-1 ${j > 0 ? "pl-3" : ""} ${j < 2 ? "pr-3" : ""}`}>
                     <p className="text-base font-bold text-cyan sm:text-xl">{stat.value}</p>
-                    <p className="text-[10px] leading-tight text-navy/45 sm:text-[11px]">{stat.label}</p>
+                    <p className="text-[10px] leading-tight text-navy/64 sm:text-[11px]">{stat.label}</p>
                   </div>
                 ))}
               </div>

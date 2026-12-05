@@ -194,7 +194,7 @@ export const AGENTS: Agent[] = [
       "Décrocher à la place d’un standard, comprendre la demande, prendre un rendez-vous ou transférer vers la bonne personne.",
     cardText:
       "Il décroche à la place d’un standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA.",
-    cardGuide: { href: "/blog/agent-ia-telephonique-pme", label: "Lire le guide" },
+    cardGuide: { href: "/blog/agent-ia-telephonique-pme", label: "Lire le guide : agent IA téléphonique pour PME" },
     sections: [
       {
         title: "Ce que l’agent vocal fait au téléphone",

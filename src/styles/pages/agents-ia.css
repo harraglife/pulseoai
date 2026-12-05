@@ -104,7 +104,7 @@ footer.bg-navy { background: #F4F3EF !important; color: #111110 !important; bord
 footer.bg-navy a[href="/"] img { display: none !important; }
 footer.bg-navy a[href="/"] span { color: #111110 !important; }
 footer.bg-navy p { color: rgba(17,17,16,0.72) !important; }
-footer.bg-navy h3 { color: rgba(17,17,16,0.5) !important; }
+footer.bg-navy h3 { color: rgba(17,17,16,0.62) !important; }
 footer.bg-navy a { color: rgba(17,17,16,0.72) !important; }
 footer.bg-navy a:hover { color: #111110 !important; }
 footer.bg-navy [class*="border-white"] { border-color: rgba(17,17,16,0.12) !important; }
@@ -402,7 +402,7 @@ html { scroll-behavior: smooth; }
   background-image: var(--p-contour-leger-111110-042-3);
   background-repeat: no-repeat; background-size: 100% 100%;
 }
-.pa-note { margin: 26px auto 0; max-width: 40em; font-size: 0.9rem; line-height: 1.6; color: rgba(17, 17, 16, 0.55); }
+.pa-note { margin: 26px auto 0; max-width: 40em; font-size: 0.9rem; line-height: 1.6; color: rgba(17, 17, 16, 0.62); }
 .pa-note a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 
 /* ---- methode : 4 etapes ---- */
@@ -446,7 +446,7 @@ html { scroll-behavior: smooth; }
 }
 .pa-field { display: flex; flex-direction: column; gap: 6px; }
 .pa-field label { font-size: 0.86rem; font-weight: 500; color: #111110; }
-.pa-field label span { color: rgba(17, 17, 16, 0.5); }
+.pa-field label span { color: rgba(17, 17, 16, 0.62); }
 .pa-field input,
 .pa-field select,
 .pa-field textarea {
@@ -465,7 +465,7 @@ html { scroll-behavior: smooth; }
 }
 .pa-field textarea { resize: vertical; min-height: 96px; line-height: 1.55; }
 .pa-field input::placeholder,
-.pa-field textarea::placeholder { color: rgba(17, 17, 16, 0.4); }
+.pa-field textarea::placeholder { color: rgba(17, 17, 16, 0.6); }
 .pa-field input:focus,
 .pa-field select:focus,
 .pa-field textarea:focus {
@@ -525,7 +525,7 @@ html { scroll-behavior: smooth; }
 .pa-tools { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; line-height: 1.55; color: #111110; }
 .pa-tools th, .pa-tools td { padding: 12px 10px; vertical-align: top; border-bottom: 1px solid rgba(17, 17, 16, 0.12); }
 .pa-tools tbody tr:last-child th, .pa-tools tbody tr:last-child td { border-bottom: 0; }
-.pa-tools thead th { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.55); }
+.pa-tools thead th { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.62); }
 .pa-tools tbody th { width: 34%; font-weight: 600; }
 .pa-tools td { color: rgba(17, 17, 16, 0.78); }
 /* tableau empilé en cartes sur téléphone (page aides Pays de la Loire) */
@@ -545,7 +545,7 @@ html { scroll-behavior: smooth; }
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(17, 17, 16, 0.55);
+    color: rgba(17, 17, 16, 0.62);
   }
 }
 
@@ -557,7 +557,7 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(17, 17, 16, 0.5);
+  color: rgba(17, 17, 16, 0.62);
 }
 /* nom de l'agent cliquable sur sa carte */
 .pa-fam-title a { color: inherit; text-decoration: none; }
@@ -581,9 +581,9 @@ html { scroll-behavior: smooth; }
   padding: 0;
   list-style: none;
   font-size: 0.84rem;
-  color: rgba(17, 17, 16, 0.5);
+  color: rgba(17, 17, 16, 0.62);
 }
-.pa-crumb a { color: rgba(17, 17, 16, 0.5); text-decoration: none; }
+.pa-crumb a { color: rgba(17, 17, 16, 0.62); text-decoration: none; }
 .pa-crumb a:hover { color: #111110; }
 .pa-crumb-now { color: #111110; font-weight: 500; }
 .pa-h1-agent { margin: 0 auto; max-width: 22ch; font-size: clamp(2rem, 4.4vw, 3.1rem); text-wrap: balance; }
@@ -621,7 +621,7 @@ html { scroll-behavior: smooth; }
 
 /* ---- questionnaire de chiffrage /chiffrage-agent-ia (brief Semchat, 5 déc. 2026) ---- */
 .pa-quiz { max-width: 720px; margin: 0 auto; text-align: left; }
-.pa-quiz-step { margin: 0 0 10px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.55); }
+.pa-quiz-step { margin: 0 0 10px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 16, 0.62); }
 .pa-quiz fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pa-quiz-legend { padding: 0; font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: #111110; outline: none; }
 .pa-quiz-hint { margin: 8px 0 0; font-size: 0.94rem; line-height: 1.6; color: rgba(17, 17, 16, 0.62); }

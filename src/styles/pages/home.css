@@ -420,7 +420,7 @@ footer.bg-navy a[href="/"] img { display: none !important; }
 footer.bg-navy a[href="/"] span { color: #111110 !important; }
 /* textes, titres de colonnes, liens en encre */
 footer.bg-navy p { color: rgba(17, 17, 16, 0.72) !important; }
-footer.bg-navy h3 { color: rgba(17, 17, 16, 0.5) !important; }
+footer.bg-navy h3 { color: rgba(17, 17, 16, 0.62) !important; }
 footer.bg-navy a { color: rgba(17, 17, 16, 0.72) !important; }
 footer.bg-navy a:hover { color: #111110 !important; }
 /* filets separateurs en encre faible */
@@ -805,7 +805,7 @@ footer.bg-navy [class*="border-white"] { border-color: rgba(17, 17, 16, 0.12) !i
   color: #111110 !important;
 }
 .tf input::placeholder,
-.tf textarea::placeholder { color: rgba(17, 17, 16, 0.42) !important; }
+.tf textarea::placeholder { color: rgba(17, 17, 16, 0.6) !important; }
 
 .tf input:focus,
 .tf textarea:focus,

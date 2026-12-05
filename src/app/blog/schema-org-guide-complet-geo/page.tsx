@@ -195,7 +195,7 @@ export default function SchemaOrgGuideCompletGeo() {
               structuré en 2026
             </h1>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy/50">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy/64">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="size-4" />28 avril 2026
               </span>

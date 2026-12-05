@@ -33,7 +33,7 @@ export function Header() {
           PulseoAI
         </Link>
 
-        <nav className="tn-nav">
+        <nav className="tn-nav" aria-label="Navigation principale">
           <Link href="/" className="tn-link tn-l1">
             Accueil
           </Link>
