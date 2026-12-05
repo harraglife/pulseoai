@@ -79,7 +79,7 @@ export function OrganizationJsonLd() {
       },
       {
         "@type": "Service",
-        "@id": `${SITE_URL}/#service-geo`,
+        "@id": `${SITE_URL}/#service-agents-ia`,
         name: "Création d'agents IA sur mesure",
         serviceType: "Création d'agents IA sur mesure",
         provider: { "@id": `${SITE_URL}/#organization` },
