@@ -4277,6 +4277,7 @@ const coutAgentIa: ArticleWithTables = {
             "Le cadrage vient en premier. Il consiste à décrire le processus, ses exceptions, les outils concernés et les règles de décision. C’est un travail de quelques jours, souvent facturé au forfait, et c’est celui qui évite les mauvaises surprises ensuite.",
             "La construction couvre la connexion aux outils, l’écriture des instructions de l’agent, les tests sur des cas réels et la mise en production. Son prix dépend presque entièrement du nombre d’outils à relier et de la qualité de leurs interfaces.",
             "Les appels au modèle sont facturés à l’usage par le fournisseur d’IA, en fonction du volume de texte traité. L’hébergement et la maintenance, enfin, couvrent le serveur ou la plateforme, la surveillance des erreurs et les ajustements quand vos outils ou vos règles changent.",
+            "Pour faire chiffrer votre propre tâche, répondez à nos [7 questions pour chiffrer votre agent IA](/chiffrage-agent-ia?src=guide) : vous voyez ce qui fera varier son coût, puis nous vous répondons sous 48 h.",
           ],
         },
         {
@@ -4429,6 +4430,7 @@ const coutAgentIa: ArticleWithTables = {
         "Le modèle est le poste le moins cher : un agent qui traite 1 000 e-mails par mois coûte quelques dollars à quelques dizaines de dollars d’appels, selon le modèle.",
         "No-code pour un processus linéaire, SaaS pour un cas standard, sur mesure pour un processus propre à l’entreprise et plusieurs outils.",
         "Mesurez le temps passé sur la tâche pendant deux semaines avant le projet : sans point de départ, pas de ROI.",
+        "Pour votre propre tâche, répondez à nos [7 questions pour chiffrer votre agent IA](/chiffrage-agent-ia?src=guide).",
         "Les Diags Data IA d’Osez l’IA couvrent 40 % d’un diagnostic à 10 000 € HT pour les PME de 10 à 2 000 salariés.",
         "Plus de 40 % des projets d’agents seront abandonnés d’ici fin 2027 selon Gartner : un processus unique, mesuré et validé par un humain évite d’en faire partie.",
       ],
@@ -7191,6 +7193,7 @@ const coutIntegrationIa: ArticleWithTables = {
       paragraphs: [
         "On maîtrise un budget IA en partant d’un problème mesuré, pas d’un outil. Six étapes suffisent pour passer de l’intention à un coût mensuel connu, avec un indicateur qui dit si la dépense est justifiée.",
         "Notre guide [comment utiliser l’IA dans son entreprise](/blog/comment-utiliser-ia-entreprise) détaille la méthode côté usages ; voici la version côté budget.",
+        "Pour un agent IA sur mesure, répondez à nos [7 questions pour chiffrer votre agent IA](/chiffrage-agent-ia?src=guide) : vous voyez ce qui fera varier son coût.",
       ],
       bullets: [
         "1. Chiffrer le problème : heures perdues, relances oubliées, appels manqués par mois",

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /**
@@ -64,6 +65,7 @@ export function AgentContactForm() {
         throw new Error(body?.error ?? "Erreur lors de l'envoi.");
       }
 
+      track("generate_lead", { source: "agents-ia", page: window.location.pathname });
       setStatus("success");
     } catch (err) {
       setErrorMessage(

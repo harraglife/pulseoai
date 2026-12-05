@@ -472,6 +472,10 @@ export default function AgentsIaPage() {
             </p>
 
             <AgentContactForm />
+            <p className="pa-chiffrage-link">
+              Vous voulez d’abord savoir ce qui fera varier le coût ?{" "}
+              <Link href="/chiffrage-agent-ia?src=agents-ia">Faites chiffrer votre agent IA en 7 questions</Link>.
+            </p>
           </div>
         </section>
 
