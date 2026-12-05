@@ -168,7 +168,10 @@ export default function AgentIaPmeSuissePage() {
                   </li>
                 ))}
               </ul>
-              <p className="pa-article-text">La liste n’est pas exhaustive.</p>
+              <p className="pa-article-text">
+                La liste n’est pas exhaustive. Ce que chaque outil change au quotidien est détaillé sur notre page{" "}
+                <Link href="/agents-ia/outils-connectes">agent IA et vos outils</Link>.
+              </p>
             </div>
 
             <div className="pa-article-block">
