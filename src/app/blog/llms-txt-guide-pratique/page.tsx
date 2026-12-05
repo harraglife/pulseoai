@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ARTICLE_AUTHOR, ARTICLE_AUTHOR_PATH, articleAuthorJsonLd } from "@/lib/article-author";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { getArticleSchemaEnhancements } from "@/lib/article-metadata";
@@ -42,12 +43,7 @@ const blogPostingJsonLd = {
   url: "https://www.pulseoai.fr/blog/llms-txt-guide-pratique",
   articleSection: "Technique",
   keywords: ["llms.txt", "référencement IA", "visibilité IA", "ChatGPT", "Gemini", "Claude", "moteurs IA"],
-  author: {
-    "@type": "Person",
-    name: "Romain Duclos",
-    jobTitle: "Co-fondateur, stratégie",
-    url: "https://www.pulseoai.fr/a-propos",
-  },
+  author: articleAuthorJsonLd,
   publisher: {
     "@type": "Organization",
     name: "PulseoAI",
@@ -199,7 +195,10 @@ export default function LlmsTxtGuidePratique() {
                 <Clock className="size-4" />14 min de lecture
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <User className="size-4" />Romain Duclos
+                <User className="size-4" />
+                <Link href={ARTICLE_AUTHOR_PATH} className="transition-colors hover:text-navy hover:underline">
+                  {ARTICLE_AUTHOR.name}
+                </Link>
               </span>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ARTICLE_AUTHOR, ARTICLE_AUTHOR_PATH, articleAuthorJsonLd } from "@/lib/article-author";
 import Image from "next/image";
 import { ArrowLeft, Calendar, ChevronRight, Clock, User } from "lucide-react";
 import type { BlogArticle } from "@/lib/blog-posts";
@@ -163,12 +164,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
     url: `https://www.pulseoai.fr/blog/${article.slug}`,
     articleSection: article.articleSection ?? article.category,
     keywords: article.keywords,
-    author: {
-      "@type": "Person",
-      name: "Romain Duclos",
-      jobTitle: "Co-fondateur, stratégie",
-      url: "https://www.pulseoai.fr/a-propos",
-    },
+    author: articleAuthorJsonLd,
     publisher: {
       "@type": "Organization",
       name: "PulseoAI",
@@ -310,7 +306,9 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <User className="size-4" />
-                PulseoAI
+                <Link href={ARTICLE_AUTHOR_PATH} className="transition-colors hover:text-navy hover:underline">
+                  {ARTICLE_AUTHOR.name}
+                </Link>
               </span>
             </div>
           </div>
