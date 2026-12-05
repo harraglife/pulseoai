@@ -311,6 +311,12 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                 <Calendar className="size-4" />
                 {article.date}
               </span>
+              {article.showUpdatedDate && article.dateModified && article.dateModified !== article.date ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="size-4" />
+                  Mis à jour le {article.dateModified}
+                </span>
+              ) : null}
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="size-4" />
                 {article.readingTime}

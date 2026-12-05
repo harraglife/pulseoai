@@ -56,7 +56,6 @@ const suivreVisibilite: ArticleWithTables = {
     { label: "comprendre pourquoi ChatGPT recommande un concurrent", href: "/blog/chatgpt-recommande-concurrent-pourquoi" },
   ],
   relatedSlugs: [
-    "audit-seo-geo-visibilite-ia",
     "sources-citees-ia-site-ne-suffit-pas",
     "google-ai-overviews-entreprises-comprendre",
     "suivre-visibilite-ai-mode-google",
@@ -107,7 +106,7 @@ const suivreVisibilite: ArticleWithTables = {
         "La visibilité IA désigne la fréquence à laquelle une entreprise est nommée, recommandée ou citée comme source dans les réponses générées par un assistant comme ChatGPT, Perplexity ou Gemini. Elle se mesure sur un ensemble de questions, pas sur une requête isolée.",
         "Sur Google, une page occupe une position stable et mesurable dans une liste de dix liens. Dans une IA, il n’y a pas de liste. L’assistant rédige un texte et décide, à chaque réponse, de nommer ou non votre entreprise. La même question posée deux fois peut donner deux réponses différentes, avec des marques différentes.",
         "Trois différences rendent la mesure classique inutilisable : la réponse varie d’un compte à l’autre selon l’historique de conversation, elle varie dans le temps parce que les moteurs se mettent à jour en continu, et elle varie selon le moteur parce que chacun puise dans des sources différentes. C’est pour cela que la visibilité IA se lit comme une fréquence sur un échantillon, jamais comme un rang.",
-        "Si vous n’avez jamais fait le point, commencez par un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia). Le suivi décrit ici est la suite logique de cet audit.",
+        "Si vous n’avez jamais fait ce relevé, commencez par les vingt questions de l’étape 1 : elles donnent le point de départ. Le suivi décrit ici se fait ensuite chaque semaine, sur les mêmes questions.",
       ],
     },
     {
@@ -1672,7 +1671,6 @@ const suiviAiMode: ArticleWithTables = {
   relatedSlugs: [
     "suivre-visibilite-chatgpt-ia",
     "google-ai-overviews-entreprises-comprendre",
-    "audit-seo-geo-visibilite-ia",
   ],
   faqTitle: "FAQ : suivre sa visibilité dans AI Mode",
   faqItems: [
@@ -1844,7 +1842,7 @@ const suiviAiMode: ArticleWithTables = {
         {
           title: "Premier pas : établir un point de départ",
           paragraphs: [
-            "Commencez par un état des lieux : un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia) établit le point de départ sur Google, ChatGPT et Perplexity, puis fixe les questions prioritaires à travailler.",
+            "Commencez par un état des lieux : le relevé des vingt questions et le rapport de la Search Console donnent le point de départ, puis vous fixez les questions prioritaires à travailler.",
           ],
         },
       ],
@@ -6739,7 +6737,6 @@ const schemaOrganization: ArticleWithTables = {
     "tester-balisage-schema-org-validateur",
     "sources-citees-ia-site-ne-suffit-pas",
     "geo-local-guide-entreprises",
-    "audit-seo-geo-visibilite-ia",
   ],
   faqTitle: "FAQ : balisage Schema.org Organization",
   faqItems: [
@@ -6927,7 +6924,7 @@ const schemaOrganization: ArticleWithTables = {
         "Le scénario suivant est illustratif : il montre une progression plausible sur huit semaines, pas un résultat garanti. Un cabinet d’expertise comptable de 15 personnes, deux bureaux dans la même région, constate que Google affiche un ancien logo et qu’un assistant IA le confond avec un cabinet homonyme d’une autre ville.",
         "Semaines 1 et 2 : inventaire des informations officielles, raison sociale, SIREN, adresses, téléphones, profils actifs. Choix de la structure : un bloc Organization pour le cabinet, un LocalBusiness de sous-type AccountingService par bureau, identifiants @id partagés.",
         "Semaines 3 et 4 : rédaction du bloc avec name, alternateName, logo mis à jour, description factuelle, iso6523Code avec le SIREN, sameAs vers LinkedIn et l’annuaire de l’Ordre. Validation dans le validateur, test des résultats enrichis, publication, inspection d’URL dans la Search Console.",
-        "Semaines 5 à 8 : mise en cohérence de la fiche d’établissement Google et du profil LinkedIn avec le site, relecture des pages locales. Le logo se met à jour dans les résultats, le test d’inspection confirme la lecture du balisage, et les réponses d’IA testées sur le nom du cabinet cessent de mentionner l’homonyme. Un [audit SEO / GEO](/blog/audit-seo-geo-visibilite-ia) fixe ensuite le point de départ pour la suite.",
+        "Semaines 5 à 8 : mise en cohérence de la fiche d’établissement Google et du profil LinkedIn avec le site, relecture des pages locales. Le logo se met à jour dans les résultats, le test d’inspection confirme la lecture du balisage, et les réponses d’IA testées sur le nom du cabinet cessent de mentionner l’homonyme.",
       ],
       bullets: [
         "Le gain vient autant de la mise en cohérence des sources que du balisage lui-même",

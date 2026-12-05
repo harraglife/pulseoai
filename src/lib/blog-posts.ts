@@ -21,6 +21,8 @@ export type BlogArticle = BlogPostMeta & {
   titleWithoutBrand?: boolean;
   /** Nombre de cartes « Articles liés » (3 par défaut). */
   relatedLimit?: number;
+  /** Affiche « Mis à jour le » sous le titre (article réécrit), en plus de la date de première publication. */
+  showUpdatedDate?: boolean;
   /** Carte d’action de fin d’article, quand elle doit différer de la carte par défaut. */
   finalCta?: { title: string; text: string; href: string; label: string };
   dateModified?: string;
@@ -1477,6 +1479,7 @@ const newArticles: Record<string, BlogArticle> = {
       "Audit IA pour PME : inventaire des tâches répétitives, temps perdu, risque d’erreur et priorités, pour choisir la première tâche à confier à un agent IA.",
     date: "6 mai 2026",
     dateModified: "5 décembre 2026",
+    showUpdatedDate: true,
     readingTime: "6 min",
     category: "Agents IA",
     articleSection: "Agents IA",

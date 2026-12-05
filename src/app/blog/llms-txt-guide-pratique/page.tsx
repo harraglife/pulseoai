@@ -825,7 +825,7 @@ export default function LlmsTxtGuidePratique() {
               <li>Un test de compréhension : collez le fichier dans ChatGPT ou Claude et demandez un résumé en trois phrases ; les approximations révèlent les formulations à corriger.</li>
             </ul>
             <p>
-              Un <Link href="/blog/audit-seo-geo-visibilite-ia" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">audit SEO / GEO</Link> complet vérifie ces points avec le reste : robots.txt, balisage, pages de réponse, sources tierces. Le llms.txt n’en est qu’une ligne.
+              Le llms.txt reste un complément : il ne remplace ni le robots.txt, ni le balisage Schema.org, ni des pages qui répondent aux questions de vos clients.
             </p>
 
             {/* Section 10 */}
@@ -1018,7 +1018,6 @@ export default function LlmsTxtGuidePratique() {
             explicitSlugs={[
               "schema-org-guide-complet-geo",
               "sources-citees-ia-site-ne-suffit-pas",
-              "audit-seo-geo-visibilite-ia",
             ]}
           />
 

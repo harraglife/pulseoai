@@ -904,7 +904,7 @@ export default function SchemaOrgGuideCompletGeo() {
             </p>
 
             <p>
-              Notre guide pour <Link href="/blog/tester-balisage-schema-org-validateur" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">tester son balisage Schema.org avec les validateurs</Link> compare ces outils, et notre méthode d’<Link href="/blog/audit-seo-geo-visibilite-ia" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">audit SEO et GEO</Link> intègre cet inventaire dans un diagnostic plus large.
+              Notre guide pour <Link href="/blog/tester-balisage-schema-org-validateur" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">tester son balisage Schema.org avec les validateurs</Link> compare ces outils.
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
@@ -1370,7 +1370,6 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
               "schema-org-organization-baliser-entreprise",
               "llms-txt-guide-pratique",
               "sources-citees-ia-site-ne-suffit-pas",
-              "audit-seo-geo-visibilite-ia",
             ]}
           />
 
