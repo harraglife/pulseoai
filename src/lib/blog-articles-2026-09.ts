@@ -8545,7 +8545,7 @@ const premierAgentIa: ArticleWithTables = {
       bullets: [
         "L’organisation est floue et l’information n’existe nulle part : si les devis vivent sur des bouts de papier et que rien n’est tracé, l’agent n’a rien à lire. On commence alors par remettre les données au bon endroit.",
         "Votre entreprise change de modèle dans les semaines qui viennent : l’agent serait construit sur des règles qui vont changer.",
-        "La tâche visée revient deux fois par an : un agent se rentabilise sur ce qui se répète.",
+        "La tâche visée ne revient pas chaque semaine : un agent se rentabilise sur ce qui se répète.",
       ],
     },
     {

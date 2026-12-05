@@ -448,8 +448,7 @@ export default function AgentsIaPage() {
 
             <p className="pa-text">
               Ce n’est pas non plus le bon moment si votre entreprise change de
-              modèle dans les semaines qui viennent, ou si la tâche visée revient
-              deux fois par an. Un agent se rentabilise sur ce qui se répète et
+              modèle dans les semaines qui viennent, ou si la tâche visée ne revient pas chaque semaine. Un agent se rentabilise sur ce qui se répète et
               vous fait perdre du temps chaque semaine.
             </p>
           </div>
