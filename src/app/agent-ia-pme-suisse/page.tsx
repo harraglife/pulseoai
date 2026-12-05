@@ -141,8 +141,8 @@ export default function AgentIaPmeSuissePage() {
             <h1 className="pa-h1 pa-h1-agent">{H1}</h1>
             <p className="pa-lead">
               Un agent IA lit vos e-mails, votre CRM et vos devis. Avant de lui ouvrir ces accès, quelques
-              points se vérifient. PulseoAI conçoit des agents IA sur mesure pour les PME, en Suisse comme en
-              France : voici ce qu’il faut regarder avant de démarrer. Cette page ne remplace pas l’avis d’un
+              points se vérifient. PulseoAI, agence IA spécialisée pour les PME, conçoit des agents IA sur mesure,
+              en Suisse comme en France : voici ce qu’il faut regarder avant de démarrer. Cette page ne remplace pas l’avis d’un
               juriste.
             </p>
           </div>

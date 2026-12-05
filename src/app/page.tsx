@@ -205,7 +205,8 @@ export default function Home() {
             chaque jour et prennent le temps de vos équipes.
           </p>
           <p className="tp-sub">
-            Un agent IA sur mesure pour PME les prend en charge de bout en bout, selon vos règles. Ce n’est pas
+            Un <Link href="/blog/agent-ia-sur-mesure-pme">agent IA sur mesure pour PME</Link> les prend en charge de
+            bout en bout, selon vos règles. Ce n’est pas
             un chatbot qui attend qu’on lui parle : il se déclenche quand une demande arrive et agit dans votre
             messagerie, votre CRM ou votre logiciel de devis.{" "}
             <Link href="/blog/agent-ia-vs-chatbot-difference-pme">Voir la différence entre un agent IA et un chatbot</Link>.

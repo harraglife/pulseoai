@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
-import { blogPosts, parseFrenchDate } from "@/lib/blog-posts";
+import { blogPosts, getNewBlogArticleBySlug, parseFrenchDate } from "@/lib/blog-posts";
 import { AGENTS } from "@/lib/agents";
+
+/** Date au format AAAA-MM-JJ, sans décalage de fuseau horaire. */
+const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
@@ -37,7 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((post) => !staticBlogSlugs.has(post.slug))
     .map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: parseFrenchDate(post.date).toISOString().split("T")[0],
+      // Date de dernière modification de l'article quand elle existe (remarque Semchat du 5 décembre 2026).
+      lastModified: isoDay(parseFrenchDate(getNewBlogArticleBySlug(post.slug)?.dateModified ?? post.date)),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));

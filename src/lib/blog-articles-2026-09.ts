@@ -1377,7 +1377,7 @@ const agenceAgentsIa: ArticleWithTables = {
   description:
     "Ce qu’une agence agents IA fait vraiment pour une PME, les critères pour la choisir, les questions à poser, les obligations RGPD et AI Act.",
   date: "23 septembre 2026",
-  dateModified: "23 septembre 2026",
+  dateModified: "5 décembre 2026",
   readingTime: "13 min",
   category: "Agents IA",
   articleSection: "Agents IA",
@@ -1391,7 +1391,7 @@ const agenceAgentsIa: ArticleWithTables = {
     "prestataire agent IA",
   ],
   intro:
-    "Une agence agents IA conçoit, connecte et fait vivre des assistants logiciels qui exécutent des tâches réelles dans vos outils : relances, rendez-vous, qualification, reporting. Le marché est jeune et beaucoup d’offres renomment un simple chatbot. Voici ce qu’une telle agence fait réellement, comment la choisir et à quoi ressemble un projet mené proprement.",
+    "Une agence d’agents IA pour PME conçoit, connecte et fait vivre des assistants logiciels qui exécutent des tâches réelles dans vos outils : relances, rendez-vous, qualification, reporting. Le marché est jeune et beaucoup d’offres renomment un simple chatbot. Voici ce qu’une telle agence fait réellement, comment la choisir et à quoi ressemble un projet mené proprement.",
   quickAnswer: {
     question: "Comment choisir une agence agents IA ?",
     answer:
@@ -6180,7 +6180,7 @@ const agentIaOutlook: ArticleWithTables = {
   description:
     "Ce qu’un agent IA fait dans Outlook ou Gmail pour une PME : tri, brouillons, résumés, relances, extraction vers le CRM, limites et règles.",
   date: "10 novembre 2026",
-  dateModified: "10 novembre 2026",
+  dateModified: "5 décembre 2026",
   readingTime: "11 min",
   category: "Agents IA",
   articleSection: "Agents IA",
@@ -6195,7 +6195,7 @@ const agentIaOutlook: ArticleWithTables = {
     "agent IA PME",
   ],
   intro:
-    "Un agent IA pour Outlook lit votre boîte de réception, trie ce qui demande une action, prépare des brouillons de réponse, résume les longs fils et relance ce qui traîne, dans Outlook ou Gmail, sans changer d’outil. Il ne remplace ni votre jugement ni votre signature : il propose, vous validez. Voici ce qu’il fait réellement dans une PME, les options du marché en 2026, ce qu’il ne doit jamais faire seul et comment le mettre en place en quelques semaines.",
+    "Un agent IA pour Outlook, et plus largement un agent IA de gestion des e-mails, lit votre boîte de réception, trie ce qui demande une action, prépare des brouillons de réponse, résume les longs fils et relance ce qui traîne, dans Outlook ou Gmail, sans changer d’outil. Il ne remplace ni votre jugement ni votre signature : il propose, vous validez. Voici ce qu’il fait réellement dans une PME, les options du marché en 2026, ce qu’il ne doit jamais faire seul et comment le mettre en place en quelques semaines.",
   quickAnswer: {
     question: "Qu’est-ce qu’un agent IA pour Outlook ?",
     answer:

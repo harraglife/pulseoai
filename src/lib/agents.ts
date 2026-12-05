@@ -55,7 +55,7 @@ export const AGENTS: Agent[] = [
       "Un agent qui relance vos devis sans réponse, suit vos prospects et prépare vos rendez-vous, dans vos outils. Vous validez au début, puis il gagne en autonomie.",
     h1: "Agent IA commercial : ne laissez plus un devis sans réponse",
     intro:
-      "Automatiser la relance client quand un devis reste sans réponse, et préparer vos rendez-vous avec l’historique déjà réuni depuis votre CRM.",
+      "Automatiser la relance client quand un devis reste sans réponse, et préparer vos rendez-vous avec l’historique déjà réuni depuis votre CRM. Un agent IA pour vos devis et vos relances, construit sur mesure.",
     cardItems: [
       "Automatiser la relance client quand un devis reste sans réponse",
       "Préparer vos rendez-vous avec l’historique déjà réuni depuis votre CRM",
@@ -87,7 +87,7 @@ export const AGENTS: Agent[] = [
       },
     ],
     neighbours: ["agent-prospection", "agent-emails", "agent-administratif"],
-    guides: [{ href: "/blog/agent-ia-artisan-devis-relances", label: "Lire le guide sur les devis et relances" }],
+    guides: [{ href: "/blog/agent-ia-artisan-devis-relances", label: "Lire le guide : agent IA pour les devis et les relances" }],
   },
   {
     slug: "agent-prospection",
@@ -97,7 +97,7 @@ export const AGENTS: Agent[] = [
       "Un agent qui trouve des prospects dans votre cible, les qualifie et prépare le premier contact. Vous validez au début, puis il gagne en autonomie.",
     h1: "Un agent IA de prospection conçu pour votre PME",
     intro:
-      "Trouver de nouveaux prospects dans votre cible, qualifier les demandes entrantes avant votre première lecture et préparer le suivi de chaque prospect.",
+      "Trouver de nouveaux prospects dans votre cible, qualifier les demandes entrantes avant votre première lecture et préparer le suivi de chaque prospect. C’est le rôle d’un agent IA de prospection commerciale, construit sur mesure pour votre PME.",
     cardItems: [
       "Trouver des prospects dans votre cible en croisant des dizaines de sources",
       "Qualifier les demandes entrantes avant votre première lecture",
@@ -134,7 +134,7 @@ export const AGENTS: Agent[] = [
       },
     ],
     neighbours: ["agent-commercial", "agent-service-client", "agent-vocal"],
-    guides: [{ href: "/blog/agent-ia-prospection-commerciale-pme", label: "Lire le guide prospection" }],
+    guides: [{ href: "/blog/agent-ia-prospection-commerciale-pme", label: "Lire le guide : agent IA de prospection commerciale" }],
   },
   {
     slug: "agent-service-client",
@@ -144,7 +144,7 @@ export const AGENTS: Agent[] = [
       "Un agent qui répond à vos clients par e-mail, chat ou messagerie, trie les demandes et résume les avis. Vous validez au début, puis il gagne en autonomie.",
     h1: "Un agent IA pour répondre à vos clients, sur mesure",
     intro:
-      "Automatiser le traitement des e-mails entrants, répondre au premier niveau sur les questions qui reviennent chaque semaine.",
+      "Automatiser le traitement des e-mails entrants, répondre au premier niveau sur les questions qui reviennent chaque semaine. Un agent IA service client pour PME, construit sur mesure selon vos règles.",
     cardItems: [
       "Automatiser le traitement des emails entrants, tri et priorisation",
       "Répondre au premier niveau sur les questions qui reviennent chaque semaine",
@@ -178,7 +178,7 @@ export const AGENTS: Agent[] = [
     ],
     neighbours: ["agent-vocal", "agent-emails", "agent-prospection"],
     guides: [
-      { href: "/blog/agent-ia-service-client-pme", label: "Lire le guide service client" },
+      { href: "/blog/agent-ia-service-client-pme", label: "Lire le guide : agent IA service client pour PME" },
       { href: "/blog/agent-ia-whatsapp-business-pme", label: "Lire le guide WhatsApp Business" },
     ],
   },
@@ -191,7 +191,7 @@ export const AGENTS: Agent[] = [
       "Un agent vocal qui décroche à la place de votre standard, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA.",
     h1: "Un agent vocal IA conçu pour les appels de votre entreprise",
     intro:
-      "Décrocher à la place d’un standard, comprendre la demande, prendre un rendez-vous ou transférer vers la bonne personne.",
+      "Décrocher à la place d’un standard, comprendre la demande, prendre un rendez-vous ou transférer vers la bonne personne. On parle aussi d’agent téléphonique IA : un agent vocal IA pour entreprise, construit sur mesure.",
     cardText:
       "Il décroche à la place d’un standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA.",
     cardGuide: { href: "/blog/agent-ia-telephonique-pme", label: "Lire le guide : agent IA téléphonique pour PME" },
@@ -223,7 +223,7 @@ export const AGENTS: Agent[] = [
     ],
     neighbours: ["agent-service-client", "agent-prospection"],
     guides: [
-      { href: "/blog/agent-ia-telephonique-pme", label: "Lire le guide agent téléphonique" },
+      { href: "/blog/agent-ia-telephonique-pme", label: "Lire le guide : agent IA téléphonique pour PME" },
       {
         href: "/blog/agent-vocal-ia-transfert-conseiller-humain-comparer",
         label: "Comparer le transfert vers un conseiller",
@@ -239,7 +239,7 @@ export const AGENTS: Agent[] = [
       "Un agent qui trie votre boîte mail, prépare et envoie vos réponses, relance et résume ce qui demande une décision. Vous validez au début, puis il agit seul.",
     h1: "Un agent IA qui trie vos e-mails et prépare vos réponses",
     intro:
-      "Trier et prioriser vos e-mails, préparer et envoyer les réponses, relancer, et résumer votre boîte mail pour sortir les points qui demandent une décision.",
+      "Trier et prioriser vos e-mails, préparer et envoyer les réponses, relancer, et résumer votre boîte mail pour sortir les points qui demandent une décision. C’est un agent IA de gestion des e-mails, construit sur mesure pour votre boîte.",
     cardItems: [
       "Résumer votre boîte mail et sortir les points qui demandent une décision",
       "Trier et prioriser les messages entrants",
@@ -272,7 +272,7 @@ export const AGENTS: Agent[] = [
       },
     ],
     neighbours: ["agent-service-client", "agent-administratif", "assistant-dirigeant"],
-    guides: [{ href: "/blog/agent-ia-outlook-gestion-emails-pme", label: "Lire le guide e-mails" }],
+    guides: [{ href: "/blog/agent-ia-outlook-gestion-emails-pme", label: "Lire le guide : agent IA de gestion des e-mails" }],
   },
   {
     slug: "agent-administratif",
@@ -390,7 +390,7 @@ export const AGENTS: Agent[] = [
       "Un agent qui trie les candidatures, répond aux candidats, cale les entretiens dans votre agenda et suit l’arrivée d’un nouveau salarié.",
     h1: "Un agent IA de recrutement, configuré pour vos postes",
     intro:
-      "Trier les candidatures, répondre aux candidats, caler les entretiens et suivre l’arrivée d’un nouveau salarié étape par étape.",
+      "Trier les candidatures, répondre aux candidats, caler les entretiens et suivre l’arrivée d’un nouveau salarié étape par étape. Un agent IA de recrutement pour PME, configuré pour vos postes.",
     cardItems: [
       "Trier les candidatures et préparer les entretiens",
       "Suivre l’arrivée d’un nouveau salarié, étape par étape",
@@ -419,7 +419,7 @@ export const AGENTS: Agent[] = [
       },
     ],
     neighbours: ["agent-administratif", "assistant-dirigeant"],
-    guides: [{ href: "/blog/agent-ia-recrutement-pme-trier-candidatures", label: "Lire le guide recrutement" }],
+    guides: [{ href: "/blog/agent-ia-recrutement-pme-trier-candidatures", label: "Lire le guide : agent IA de recrutement pour PME" }],
   },
   {
     slug: "assistant-dirigeant",
