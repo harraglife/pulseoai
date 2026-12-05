@@ -4,8 +4,11 @@ import { NextResponse, type NextRequest } from "next/server";
  * Pages de l'ancienne offre SEO / GEO, supprimees definitivement : reponse 410.
  * Les redirections de next.config.ts ne savent pas renvoyer un 410, d'ou ce middleware.
  * Le corps HTML reste lisible pour un visiteur qui arrive par un ancien lien.
+ * La liste des adresses est celle du matcher (en bas du fichier) : le middleware ne tourne que sur elles.
+ * Les 22 articles de blog ajoutes le 5 decembre 2026 (Semchat) etaient en noindex et n'ont aucun lien
+ * externe dans le rapport Liens de la Search Console ; ils restent dans blog-noindex.ts pour rester
+ * hors du blog, du sitemap, du flux RSS et des liens internes.
  */
-const GONE = ["/geo-hotellerie", "/blog/geo-hotels-guide-complet"];
 
 const PAGE_410 = `<!doctype html>
 <html lang="fr">
@@ -32,7 +35,7 @@ const PAGE_410 = `<!doctype html>
 </html>`;
 
 export function middleware(req: NextRequest) {
-  if (GONE.includes(req.nextUrl.pathname)) {
+  if ((config.matcher as readonly string[]).includes(req.nextUrl.pathname)) {
     return new NextResponse(PAGE_410, {
       status: 410,
       headers: { "content-type": "text/html; charset=utf-8" },
@@ -42,5 +45,31 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/geo-hotellerie", "/blog/geo-hotels-guide-complet"],
+  matcher: [
+    "/geo-hotellerie",
+    "/blog/geo-hotels-guide-complet",
+    // anciens articles SEO / GEO passes du noindex au 410 (Semchat, 5 decembre 2026)
+    "/blog/apparaitre-chatgpt-client-cherche-entreprise",
+    "/blog/comment-se-referencer-sur-gemini",
+    "/blog/sources-citees-ia-site-ne-suffit-pas",
+    "/blog/outil-geo-suite-seo-ou-plateforme-dediee",
+    "/blog/chatgpt-recommande-concurrent-pourquoi",
+    "/blog/consultant-geo-role-missions-choisir",
+    "/blog/referencement-local-chatgpt-apparaitre-ville",
+    "/blog/veille-seo-methode-outils",
+    "/blog/referencement-searchgpt-chatgpt-search",
+    "/blog/veille-concurrentielle-seo-ia-serp-locales",
+    "/blog/geo-local-guide-entreprises",
+    "/blog/google-ai-overviews-entreprises-comprendre",
+    "/blog/booking-vs-reservations-directes-geo",
+    "/blog/hotel-invisible-chatgpt",
+    "/blog/geo-2026-pourquoi-votre-entreprise-ne-peut-plus-ignorer-les-moteurs-ia",
+    "/blog/seo-ia-ecommerce-recommandation-marketplace",
+    "/blog/seo-geo-rendre-entreprise-visible-google-chatgpt-gemini",
+    "/blog/seo-classique-vs-geo-acquisition-client",
+    "/blog/etre-visible-google-ai-overviews",
+    "/blog/etre-cite-par-chatgpt-devenir-source",
+    "/blog/serp-locale-definition-apparaitre",
+    "/blog/utiliser-chatgpt-pour-le-seo",
+  ],
 };

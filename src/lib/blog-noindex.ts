@@ -1,9 +1,11 @@
 /**
  * Anciens articles SEO / GEO sortis de l'index (recommandation Semchat du 5 décembre 2026,
- * validée par le propriétaire). Ils restent en ligne mais portent un noindex, follow ;
- * ils sont retirés de /blog, du sitemap, du flux RSS et des articles liés, et les liens
- * internes qui pointaient vers eux deviennent du texte simple.
- * Ne pas les bloquer dans robots.txt : Google doit pouvoir lire le noindex.
+ * validée par le propriétaire). Ils portent un noindex, follow ; ils sont retirés de /blog,
+ * du sitemap, du flux RSS et des articles liés, et les liens internes qui pointaient vers eux
+ * deviennent du texte simple.
+ * Depuis la troisième réponse de Semchat (5 décembre 2026), les 22 qui ne sont pas redirigés
+ * répondent 410 (src/middleware.ts) : aucun n'avait de lien externe dans la Search Console.
+ * Ne pas les bloquer dans robots.txt : Google doit pouvoir lire le 410.
  * Trois d'entre eux sont redirigés en 301 dans next.config.ts : referencement-chatgpt-apparaitre-ia
  * et comment-se-referencer-sur-perplexity (liens externes), agence-referencement-chatgpt-comment-choisir
  * (fusionné dans agence-agents-ia-comment-choisir-prestataire). Ils restent dans cette liste pour
