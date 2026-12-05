@@ -1,9 +1,11 @@
 import { blogPosts, parseFrenchDate } from "@/lib/blog-posts";
+import { isNoindexedBlogSlug } from "@/lib/blog-noindex";
 
 export async function GET() {
   const baseUrl = "https://www.pulseoai.fr";
 
-  const items = [...blogPosts]
+  const items = blogPosts
+    .filter((post) => !isNoindexedBlogSlug(post.slug))
     .sort((a, b) => parseFrenchDate(b.date).getTime() - parseFrenchDate(a.date).getTime())
     .map(
       (post) => `
@@ -21,9 +23,9 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Blog SEO / GEO | PulseoAI</title>
+    <title>Blog agents IA | PulseoAI</title>
     <link>${baseUrl}/blog</link>
-    <description>Guides et analyses pour améliorer la visibilité Google et la visibilité IA sur ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.</description>
+    <description>Guides pour choisir, chiffrer et mettre en place des agents IA sur mesure dans une PME.</description>
     <language>fr-FR</language>
     <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

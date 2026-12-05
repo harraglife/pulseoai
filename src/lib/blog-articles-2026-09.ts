@@ -29,8 +29,8 @@ const suivreVisibilite: ArticleWithTables = {
   date: "12 septembre 2026",
   dateModified: "22 octobre 2026",
   readingTime: "17 min",
-  category: "SEO IA",
-  articleSection: "SEO IA",
+  category: "Visibilité IA",
+  articleSection: "Visibilité IA",
   keywords: [
     "suivre visibilité ChatGPT",
     "visibilité IA",
@@ -51,19 +51,10 @@ const suivreVisibilite: ArticleWithTables = {
       "Suivre sa visibilité dans ChatGPT consiste à poser chaque semaine le même jeu de 20 à 30 questions, celles que vos clients posent réellement, puis à noter si votre entreprise est mentionnée, si votre site est cité comme source et quels concurrents apparaissent à votre place. On obtient une part de présence, comparable dans le temps et face aux concurrents, sur ChatGPT, Perplexity et Gemini. Un outil de suivi automatise le relevé, les rapports et le multi-villes ; un tableur suffit pour démarrer.",
   },
   contextualLinks: [
-    { label: "notre agence de référencement ChatGPT", href: "/" },
-    { label: "auditer sa visibilité IA", href: "/blog/audit-seo-geo-visibilite-ia" },
-    { label: "apparaître sur ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
     { label: "suivre sa visibilité dans l’AI Mode de Google", href: "/blog/suivre-visibilite-ai-mode-google" },
     { label: "choisir entre suite SEO et plateforme GEO dédiée", href: "/blog/outil-geo-suite-seo-ou-plateforme-dediee" },
     { label: "comprendre pourquoi ChatGPT recommande un concurrent", href: "/blog/chatgpt-recommande-concurrent-pourquoi" },
   ],
-  bodyCta: {
-    intro: "Vous voulez savoir où vous en êtes avant de construire votre suivi ?",
-    linkLabel: "Demandez un audit de visibilité IA",
-    href: "/contact",
-    outro: ", on fait le premier relevé avec vous.",
-  },
   relatedSlugs: [
     "audit-seo-geo-visibilite-ia",
     "sources-citees-ia-site-ne-suffit-pas",
@@ -116,7 +107,7 @@ const suivreVisibilite: ArticleWithTables = {
         "La visibilité IA désigne la fréquence à laquelle une entreprise est nommée, recommandée ou citée comme source dans les réponses générées par un assistant comme ChatGPT, Perplexity ou Gemini. Elle se mesure sur un ensemble de questions, pas sur une requête isolée.",
         "Sur Google, une page occupe une position stable et mesurable dans une liste de dix liens. Dans une IA, il n’y a pas de liste. L’assistant rédige un texte et décide, à chaque réponse, de nommer ou non votre entreprise. La même question posée deux fois peut donner deux réponses différentes, avec des marques différentes.",
         "Trois différences rendent la mesure classique inutilisable : la réponse varie d’un compte à l’autre selon l’historique de conversation, elle varie dans le temps parce que les moteurs se mettent à jour en continu, et elle varie selon le moteur parce que chacun puise dans des sources différentes. C’est pour cela que la visibilité IA se lit comme une fréquence sur un échantillon, jamais comme un rang.",
-        "Si vous n’avez jamais fait le point, commencez par un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia). Le suivi décrit ici est la suite logique de cet audit. Pour être accompagné sur ce sujet, découvrez notre [agence de référencement ChatGPT](/).",
+        "Si vous n’avez jamais fait le point, commencez par un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia). Le suivi décrit ici est la suite logique de cet audit.",
       ],
     },
     {
@@ -291,7 +282,6 @@ const suivreVisibilite: ArticleWithTables = {
           paragraphs: [
             "Tous les outils du tableau relancent vos prompts sans intervention et envoient un rapport périodique par e-mail ou dans un tableau de bord. Le travail se concentre donc sur la configuration initiale : choix des prompts, des concurrents, des moteurs et des villes.",
             "Comptez une demi-journée pour configurer correctement un compte, puis une heure par mois pour lire le rapport et décider des actions. Un outil qui demande plus de temps que cela après sa mise en place est mal paramétré, en général parce que le jeu de prompts est trop large ou trop vague.",
-            "Si vous préférez déléguer entièrement le relevé et l’interprétation, c’est précisément ce que couvre notre offre GEO : un rapport mensuel lisible par un dirigeant, avec les actions à mener.",
           ],
         },
       ],
@@ -310,7 +300,7 @@ const suivreVisibilite: ArticleWithTables = {
       paragraphs: [
         "Une agence a trois besoins qu’une PME n’a pas : suivre des centaines de prompts répartis sur plusieurs marques, isoler les données de chaque client, et montrer l’évolution dans un rapport que le client comprend sans explication. Le critère déterminant devient donc le nombre d’espaces de travail et la qualité de l’export.",
         "Sur ce point, les pages tarifaires sont explicites. Qwairy propose 2 espaces de travail en plan Growth et 5 en plan Business d’après sa [grille](https://www.qwairy.co/pricing), Peec AI va jusqu’à 5 projets avec connexion Looker Studio en plan Advanced selon sa [page de prix](https://peec.ai/pricing), et Profound affiche une offre agence à 400 crédits par mois et par espace client sur sa [page tarifaire](https://www.tryprofound.com/pricing).",
-        "Le rapport client idéal tient sur une page : part de présence par moteur, évolution sur huit semaines, trois concurrents, trois sources à travailler et les actions du mois. C’est le format que nous utilisons, et c’est aussi ce qu’il faut exiger d’une [agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) avant de signer.",
+        "Le rapport client idéal tient sur une page : part de présence par moteur, évolution sur huit semaines, trois concurrents, trois sources à travailler et les actions du mois. C’est ce qu’il faut exiger d’une [agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) avant de signer.",
       ],
       bullets: [
         "Un espace ou un projet par client, jamais plusieurs marques mélangées dans le même jeu de prompts.",
@@ -865,8 +855,8 @@ const agenceReferencementChatgpt: ArticleWithTables = {
   date: "16 septembre 2026",
   dateModified: "16 septembre 2026",
   readingTime: "13 min",
-  category: "SEO IA",
-  articleSection: "SEO IA",
+  category: "Visibilité IA",
+  articleSection: "Visibilité IA",
   keywords: [
     "agence de référencement ChatGPT",
     "référenceur ChatGPT",
@@ -1653,8 +1643,8 @@ const suiviAiMode: ArticleWithTables = {
   date: "30 septembre 2026",
   dateModified: "30 septembre 2026",
   readingTime: "11 min",
-  category: "SEO IA",
-  articleSection: "SEO IA",
+  category: "Visibilité IA",
+  articleSection: "Visibilité IA",
   keywords: [
     "suivre visibilité AI Mode",
     "Mode IA Google",
@@ -1675,12 +1665,6 @@ const suiviAiMode: ArticleWithTables = {
     { label: "suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
     { label: "comprendre les AI Overviews", href: "/blog/google-ai-overviews-entreprises-comprendre" },
   ],
-  bodyCta: {
-    intro: "Vous voulez savoir où vous en êtes dans le Mode IA de Google ?",
-    linkLabel: "Demandez un audit de visibilité IA",
-    href: "/contact",
-    outro: ", on réalise le premier relevé avec vous.",
-  },
   relatedSlugs: [
     "suivre-visibilite-chatgpt-ia",
     "google-ai-overviews-entreprises-comprendre",
@@ -1857,7 +1841,6 @@ const suiviAiMode: ArticleWithTables = {
           title: "Premier pas : établir un point de départ",
           paragraphs: [
             "Commencez par un état des lieux : un [audit de visibilité IA](/blog/audit-seo-geo-visibilite-ia) établit le point de départ sur Google, ChatGPT et Perplexity, puis fixe les questions prioritaires à travailler.",
-            "Si vous préférez confier le suivi et les corrections, notre accompagnement GEO couvre le relevé hebdomadaire, les pages à créer et le travail sur les sources externes.",
           ],
         },
       ],
@@ -4447,8 +4430,8 @@ const chatgptPourLeSeo: ArticleWithTables = {
   date: "27 octobre 2026",
   dateModified: "27 octobre 2026",
   readingTime: "12 min",
-  category: "SEO IA",
-  articleSection: "SEO IA",
+  category: "Visibilité IA",
+  articleSection: "Visibilité IA",
   keywords: [
     "ChatGPT SEO",
     "utiliser ChatGPT pour le SEO",
@@ -6747,12 +6730,6 @@ const schemaOrganization: ArticleWithTables = {
     { label: "se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
     { label: "les sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
   ],
-  bodyCta: {
-    intro: "Vous ne savez pas si votre entreprise est correctement décrite aux moteurs IA ?",
-    linkLabel: "Demandez un audit SEO / GEO",
-    href: "/contact",
-    outro: ", on vérifie votre balisage Organization, vos profils et la cohérence de vos informations.",
-  },
   relatedSlugs: [
     "schema-org-guide-complet-geo",
     "tester-balisage-schema-org-validateur",
@@ -6965,7 +6942,7 @@ const schemaOrganization: ArticleWithTables = {
         "Renseignez nom officiel, URL, logo, description, adresse, contact, date de création, SIREN via iso6523Code et profils via sameAs",
         "Placez le bloc complet sur la page d’accueil ou la page À propos, et référencez-le ailleurs avec un @id",
         "Validez la syntaxe, testez la détection par Google, puis inspectez l’URL dans la Search Console",
-        "Tout ce qui est déclaré doit être visible sur le site et cohérent avec vos autres profils ; notre offre de référencement IA inclut cette mise en cohérence",
+        "Tout ce qui est déclaré doit être visible sur le site et cohérent avec vos autres profils",
       ],
     },
   ],

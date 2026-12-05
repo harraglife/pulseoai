@@ -10,20 +10,20 @@ import { RelatedPosts } from "@/components/related-posts";
 import "@/styles/article.css";
 
 export const metadata: Metadata = {
-  title: "Schema.org : guide complet pour le GEO",
+  title: "Balisage Schema.org : le guide complet",
   description:
     "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
   openGraph: {
-    title: "Schema.org : guide complet pour le GEO",
+    title: "Balisage Schema.org : le guide complet",
     description:
       "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
     url: "https://www.pulseoai.fr/blog/schema-org-guide-complet-geo",
     type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Schema.org : guide complet pour le GEO" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Balisage Schema.org : le guide complet" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Schema.org : guide complet pour le GEO",
+    title: "Balisage Schema.org : le guide complet",
     description:
       "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
     images: ["/og-image.png"],
@@ -36,7 +36,7 @@ const articleSchemaEnhancements = getArticleSchemaEnhancements("schema-org-guide
 const blogPostingJsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: "Schema.org pour le GEO : le guide complet du balisage structur\u00e9 en 2026",
+  headline: "Schema.org : le guide complet du balisage structur\u00e9 en 2026",
   datePublished: "2026-04-28",
   dateModified: "2026-12-03",
   inLanguage: "fr-FR",
@@ -156,7 +156,7 @@ const breadcrumbJsonLd = {
     {
       "@type": "ListItem",
       position: 3,
-      name: "Schema.org : guide complet pour le GEO",
+      name: "Balisage Schema.org : le guide complet",
       item: "https://www.pulseoai.fr/blog/schema-org-guide-complet-geo",
     },
   ],
@@ -191,7 +191,7 @@ export default function SchemaOrgGuideCompletGeo() {
             </Link>
 
             <h1 className="mt-6 text-[24px] font-bold leading-tight tracking-tight text-navy sm:text-[36px] lg:text-[44px]">
-              <span className="ba-mark">Schema.org</span> pour le GEO : le guide complet du balisage
+              <span className="ba-mark">Schema.org</span> : le guide complet du balisage
               structuré en 2026
             </h1>
 
@@ -248,12 +248,6 @@ export default function SchemaOrgGuideCompletGeo() {
               <Link href="/blog/llms-txt-guide-pratique" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
                 le guide llms.txt
               </Link>
-              {", "}
-              <Link href="/blog/sources-citees-ia-site-ne-suffit-pas" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                les sources citées par les IA
-              </Link>
-              {" et "}
-              {"notre offre SEO / GEO"}
               .
             </div>
 
@@ -322,15 +316,6 @@ export default function SchemaOrgGuideCompletGeo() {
               différents types de balisage. Voici les principaux,
               avec des exemples complets prêts à être
               intégrés.
-            </p>
-
-            <p className="rounded-[20px] border border-[#DDE7F4] bg-[#F8FBFF] px-4 py-4 text-[15px] leading-7 text-navy/72">
-              Si vous voulez savoir quels balisages manquent déjà sur votre site,
-              vous pouvez demander un{" "}
-              <Link href="/contact" className="font-semibold text-cyan transition-colors hover:text-cyan-dark">
-                audit SEO / GEO
-              </Link>
-              .
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
@@ -1109,11 +1094,11 @@ export default function SchemaOrgGuideCompletGeo() {
             </p>
 
             <p>
-              Les moteurs IA s’appuient sur des pages accessibles à leurs robots, des réponses directes dans le texte visible et des sources tierces qui confirment ce que votre site affirme. Notre article sur <Link href="/blog/sources-citees-ia-site-ne-suffit-pas" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">les sources citées par les IA</Link> montre pourquoi un site seul ne suffit pas, et celui sur <Link href="/blog/etre-cite-par-chatgpt-devenir-source" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">être cité par ChatGPT</Link> détaille l’ordre des priorités.
+              Les moteurs IA s’appuient sur des pages accessibles à leurs robots, des réponses directes dans le texte visible et des sources tierces qui confirment ce que votre site affirme. Notre article sur les sources citées par les IA montre pourquoi un site seul ne suffit pas, et celui sur être cité par ChatGPT détaille l’ordre des priorités.
             </p>
 
             <p>
-              Le balisage Schema.org intervient au bon moment dans cet ensemble : il rend l’extraction fiable une fois que le contenu existe. Un fichier <Link href="/blog/llms-txt-guide-pratique" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">llms.txt</Link> peut compléter la description du site, et nos conseils pour <Link href="/blog/etre-visible-google-ai-overviews" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">être visible dans les Aperçus IA de Google</Link> reprennent cette logique de clarté d’abord.
+              Le balisage Schema.org intervient au bon moment dans cet ensemble : il rend l’extraction fiable une fois que le contenu existe. Un fichier <Link href="/blog/llms-txt-guide-pratique" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">llms.txt</Link> peut compléter la description du site, et nos conseils pour être visible dans les Aperçus IA de Google reprennent cette logique de clarté d’abord.
             </p>
 
             <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
@@ -1425,7 +1410,7 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
               Retour au blog
             </Link>
             <Link
-              href="/blog/geo-2026-pourquoi-votre-entreprise-ne-peut-plus-ignorer-les-moteurs-ia"
+              href="/blog/tester-balisage-schema-org-validateur"
               className="inline-flex items-center gap-1 text-sm font-medium text-cyan hover:underline"
             >
               Article suivant

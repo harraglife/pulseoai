@@ -1,4 +1,5 @@
 import { septemberArticles, septemberPosts } from "@/lib/blog-articles-2026-09";
+import { isNoindexedBlogSlug, NOINDEX_ROBOTS } from "@/lib/blog-noindex";
 export type BlogPostMeta = {
   slug: string;
   title: string;
@@ -210,7 +211,7 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "schema-org-guide-complet-geo",
-    title: "Schema.org pour le GEO : le guide du balisage structuré",
+    title: "Schema.org : le guide du balisage structuré",
     description:
       "Hotel, Restaurant, LocalBusiness, FAQPage : les données structurées aident Google et les moteurs IA à mieux comprendre votre entreprise.",
     date: "28 avril 2026",
@@ -2958,7 +2959,7 @@ const blogSectionPlan: Array<{
     navLabel: "Ressources",
     mark: "Google et IA",
     intro:
-      "Ces guides traitent de la visibilité sur Google et dans les réponses des IA. Ils restent en ligne ; notre offre actuelle porte sur les agents IA, présentés plus haut.",
+      "Des guides techniques pour suivre la place de votre entreprise dans les réponses des IA et rendre votre site plus lisible par les moteurs : outils de mesure, balisage Schema.org, fichier llms.txt.",
     slugs: [
       "seo-geo-rendre-entreprise-visible-google-chatgpt-gemini",
       "referencement-chatgpt-apparaitre-ia",
@@ -2998,7 +2999,7 @@ const blogSectionPlan: Array<{
 
 export const blogSections = blogSectionPlan.map(({ slugs, ...section }) => ({
   ...section,
-  posts: slugs.map((slug) => {
+  posts: slugs.filter((slug) => !isNoindexedBlogSlug(slug)).map((slug) => {
     const post = blogPosts.find((item) => item.slug === slug);
     if (!post) throw new Error(`Page /blog : article introuvable (${slug})`);
     return post;
@@ -3040,23 +3041,26 @@ export function buildBlogArticleMetadata(article: BlogArticle) {
     },
     keywords: article.keywords,
     alternates: { canonical: `/blog/${article.slug}` },
+    ...(isNoindexedBlogSlug(article.slug) && { robots: NOINDEX_ROBOTS }),
   };
 }
 
 export function getRelatedBlogPosts(currentSlug: string, explicitSlugs: string[] = [], limit = 3) {
   const currentPost = blogPosts.find((post) => post.slug === currentSlug);
+  // Les articles sortis de l'index ne sont jamais proposés en lecture.
+  const indexable = blogPosts.filter((post) => !isNoindexedBlogSlug(post.slug));
   const explicit = explicitSlugs
-    .map((slug) => blogPosts.find((post) => post.slug === slug))
+    .map((slug) => indexable.find((post) => post.slug === slug))
     .filter((post): post is BlogPostMeta => Boolean(post));
 
-  const sameCategory = blogPosts.filter(
+  const sameCategory = indexable.filter(
     (post) =>
       post.slug !== currentSlug &&
       post.category === currentPost?.category &&
       !explicit.some((explicitPost) => explicitPost.slug === post.slug),
   );
 
-  const recent = [...blogPosts]
+  const recent = [...indexable]
     .filter(
       (post) =>
         post.slug !== currentSlug &&

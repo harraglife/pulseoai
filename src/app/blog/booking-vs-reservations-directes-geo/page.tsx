@@ -10,6 +10,8 @@ import { RelatedPosts } from "@/components/related-posts";
 import "@/styles/article.css";
 
 export const metadata: Metadata = {
+  // Article sorti de l'index (recommandation Semchat du 5 décembre 2026).
+  robots: { index: false, follow: true },
   title: "Booking vs réservations directes : le GEO",
   description:
     "Commissions OTA vs réservations directes. Comment le GEO permet aux hôtels de capter des clients via ChatGPT et les moteurs IA.",

@@ -224,18 +224,8 @@ export default function LlmsTxtGuidePratique() {
             <div className="rounded-2xl border border-[#DDE7F4] bg-white px-5 py-4 text-[15px] leading-7 text-navy/68">
               <span className="font-semibold text-navy">À lire aussi :</span>{" "}
               <Link href="/blog/schema-org-guide-complet-geo" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                Schema.org pour le GEO
+                le guide Schema.org
               </Link>
-              {", "}
-              <Link href="/blog/sources-citees-ia-site-ne-suffit-pas" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                les sources citées par les IA
-              </Link>
-              {", "}
-              <Link href="/blog/etre-cite-par-chatgpt-devenir-source" className="font-medium text-cyan transition-colors hover:text-cyan-dark">
-                comment être cité par ChatGPT
-              </Link>
-              {" et "}
-              {"notre accompagnement SEO / GEO"}
               .
             </div>
 
@@ -316,7 +306,7 @@ export default function LlmsTxtGuidePratique() {
               </table>
             </div>
             <p>
-              Conséquence pratique : si votre robots.txt bloque OAI-SearchBot ou Claude-SearchBot, aucun llms.txt ne vous fera apparaître dans ChatGPT ou Claude. Notre article sur la façon d’<Link href="/blog/etre-cite-par-chatgpt-devenir-source" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">être cité par ChatGPT</Link> détaille l’ordre des priorités.
+              Conséquence pratique : si votre robots.txt bloque OAI-SearchBot ou Claude-SearchBot, aucun llms.txt ne vous fera apparaître dans ChatGPT ou Claude. Notre article sur la façon d’être cité par ChatGPT détaille l’ordre des priorités.
             </p>
 
             {/* Section 2 */}
@@ -358,15 +348,6 @@ export default function LlmsTxtGuidePratique() {
                 &eacute;num&eacute;rer vos services, faits cl&eacute;s ou informations structur&eacute;es.
               </li>
             </ul>
-
-            <p className="rounded-[20px] border border-[#DDE7F4] bg-[#F8FBFF] px-4 py-4 text-[15px] leading-7 text-navy/72">
-              Si vous voulez savoir si votre site a besoin d’un llms.txt, d’un meilleur balisage ou d’une structure plus claire,
-              vous pouvez demander un{" "}
-              <Link href="/contact" className="font-semibold text-cyan transition-colors hover:text-cyan-dark">
-                audit SEO / GEO
-              </Link>
-              .
-            </p>
 
             <h3 className="text-xl font-semibold text-navy pt-2">
               Que dit la spécification officielle (version 2) ?
@@ -932,7 +913,7 @@ export default function LlmsTxtGuidePratique() {
               Les mesures de terrain vont dans le même sens. <a href="https://www.seomix.fr/llms-txt-fichier-geo/" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark" target="_blank" rel="noopener noreferrer">L’agence SeoMix a analysé 60 jours de logs sur six sites, soit 33 092 passages de robots IA et 2 249 URL explorées, sans un seul appel au fichier llms.txt</a>. Ces robots lisent les pages HTML, pas le sommaire que vous leur préparez.
             </p>
             <p>
-              Faut-il alors s’en passer ? Pas forcément. Le fichier coûte une heure, il sert aux agents de développement et aux outils de documentation qui le lisent réellement, et l’exercice vous oblige à formuler votre offre en phrases factuelles. Ce travail de clarté, reporté sur vos pages, est ce qui fait réellement <Link href="/blog/sources-citees-ia-site-ne-suffit-pas" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">citer un site par les IA</Link>.
+              Faut-il alors s’en passer ? Pas forcément. Le fichier coûte une heure, il sert aux agents de développement et aux outils de documentation qui le lisent réellement, et l’exercice vous oblige à formuler votre offre en phrases factuelles. Ce travail de clarté, reporté sur vos pages, est ce qui fait réellement citer un site par les IA.
             </p>
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
               Scénario illustratif : une PME de services met en place son llms.txt en six semaines
@@ -979,7 +960,7 @@ export default function LlmsTxtGuidePratique() {
             </p>
 
             <p>
-              Les entreprises qui structurent leur information pour les LLM prennent de l’avance, à condition de structurer d’abord ce que les moteurs lisent vraiment. Créez votre llms.txt cette semaine, puis consacrez le reste de votre temps à vos pages, à votre balisage et aux sources qui parlent de vous. Notre offre SEO / GEO couvre ces trois chantiers.
+              Les entreprises qui structurent leur information pour les LLM prennent de l’avance, à condition de structurer d’abord ce que les moteurs lisent vraiment. Créez votre llms.txt cette semaine, puis consacrez le reste de votre temps à vos pages, à votre balisage et aux sources qui parlent de vous.
             </p>
             <section className="ba-faq mt-10 sm:mt-12">
               <h2 className="text-[22px] font-semibold tracking-[-0.035em] text-navy sm:text-[24px]">

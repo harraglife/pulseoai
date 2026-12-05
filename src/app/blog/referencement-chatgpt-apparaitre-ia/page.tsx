@@ -5,6 +5,8 @@ import { getNewBlogArticleBySlug } from "@/lib/blog-posts";
 const article = getNewBlogArticleBySlug("referencement-chatgpt-apparaitre-ia");
 
 export const metadata: Metadata = {
+  // Article sorti de l'index (recommandation Semchat du 5 décembre 2026).
+  robots: { index: false, follow: true },
   title: "Référencement ChatGPT : apparaître sur ChatGPT et toutes les IA",
   description:
     "Référencement ChatGPT : comment faire apparaître votre entreprise sur ChatGPT, Perplexity, Gemini et Claude. Les 5 leviers du référencement IA (GEO) expliqués.",

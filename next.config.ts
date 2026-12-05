@@ -34,6 +34,18 @@ const nextConfig: NextConfig = {
         destination: "/",
         statusCode: 301,
       },
+      {
+        // anciens articles GEO sortis du blog : ils recoivent des liens externes (Search Console, 5 decembre 2026),
+        // on les redirige vers l'article garde le plus proche au lieu de les passer en noindex (conseil Semchat)
+        source: "/blog/referencement-chatgpt-apparaitre-ia",
+        destination: "/blog/suivre-visibilite-chatgpt-ia",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/comment-se-referencer-sur-perplexity",
+        destination: "/blog/suivre-visibilite-chatgpt-ia",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

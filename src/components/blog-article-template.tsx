@@ -7,6 +7,7 @@ import type { BlogTable } from "@/lib/blog-articles-2026-09";
 import { getArticleSchemaEnhancements } from "@/lib/article-metadata";
 import { QuickAnswer } from "@/components/quick-answer";
 import { RelatedPosts } from "@/components/related-posts";
+import { isNoindexedBlogHref } from "@/lib/blog-noindex";
 import { ContactForm } from "@/components/contact-form";
 import { AgentContactForm } from "@/components/agent-contact-form";
 import "@/styles/article.css";
@@ -27,6 +28,12 @@ function renderInline(text: string) {
   while ((match = INLINE_LINK.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index));
     const [, label, href] = match;
+    if (isNoindexedBlogHref(href)) {
+      // Article sorti de l'index : le lien devient du texte simple.
+      parts.push(label);
+      last = match.index + match[0].length;
+      continue;
+    }
     const className = "font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark";
     parts.push(
       href.startsWith("/") ? (
@@ -129,6 +136,8 @@ function MarkedArticleTitle({ title }: { title: string }) {
 
 export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
   const isAgentArticle = article.category === "Agents IA";
+  /** « À lire aussi » sans les articles sortis de l'index. */
+  const readAlso = (article.contextualLinks ?? []).filter((item) => !isNoindexedBlogHref(item.href));
   const articleSchemaEnhancements = getArticleSchemaEnhancements(article.slug);
   const estimatedWordCount = countWords([
     article.title,
@@ -334,15 +343,15 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             </div>
           ) : null}
 
-          {article.contextualLinks?.length ? (
+          {readAlso.length ? (
             <div className="ba-box ba-box-light mt-6 rounded-[22px] border border-[#E3EAF5] px-5 py-4 text-[14px] leading-6 text-navy/66">
               <span className="font-semibold text-navy">À lire aussi :</span>{" "}
-              {article.contextualLinks.map((item, index) => (
+              {readAlso.map((item, index) => (
                 <span key={item.href}>
                   <Link href={item.href} className="font-medium text-cyan transition-colors hover:text-cyan-dark">
                     {item.label}
                   </Link>
-                  {index < article.contextualLinks!.length - 1 ? ", " : "."}
+                  {index < readAlso.length - 1 ? ", " : "."}
                 </span>
               ))}
             </div>

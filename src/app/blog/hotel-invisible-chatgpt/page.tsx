@@ -10,6 +10,8 @@ import { RelatedPosts } from "@/components/related-posts";
 import "@/styles/article.css";
 
 export const metadata: Metadata = {
+  // Article sorti de l'index (recommandation Semchat du 5 décembre 2026).
+  robots: { index: false, follow: true },
   title: "Hôtel invisible sur ChatGPT : solutions",
   description:
     "Votre hôtel n'apparaît pas sur ChatGPT ? Les 5 causes de cette invisibilité et les solutions concrètes pour y remédier.",

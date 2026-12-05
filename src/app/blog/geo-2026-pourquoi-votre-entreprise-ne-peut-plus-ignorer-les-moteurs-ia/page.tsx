@@ -10,6 +10,8 @@ import { RelatedPosts } from "@/components/related-posts";
 import "@/styles/article.css";
 
 export const metadata: Metadata = {
+  // Article sorti de l'index (recommandation Semchat du 5 décembre 2026).
+  robots: { index: false, follow: true },
   title: "GEO 2026 : visibilité dans les moteurs IA",
   description:
     "Pourquoi le GEO devient un sujet business pour les entreprises qui veulent être visibles sur ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews.",

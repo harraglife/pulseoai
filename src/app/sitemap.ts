@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
 import { blogPosts, getNewBlogArticleBySlug, parseFrenchDate } from "@/lib/blog-posts";
 import { AGENTS } from "@/lib/agents";
+import { isNoindexedBlogSlug } from "@/lib/blog-noindex";
 
 /** Date au format AAAA-MM-JJ, sans décalage de fuseau horaire. */
 const isoDay = (d: Date) =>
@@ -26,8 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/faq",                   lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/a-propos",              lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.6 },
     { path: "/blog",                  lastModified: "2026-12-05", changeFrequency: "weekly"  as const, priority: 0.8 },
-    { path: "/blog/referencement-chatgpt-apparaitre-ia",      lastModified: "2026-06-12", changeFrequency: "monthly" as const, priority: 0.8 },
-    { path: "/blog/veille-concurrentielle-seo-ia-serp-locales", lastModified: "2026-06-12", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/contact",               lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.5 },
     { path: "/mentions-legales",      lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.2 },
   ];
@@ -38,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts
-    .filter((post) => !staticBlogSlugs.has(post.slug))
+    .filter((post) => !staticBlogSlugs.has(post.slug) && !isNoindexedBlogSlug(post.slug))
     .map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       // Date de dernière modification de l'article quand elle existe (remarque Semchat du 5 décembre 2026).
