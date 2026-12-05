@@ -219,6 +219,13 @@
   padding-left: 15px;
   position: relative;
 }
+.ap-list a,
+.ap-card .ap-all-agents a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ap-card .ap-all-agents { margin-top: 16px; font-weight: 500; color: #111110; }
 .ap-list li::before {
   content: "";
   position: absolute;
@@ -270,6 +277,18 @@
   font-weight: 500;
   color: rgba(17, 17, 16, 0.72);
 }
+
+.ap-linkedin { margin: 12px 0 0; }
+.ap-card .ap-linkedin a,
+.ap-contact a {
+  color: #111110;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ap-card .ap-linkedin a { font-size: 0.85rem; font-weight: 500; }
+
+/* ------------------------- NOUS JOINDRE --------------------------------- */
+.ap-contact { display: block; width: fit-content; font-style: normal; }
 
 /* --------------------- FORMULAIRE + MASCOTTE ---------------------------- */
 .ap-form-head {

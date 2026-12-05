@@ -51,12 +51,16 @@ const jsonLdBreadcrumb = {
   ],
 };
 
+const PAGE_URL = "https://www.pulseoai.fr/a-propos";
+
 const personJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${PAGE_URL}#romain-duclos`,
     name: "Romain Duclos",
     jobTitle: "Co-fondateur, stratégie",
+    url: PAGE_URL,
     image: "https://www.pulseoai.fr/team/romain.jpg",
     worksFor: {
       "@id": "https://www.pulseoai.fr/#organization",
@@ -66,12 +70,15 @@ const personJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${PAGE_URL}#sofiane-aiche`,
     name: "Sofiane Aiche",
     jobTitle: "Co-fondateur, relation client et accompagnement",
+    url: PAGE_URL,
     image: "https://www.pulseoai.fr/team/sofiane.png",
     worksFor: {
       "@id": "https://www.pulseoai.fr/#organization",
     },
+    sameAs: ["https://www.linkedin.com/in/sofiane-aiche-0ab833277/"],
   },
 ];
 
@@ -122,18 +129,22 @@ const founderCards = [
     name: "Romain Duclos",
     role: "Co-fondateur · stratégie",
     photo: "/team/romain.jpg",
+    photoAlt: "Portrait de Romain Duclos, co-fondateur de PulseoAI",
     objectPosition: "50% 30%",
-    text: "Romain a cofondé PulseoAI et en pilote la stratégie. Son travail a d’abord porté sur la façon dont Google et les moteurs IA comprennent les entreprises, avant d’orienter l’agence vers les agents IA pour les PME.",
+    text: "Romain a cofondé PulseoAI et en pilote la stratégie.",
     focus: "Focus : stratégie et vision de l’agence.",
+    linkedin: "https://fr.linkedin.com/in/romaindcl",
   },
   {
     k: "ap-k6",
     name: "Sofiane Aiche",
     role: "Co-fondateur · relation client & accompagnement",
     photo: "/team/sofiane.png",
+    photoAlt: "Portrait de Sofiane Aiche, co-fondateur de PulseoAI",
     objectPosition: "50% 35%",
     text: "Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le suivi des actions. Son rôle est de transformer un sujet technique en plan d’action clair, lisible et exploitable.",
     focus: "Focus : client, pédagogie, suivi, déploiement.",
+    linkedin: "https://www.linkedin.com/in/sofiane-aiche-0ab833277/",
   },
 ];
 
@@ -147,14 +158,14 @@ const sectors = [
 ];
 
 const agents = [
-  "Agent de prospection",
-  "Assistant IA du dirigeant",
-  "Agent commercial",
-  "Agent service client",
-  "Agent administratif",
-  "Agent e-mails",
-  "Agent de recrutement",
-  "Agent vocal",
+  { name: "Agent de prospection", href: "/agents-ia/agent-prospection" },
+  { name: "Assistant IA du dirigeant", href: "/agents-ia/assistant-dirigeant" },
+  { name: "Agent commercial", href: "/agents-ia/agent-commercial" },
+  { name: "Agent service client", href: "/agents-ia/agent-service-client" },
+  { name: "Agent administratif", href: "/agents-ia/agent-administratif" },
+  { name: "Agent e-mails", href: "/agents-ia/agent-emails" },
+  { name: "Agent de recrutement", href: "/agents-ia/agent-recrutement" },
+  { name: "Agent vocal", href: "/agents-ia/agent-vocal" },
 ];
 
 
@@ -261,9 +272,14 @@ export default function AProposPage() {
             <p>Huit agents, chacun dédié à une partie de votre activité.</p>
             <ul className="ap-list">
               {agents.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.href}>
+                  <Link href={item.href}>{item.name}</Link>
+                </li>
               ))}
             </ul>
+            <p className="ap-all-agents">
+              <Link href="/agents-ia">Tous les agents IA</Link>
+            </p>
           </div>
         </div>
       </section>
@@ -314,9 +330,10 @@ export default function AProposPage() {
                 <div className="ap-photo">
                   <Image
                     src={member.photo}
-                    alt={member.name}
-                    fill
-                    className="object-cover"
+                    alt={member.photoAlt}
+                    width={68}
+                    height={68}
+                    className="h-full w-full object-cover"
                     style={{ objectPosition: member.objectPosition as CSSProperties["objectPosition"] }}
                   />
                 </div>
@@ -327,17 +344,34 @@ export default function AProposPage() {
               </div>
               <p>{member.text}</p>
               <p className="ap-focus">{member.focus}</p>
+              <p className="ap-linkedin">
+                <a href={member.linkedin} target="_blank" rel="noopener noreferrer">
+                  Profil LinkedIn de {member.name}
+                </a>
+              </p>
             </div>
           ))}
         </div>
+      </section>
 
+      {/* ------------------------- NOUS JOINDRE ------------------------ */}
+      <section className="ap" aria-labelledby="nous-joindre">
         <div className="ap-inner">
-          <p className="ap-note">
-            Pour nous joindre :{" "}
-            <a href="mailto:contact@pulseoai.fr">contact@pulseoai.fr</a> ou{" "}
-            <a href="tel:+33695771783">06 95 77 17 83</a>. 17 rue Océane,
-            44800 Saint-Herblain.
-          </p>
+          <h2 id="nous-joindre">
+            Nous <span className="ap-m ap-m3">joindre</span>
+          </h2>
+          <address className="ap-note ap-contact">
+            <a href="mailto:contact@pulseoai.fr">contact@pulseoai.fr</a>
+            <br />
+            <a href="tel:+33695771783">06 95 77 17 83</a>
+            <br />
+            17 rue Océane, 44800 Saint-Herblain
+          </address>
+          <div className="ap-cta">
+            <Link href="/contact" className="ap-btn ap-btn-1">
+              Parler de mon projet
+            </Link>
+          </div>
         </div>
       </section>
 
