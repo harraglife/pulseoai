@@ -1206,3 +1206,37 @@ footer.bg-navy [class*="border-white"] { border-color: rgba(17, 17, 16, 0.12) !i
 /* lien vers l'audit IA gratuit sous le bouton final de l'accueil */
 .tr-audit-link { margin: 22px auto 0; text-align: center; font-size: 0.95rem; color: rgba(17, 17, 16, 0.72); }
 .tr-audit-link a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+/* ================= ENRICHISSEMENT DE L'ACCUEIL (5 décembre 2026) ========= */
+/* résumé « En bref » sous le hero */
+.th-brief { margin: 40px auto 0; max-width: 46em; font-size: 1rem; line-height: 1.7; color: rgba(17, 17, 16, 0.78); text-align: center; }
+.th-brief strong { color: #111110; font-weight: 600; }
+/* liens dans les textes de l'accueil : encre, soulignés discrètement */
+.tp-sub a, .tm-text a, .tm-detail a, .tw-card-text a, .tq-answer a, .tl-list a, .tt-link a, .te-source a {
+  color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+}
+.tp-head .tp-sub + .tp-sub { margin-top: 14px; }
+.tr-head .tp-sub + .tp-sub { margin-top: 14px; }
+.tg-card { display: block; text-decoration: none; color: inherit; }
+/* limites */
+.tl-list { max-width: 820px; margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 14px; text-align: left; }
+.tl-list li { position: relative; padding-left: 22px; font-size: 1rem; line-height: 1.65; color: rgba(17, 17, 16, 0.78); }
+.tl-list li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 10px; height: 1.5px; background: rgba(17, 17, 16, 0.5); }
+/* équipe */
+.tt-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; padding: 26px 26px 28px; text-align: center; }
+@media (min-width: 640px) { .tt-card { flex-direction: row; align-items: flex-start; text-align: left; } }
+.tt-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--p-contour-crayon-8fddbd-4); background-repeat: no-repeat; background-size: 100% 100%; }
+.tt-photo { flex: none; width: 96px; height: 96px; overflow: hidden; border-radius: 999px; filter: grayscale(1); }
+.tt-name { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; color: #111110; }
+.tt-role { margin: 4px 0 0; font-size: 0.9rem; font-weight: 500; color: rgba(17, 17, 16, 0.66); }
+.tt-text { margin: 12px 0 0; font-size: 0.98rem; line-height: 1.65; color: rgba(17, 17, 16, 0.78); }
+.tt-link { margin: 12px 0 0; font-size: 0.95rem; }
+/* économie nantaise */
+.te-grid { display: grid; grid-template-columns: 1fr; gap: 18px; max-width: 960px; margin: 0 auto; }
+@media (min-width: 700px) { .te-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1020px) { .te-grid { grid-template-columns: repeat(4, 1fr); } }
+.te-card { position: relative; isolation: isolate; padding: 22px 22px 24px; text-align: center; }
+.te-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-repeat: no-repeat; background-size: 100% 100%; }
+.te-num { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; letter-spacing: -0.02em; color: #111110; }
+.te-label { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.5; color: rgba(17, 17, 16, 0.74); }
+.te-source { max-width: 820px; margin: 26px auto 0; text-align: center; font-size: 0.9rem; line-height: 1.6; color: rgba(17, 17, 16, 0.66); }

@@ -43,23 +43,57 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** Rend les liens écrits [libellé](/chemin). */
+function withLinks(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? (
+      <Link key={i} href={m[2]}>
+        {m[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}
+
+/** Texte brut d'un texte à liens, pour le JSON-LD (identique à l'affichage, sans les liens). */
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
 /** FAQ affichee en bas de page, source unique du balisage FAQPage. */
 const HOME_FAQ = [
   {
-    q: "Qu\u2019est-ce qu\u2019un agent IA ?",
-    a: "Un programme qui prend en charge une t\u00e2che r\u00e9p\u00e9titive de votre entreprise, de bout en bout, selon vos r\u00e8gles et vos outils.",
+    q: "Qu’est-ce qu’un agent IA ?",
+    a: "Un programme qui prend en charge une tâche répétitive de votre entreprise, de bout en bout, selon vos règles et vos outils. Contrairement à un chatbot, qui attend qu’on lui parle, l’agent se déclenche quand une demande arrive et agit dans vos outils : voir [agent IA ou chatbot](/blog/agent-ia-vs-chatbot-difference-pme).",
   },
   {
-    q: "Combien co\u00fbte un agent IA ?",
-    a: "Le prix d\u00e9pend de la t\u00e2che et de son p\u00e9rim\u00e8tre. Le budget est fix\u00e9 avec vous avant le lancement, pour chaque agent.",
+    q: "Combien coûte un agent IA pour une PME ?",
+    a: "Le prix dépend de la tâche et de son périmètre. Le budget est fixé avec vous sur devis, après l’étude du projet, puis un abonnement mensuel couvre la maintenance, les mises à jour et les modifications. Les postes de coût sont détaillés dans notre guide [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
   },
   {
-    q: "Mes donn\u00e9es sont-elles en s\u00e9curit\u00e9 ?",
-    a: "L\u2019h\u00e9bergement d\u00e9pend du projet, mais vos donn\u00e9es restent sur des serveurs s\u00e9curis\u00e9s dont vous gardez le contr\u00f4le. L\u2019agent travaille dans les outils de votre entreprise, avec les acc\u00e8s que vous lui donnez, et vous pouvez les retirer \u00e0 tout moment. Au d\u00e9marrage, les actions sensibles passent par votre validation, puis l\u2019agent gagne en autonomie une fois que vous \u00eates en confiance.",
+    q: "Mes données sont-elles en sécurité ?",
+    a: "Selon le projet, vos données sont hébergées le plus souvent en France, en Suisse ou dans l’Union européenne, et les services d’IA que nous utilisons n’entraînent pas leurs modèles sur vos données. L’agent travaille dans les outils de votre entreprise, avec les accès que vous lui donnez, et vous pouvez les retirer à tout moment. Au démarrage, les actions sensibles passent par votre validation, puis l’agent gagne en autonomie une fois que vous êtes en confiance.",
   },
   {
     q: "Combien de temps faut-il pour mettre en place un agent ?",
-    a: "Comptez environ un mois entre le premier \u00e9change et un agent qui tourne dans vos outils.",
+    a: "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. Ce mois sert au cadrage, aux accès, à la construction et aux tests sur vos vrais dossiers.",
+  },
+  {
+    q: "Vous déplacez-vous à Nantes ?",
+    a: "Oui. Nous sommes basés à Saint-Herblain et nous nous déplaçons dans toute la métropole nantaise. Ailleurs en Loire-Atlantique, en France et en Suisse, tout se fait à distance, en visio, par téléphone et par e-mail.",
+  },
+  {
+    q: "Avec quels outils un agent IA peut-il travailler ?",
+    a: "Avec ceux que vous utilisez déjà, s’ils ont une interface de connexion : messagerie comme Gmail ou Outlook, CRM comme HubSpot, Pipedrive, Sellsy ou Odoo, agenda, facturation comme Pennylane ou Qonto. La liste complète est sur notre page [agent IA et vos outils](/agents-ia/outils-connectes).",
+  },
+  {
+    q: "Par où commencer si je ne sais pas quelle tâche confier ?",
+    a: "Par un [audit IA gratuit](/audit-ia-gratuit) : un échange d’environ 30 minutes pour repérer les tâches qu’un agent peut prendre en charge, gratuit et sans engagement.",
+  },
+  {
+    q: "Comment choisir une agence d’agents IA pour sa PME ?",
+    a: "Demandez-lui ce que l’agent fera seul et ce qu’il vous soumettra, qui le maintient après la livraison et le détail de son devis. Notre guide [comment choisir une agence d’agents IA](/blog/agence-agents-ia-comment-choisir-prestataire) liste les questions à poser.",
   },
 ] as const;
 
@@ -77,7 +111,7 @@ const homeFaqJsonLd = {
   mainEntity: HOME_FAQ.map((item) => ({
     "@type": "Question",
     name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
+    acceptedAnswer: { "@type": "Answer", text: plain(item.a) },
   })),
 };
 
@@ -132,6 +166,14 @@ export default function Home() {
               <span>Recruter mon agent IA</span>
             </Link>
           </div>
+
+          <p className="th-brief">
+            <strong>En bref.</strong> PulseoAI est une agence IA basée à Saint-Herblain, dans la métropole
+            nantaise. Nous concevons des agents IA sur mesure pour les PME : chaque agent prend en charge une
+            tâche répétitive précise, comme relancer des devis, trier des e-mails ou répondre aux clients,
+            directement dans vos outils. Au démarrage, vous validez ce qu’il prépare ; une fois en confiance, il
+            agit seul. Comptez environ un mois entre le premier échange et un agent qui tourne.
+          </p>
         </div>
       </section>
 
@@ -149,6 +191,12 @@ export default function Home() {
             Relancer les devis, répondre aux mêmes questions, trier les
             e-mails, saisir les mêmes informations : ces tâches reviennent
             chaque jour et prennent le temps de vos équipes.
+          </p>
+          <p className="tp-sub">
+            Un agent IA sur mesure pour PME les prend en charge de bout en bout, selon vos règles. Ce n’est pas
+            un chatbot qui attend qu’on lui parle : il se déclenche quand une demande arrive et agit dans votre
+            messagerie, votre CRM ou votre logiciel de devis.{" "}
+            <Link href="/blog/agent-ia-vs-chatbot-difference-pme">Voir la différence entre un agent IA et un chatbot</Link>.
           </p>
         </div>
 
@@ -182,6 +230,10 @@ export default function Home() {
 
           <div className="tm-head-text">
             <h2 className="tm-title">Comment ça marche ?</h2>
+            <p className="tm-sub">
+              Quatre étapes, du premier échange à un agent qui travaille dans vos outils. À chaque étape, vous
+              savez ce que fait l’agent et ce qu’il vous soumet.
+            </p>
           </div>
         </div>
 
@@ -189,21 +241,49 @@ export default function Home() {
           <article className="tm-card tm-card-1">
             <span className="tm-step">01</span>
             <h3 className="tm-card-title">Vous nous décrivez la tâche</h3>
+            <p className="tm-text">
+              Lors d’un premier échange, en visio, par téléphone ou dans vos locaux si vous êtes dans la
+              métropole nantaise, vous nous racontez la tâche qui vous prend du temps : ce qui arrive, qui s’en
+              occupe et dans quels outils.
+            </p>
+            <p className="tm-detail">
+              Vous hésitez sur la tâche ? <Link href="/audit-ia-gratuit">L’audit IA gratuit</Link> sert à la
+              choisir.
+            </p>
           </article>
 
           <article className="tm-card tm-card-2">
             <span className="tm-step">02</span>
-            <h3 className="tm-card-title">Nous concevons l'agent sur mesure</h3>
+            <h3 className="tm-card-title">Nous concevons l’agent sur mesure</h3>
+            <p className="tm-text">
+              Nous définissons avec vous ce que l’agent fait seul, ce qu’il vous soumet et les outils auxquels
+              il se connecte. Le budget est fixé sur devis, après l’étude du projet, avant tout lancement.
+            </p>
+            <p className="tm-detail">
+              Pour une première estimation : <Link href="/chiffrage-agent-ia">le chiffrage en 7 questions</Link>.
+            </p>
           </article>
 
           <article className="tm-card tm-card-3">
             <span className="tm-step">03</span>
             <h3 className="tm-card-title">Nous le mettons en place</h3>
+            <p className="tm-text">
+              L’agent est installé dans vos outils, avec les accès que vous lui donnez, puis longuement testé
+              par notre équipe avant la mise en service. Comptez environ un mois entre le premier échange et un
+              agent qui tourne.
+            </p>
+            <p className="tm-detail">Vos accès restent retirables à tout moment.</p>
           </article>
 
           <article className="tm-card tm-card-4">
             <span className="tm-step">04</span>
             <h3 className="tm-card-title">Vous suivez ses résultats</h3>
+            <p className="tm-text">
+              Au démarrage, les actions sensibles passent par votre validation ; une fois que vous êtes en
+              confiance, l’agent gagne en autonomie. Un abonnement mensuel couvre la maintenance, les mises à
+              jour et les modifications.
+            </p>
+            <p className="tm-detail">Ensuite, vous décidez de lui confier d’autres tâches.</p>
           </article>
         </div>
       </section>
@@ -218,23 +298,61 @@ export default function Home() {
             </span>{" "}
             pour les tâches de votre entreprise
           </h2>
+          <p className="tg-intro">
+            Chaque agent est conçu sur mesure pour une tâche précise. Il travaille dans les logiciels que vous
+            utilisez déjà (<Link href="/agents-ia/outils-connectes">voir les outils connectés</Link>) et, au
+            démarrage, vous soumet ce qui engage votre entreprise.
+          </p>
         </div>
 
         <div className="tg-grid">
           {[
-            { title: "Agent de prospection", text: "Génération et qualification de leads." },
-            { title: "Agent commercial", text: "Suivi des demandes et des devis sans réponse." },
-            { title: "Agent service client", text: "Réponses aux demandes courantes." },
-            { title: "Agent vocal", text: "Prise en charge des appels." },
-            { title: "Agent e-mails", text: "Tri et traitement de la boîte de réception." },
-            { title: "Agent administratif", text: "Tâches de bureau répétitives." },
-            { title: "Agent de recrutement", text: "Tri des candidatures." },
-            { title: "Assistant IA du dirigeant", text: "Organisation de la journée (agenda, e-mails, suivi)." },
+            {
+              href: "/agents-ia/agent-prospection",
+              title: "Agent IA de prospection commerciale",
+              text: "Il repère les entreprises de votre cible, les qualifie selon vos règles, prépare le premier message et programme les relances dans votre CRM. Au démarrage, vous validez chaque message.",
+            },
+            {
+              href: "/agents-ia/agent-commercial",
+              title: "Agent IA commercial : devis et relances",
+              text: "Il relance les devis sans réponse, suit vos prospects et prépare vos rendez-vous dans votre CRM, comme HubSpot, Pipedrive ou Sellsy.",
+            },
+            {
+              href: "/agents-ia/agent-service-client",
+              title: "Agent IA service client",
+              text: "Il répond aux demandes courantes par e-mail, chat ou messagerie, trie les demandes et vous transmet les cas particuliers.",
+            },
+            {
+              href: "/agents-ia/agent-vocal",
+              title: "Agent vocal IA pour entreprise",
+              text: "Il décroche à la place de votre standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne, et annonce qu’il est une IA.",
+            },
+            {
+              href: "/agents-ia/agent-emails",
+              title: "Agent IA de gestion des e-mails",
+              text: "Il trie votre boîte mail, résume ce qui demande une décision, prépare et envoie les réponses dans Gmail ou Outlook.",
+            },
+            {
+              href: "/agents-ia/agent-administratif",
+              title: "Agent IA administratif",
+              text: "Il saisit les documents dans vos outils, classe les pièces, tient vos tableaux à jour et prépare les courriers types.",
+            },
+            {
+              href: "/agents-ia/agent-recrutement",
+              title: "Agent IA de recrutement",
+              text: "Il trie les candidatures selon vos critères, répond aux candidats et cale les entretiens dans votre agenda. La décision d’embauche reste la vôtre.",
+            },
+            {
+              href: "/agents-ia/assistant-dirigeant",
+              title: "Assistant IA du dirigeant",
+              text: "Il prépare votre agenda, résume vos e-mails, rédige vos comptes rendus et suit vos dossiers ouverts.",
+            },
           ].map((a, i) => (
-            <article key={a.title} className={`tg-card tg-g${i + 1}`}>
+            <Link key={a.href} href={a.href} className={`tg-card tg-g${i + 1}`}>
               <h3 className="tg-card-title">{a.title}</h3>
               <p className="tg-card-text">{a.text}</p>
-            </article>
+              <span className="tg-card-cta">Voir l’agent →</span>
+            </Link>
           ))}
         </div>
 
@@ -261,12 +379,18 @@ export default function Home() {
             Une{" "}
             <span className="th-mark">
               <span>agence IA locale</span>
-            </span>
-            , centrée sur les PME
+            </span>{" "}
+            pour les PME de Nantes et de Loire-Atlantique
           </h2>
           <p className="tp-sub">
-            Basée à Saint-Herblain, près de Nantes, nous intervenons en
-            Loire-Atlantique, partout en France et en Suisse.
+            Basés à Saint-Herblain, dans la métropole nantaise, nous nous déplaçons chez vous dans toute
+            l’agglomération : Nantes, Saint-Herblain, Rezé, Orvault, Saint-Sébastien-sur-Loire et les autres
+            communes de la métropole. Pour le reste de la Loire-Atlantique et des Pays de la Loire, partout en
+            France et en Suisse, nous travaillons à distance, en visio, par téléphone et par e-mail.
+          </p>
+          <p className="tp-sub">
+            Une PME de la région peut aussi faire financer une partie de son projet : nous détaillons les{" "}
+            <Link href="/aides-financement-agent-ia-pays-de-la-loire">aides pour financer un agent IA en Pays de la Loire</Link>.
           </p>
         </div>
 
@@ -313,19 +437,18 @@ export default function Home() {
               <span className="tw-mark">Agents IA sur mesure</span>
             </h3>
               <p className="tw-card-text">
-              Chaque agent est conçu pour une tâche précise de votre
-              entreprise, selon vos règles et vos outils.
+              Chaque agent est conçu pour une tâche précise de votre entreprise, selon vos règles et vos
+              outils. Pas de solution toute faite : c’est l’agent qui s’adapte à votre façon de travailler.
             </p>
           </article>
 
           <article className="tw-card tw-c4">
             <h3 className="tw-card-title">
-              <span className="tw-mark">Basés à Saint-Herblain, près de Nantes</span>
+              <span className="tw-mark">Vous gardez la main</span>
             </h3>
             <p className="tw-card-text">
-              Nous travaillons à distance avec des entreprises partout en
-              France et en Suisse, avec des échanges simples en visio et par
-              email.
+              L’agent travaille avec les accès que vous lui donnez, retirables à tout moment. Selon le projet,
+              vos données sont hébergées le plus souvent en France, en Suisse ou dans l’Union européenne.
             </p>
           </article>
 
@@ -334,7 +457,8 @@ export default function Home() {
               <span className="tw-mark">Approche pédagogique</span>
             </h3>
             <p className="tw-card-text">
-              Vous comprenez ce que nous faisons et pourquoi nous le faisons.
+              Vous comprenez ce que fait l’agent, pourquoi il le fait et ce qu’il vous soumet. Et si une tâche
+              ne vaut pas un agent, nous vous le disons.
             </p>
           </article>
 
@@ -343,10 +467,68 @@ export default function Home() {
               <span className="tw-mark">Tous secteurs</span>
             </h3>
             <p className="tw-card-text">
-              Hôtels, restaurants, commerces, services, PME et e-commerce. Nous
-              adaptons la méthode à votre marché.
+              Par exemple : <Link href="/blog/agent-ia-artisan-devis-relances">artisans du bâtiment</Link>, hôtels,{" "}
+              <Link href="/blog/agent-ia-restaurant-reservations-avis">restaurants</Link>,{" "}
+              <Link href="/blog/agent-ia-agence-immobiliere-contacts-visites">agences immobilières</Link>, commerces et
+              e-commerce, <Link href="/blog/agent-ia-comptabilite-pme">cabinets comptables</Link> et services aux
+              entreprises, PME industrielles. Nous adaptons l’agent à votre métier.
             </p>
           </article>
+        </div>
+      </section>
+
+      {/* ---------- SECTION LIMITES : ce qu'un agent IA ne fait pas ---------- */}
+      <section className="tq">
+        <div className="tq-head">
+          <h2 className="tq-title">Ce qu’un agent IA ne fait pas</h2>
+          <p className="tq-intro">Mieux vaut connaître ses limites avant de commencer.</p>
+        </div>
+        <ul className="tl-list">
+          <li>Il ne décide pas à votre place : vos prix, le choix de vos clients et vos engagements restent les vôtres.</li>
+          <li>
+            Il ne répare pas une information éparpillée : si les documents vivent sur papier ou dans des bouts de
+            notes, on commence par les ranger.
+          </li>
+          <li>
+            Il peut se tromper : au démarrage, les actions sensibles passent par une validation humaine, et
+            l’autonomie se gagne tâche par tâche.
+          </li>
+          <li>Il ne vaut la peine que pour une tâche qui revient souvent. Si ce n’est pas le cas, nous vous le disons.</li>
+          <li>
+            Il ne se connecte qu’aux outils qui ont une interface de connexion. Si le vôtre n’en a pas, nous le
+            vérifions dès le premier échange.
+          </li>
+        </ul>
+      </section>
+
+      {/* ---------- SECTION EQUIPE : la personne qui vous accompagne ---------- */}
+      <section className="tq">
+        <div className="tq-head">
+          <h2 className="tq-title">Qui vous accompagne</h2>
+        </div>
+        <div className="tt-card">
+          <div className="tt-photo">
+            <Image
+              src="/team/sofiane.png"
+              alt="Portrait de Sofiane Aiche, co-fondateur de PulseoAI"
+              width={96}
+              height={96}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="tt-body">
+            <p className="tt-name">Sofiane Aiche</p>
+            <p className="tt-role">Co-fondateur, relation client et accompagnement</p>
+            <p className="tt-text">
+              Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le
+              suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous dans la
+              métropole nantaise.
+            </p>
+            <p className="tt-link">
+              <Link href="/a-propos">Découvrir l’équipe de PulseoAI</Link>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -378,7 +560,8 @@ export default function Home() {
         </div>
         <p className="tr-audit-link">
           Vous ne savez pas encore quelle tâche confier ?{" "}
-          <Link href="/audit-ia-gratuit">Réservez un audit IA gratuit</Link>.
+          <Link href="/audit-ia-gratuit">Réservez un audit IA gratuit</Link>. Vous la connaissez déjà ?{" "}
+          <Link href="/chiffrage-agent-ia">Faites chiffrer votre agent IA en 7 questions</Link>.
         </p>
       </section>
 
@@ -405,6 +588,11 @@ export default function Home() {
               title: "Agent IA vs chatbot : quelle différence pour une PME ?",
               text: "Chatbot, assistant IA, agent IA : ce qui les distingue, quand un chatbot suffit, quand il faut un agent, et les règles à respecter en PME.",
             },
+            {
+              href: "/blog/agent-ia-prospection-commerciale-pme",
+              title: "Agent IA de prospection commerciale : trouver et qualifier vos clients",
+              text: "Ce qu’un agent IA de prospection automatise vraiment dans une PME : ciblage, qualification, messages, relances et CRM.",
+            },
           ].map((g, i) => (
             <a key={g.href} href={g.href} className={`tg-card tg-g${i + 1}`}>
               <h3 className="tg-card-title">{g.title}</h3>
@@ -430,10 +618,50 @@ export default function Home() {
                   +
                 </span>
               </summary>
-              <p className="tq-answer">{item.a}</p>
+              <p className="tq-answer">{withLinks(item.a)}</p>
             </details>
           ))}
         </div>
+      </section>
+
+      {/* ---------- SECTION ECONOMIE NANTAISE : chiffres publics sourcés (Insee) ---------- */}
+      <section className="tq">
+        <div className="tq-head">
+          <h2 className="tq-title">Les entreprises de la métropole nantaise en chiffres</h2>
+          <p className="tq-intro">
+            Nantes Métropole réunit 24 communes et comptait 689 456 habitants en 2023. Son tissu économique repose
+            surtout sur de petites structures : c’est pour elles que nous concevons des agents IA.
+          </p>
+        </div>
+        <div className="te-grid">
+          <div className="te-card tw-c1">
+            <p className="te-num">23 779</p>
+            <p className="te-label">établissements employeurs fin 2024</p>
+          </div>
+          <div className="te-card tw-c2">
+            <p className="te-num">Près de 2 sur 3</p>
+            <p className="te-label">comptent de 1 à 9 salariés (15 516 établissements)</p>
+          </div>
+          <div className="te-card tw-c3">
+            <p className="te-num">Plus de 9 sur 10</p>
+            <p className="te-label">ont moins de 50 salariés</p>
+          </div>
+          <div className="te-card tw-c4">
+            <p className="te-num">11 453</p>
+            <p className="te-label">entreprises créées en 2025</p>
+          </div>
+        </div>
+        <p className="te-source">
+          Commerce, transports et services divers représentent 75,5 % des établissements employeurs. Sources :{" "}
+          <a href="https://www.insee.fr/fr/statistiques/2011101?geo=EPCI-244400404" target="_blank" rel="noopener noreferrer">
+            Insee, dossier complet Nantes Métropole
+          </a>{" "}
+          (paru le 27 août 2026) et{" "}
+          <a href="https://metropole.nantes.fr/ma-ville-ma-metropole/ma-metropole-et-ses-24-communes" target="_blank" rel="noopener noreferrer">
+            Nantes Métropole
+          </a>
+          .
+        </p>
       </section>
     </>
   );
