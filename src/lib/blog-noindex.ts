@@ -4,9 +4,10 @@
  * ils sont retirés de /blog, du sitemap, du flux RSS et des articles liés, et les liens
  * internes qui pointaient vers eux deviennent du texte simple.
  * Ne pas les bloquer dans robots.txt : Google doit pouvoir lire le noindex.
- * Deux d'entre eux recoivent des liens externes et sont redirigés en 301 dans next.config.ts
- * (referencement-chatgpt-apparaitre-ia et comment-se-referencer-sur-perplexity) ; ils restent
- * dans cette liste pour rester hors du blog, du sitemap et des liens internes.
+ * Trois d'entre eux sont redirigés en 301 dans next.config.ts : referencement-chatgpt-apparaitre-ia
+ * et comment-se-referencer-sur-perplexity (liens externes), agence-referencement-chatgpt-comment-choisir
+ * (fusionné dans agence-agents-ia-comment-choisir-prestataire). Ils restent dans cette liste pour
+ * rester hors du blog, du sitemap et des liens internes.
  */
 export const NOINDEX_BLOG_SLUGS = new Set<string>([
   "apparaitre-chatgpt-client-cherche-entreprise",
@@ -32,6 +33,9 @@ export const NOINDEX_BLOG_SLUGS = new Set<string>([
   "etre-visible-google-ai-overviews",
   "etre-cite-par-chatgpt-devenir-source",
   "serp-locale-definition-apparaitre",
+  // ajoutés le 5 décembre 2026 (deuxième réponse de Semchat)
+  "utiliser-chatgpt-pour-le-seo",
+  "agence-referencement-chatgpt-comment-choisir",
 ]);
 
 export const isNoindexedBlogSlug = (slug: string) => NOINDEX_BLOG_SLUGS.has(slug);

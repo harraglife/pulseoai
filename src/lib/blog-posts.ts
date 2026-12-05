@@ -21,6 +21,8 @@ export type BlogArticle = BlogPostMeta & {
   titleWithoutBrand?: boolean;
   /** Nombre de cartes « Articles liés » (3 par défaut). */
   relatedLimit?: number;
+  /** Carte d’action de fin d’article, quand elle doit différer de la carte par défaut. */
+  finalCta?: { title: string; text: string; href: string; label: string };
   dateModified?: string;
   articleSection?: string;
   keywords?: string[];
@@ -180,13 +182,13 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "audit-seo-geo-visibilite-ia",
-    title: "Audit SEO / GEO : la méthode pour mesurer votre visibilité IA",
-    seoTitle: "Audit SEO / GEO : mesurer sa visibilité IA",
+    title: "Audit IA pour PME : repérer les tâches à confier à un agent IA",
+    seoTitle: "Audit IA PME : quelles tâches confier à un agent ?",
     description:
-      "Comment analyser vos positions sur Google, vos citations dans ChatGPT, les concurrents recommandés et les sources utilisées par les moteurs IA.",
+      "Audit IA pour PME : inventaire des tâches répétitives, temps perdu, risque d’erreur et priorités, pour choisir la première tâche à confier à un agent IA.",
     date: "6 mai 2026",
-    readingTime: "7 min",
-    category: "Audit SEO / GEO",
+    readingTime: "6 min",
+    category: "Agents IA",
   },
   {
     slug: "google-ai-overviews-entreprises-comprendre",
@@ -1469,256 +1471,150 @@ const newArticles: Record<string, BlogArticle> = {
   },
   "audit-seo-geo-visibilite-ia": {
     slug: "audit-seo-geo-visibilite-ia",
-    title: "Audit SEO / GEO : la méthode pour mesurer votre visibilité IA",
-    seoTitle: "Audit SEO / GEO : mesurer sa visibilité IA",
+    title: "Audit IA pour PME : repérer les tâches à confier à un agent IA",
+    seoTitle: "Audit IA PME : quelles tâches confier à un agent ?",
     description:
-      "Comment analyser vos positions sur Google, vos citations dans ChatGPT, les concurrents recommandés et les sources utilisées par les moteurs IA.",
+      "Audit IA pour PME : inventaire des tâches répétitives, temps perdu, risque d’erreur et priorités, pour choisir la première tâche à confier à un agent IA.",
     date: "6 mai 2026",
-    dateModified: "19 novembre 2026",
-    readingTime: "13 min",
-    category: "Audit SEO / GEO",
-    articleSection: "Audit SEO / GEO",
+    dateModified: "5 décembre 2026",
+    readingTime: "6 min",
+    category: "Agents IA",
+    articleSection: "Agents IA",
     keywords: [
-      "audit SEO / GEO",
-      "audit visibilité IA",
-      "prompts clients",
-      "concurrents cités",
-      "sources citées par les IA",
-      "monitoring IA",
-      "audit GEO",
-      "audit visibilité ChatGPT",
-      "comment faire un audit GEO",
-      "outil audit GEO",
-      "tarif audit GEO",
-      "audit GEO local",
+      "audit IA PME",
+      "audit IA entreprise",
+      "audit IA gratuit",
+      "diagnostic IA PME",
+      "tâches à automatiser",
+      "premier agent IA",
+      "agent IA sur mesure",
     ],
     quickAnswer: {
-      question: "À quoi sert un audit SEO / GEO ?",
+      question: "Que livre un audit IA pour une PME ?",
       answer:
-        "Un audit SEO / GEO mesure votre visibilité sur Google et dans les moteurs IA comme ChatGPT, Gemini, Perplexity et les Aperçus IA. Il part d’un jeu de 20 à 30 questions que vos clients posent réellement, relève si votre entreprise est citée, quels concurrents apparaissent à votre place et quelles sources les IA utilisent, puis vérifie votre site : contenus, données structurées, accès des robots IA. Il se conclut par des actions classées par impact, et sert de point de départ au suivi mensuel.",
+        "Un audit IA pour PME livre la liste des tâches répétitives de l’entreprise, avec pour chacune le temps qu’elle prend chaque semaine, le risque en cas d’erreur et une priorité. Il désigne la première tâche à confier à un agent IA, celles qui peuvent suivre et celles qu’il vaut mieux ne pas automatiser. Il part des outils que vous utilisez déjà (messagerie, CRM, facturation, agenda) et se termine par une recommandation claire, avant tout devis.",
     },
     contextualLinks: [
-      { label: "Parler de mon projet", href: "/contact" },
-      { label: "Comprendre le SEO / GEO", href: "/blog/seo-classique-vs-geo-acquisition-client" },
-      { label: "Apparaître dans ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
-      { label: "Le rôle d’un consultant GEO", href: "/blog/consultant-geo-role-missions-choisir" },
-      { label: "Choisir un outil GEO", href: "/blog/outil-geo-suite-seo-ou-plateforme-dediee" },
-      { label: "Suivre sa visibilité dans ChatGPT", href: "/blog/suivre-visibilite-chatgpt-ia" },
+      { label: "notre audit IA gratuit", href: "/audit-ia-gratuit" },
+      { label: "premier agent IA : par quelle tâche commencer", href: "/blog/premier-agent-ia-quelle-tache-confier" },
+      { label: "les huit agents IA que nous concevons", href: "/agents-ia" },
     ],
+    bodyCta: {
+      intro: "Vous préférez faire cet inventaire avec quelqu’un ?",
+      linkLabel: "Demandez l’audit IA gratuit",
+      href: "/audit-ia-gratuit",
+      outro: " : un échange d’environ 30 minutes, en visio ou par téléphone, sans engagement.",
+    },
+    finalCta: {
+      title: "Vous voulez repérer vos tâches avec nous ?",
+      text: "Un échange d’environ 30 minutes, en visio ou par téléphone, gratuit et sans engagement. On repère avec vous les tâches qu’un agent IA peut prendre en charge, et celle par laquelle commencer.",
+      href: "/audit-ia-gratuit",
+      label: "Demander l’audit IA gratuit",
+    },
     relatedSlugs: [
-      "referencement-chatgpt-apparaitre-ia",
-      "apparaitre-chatgpt-client-cherche-entreprise",
-      "seo-classique-vs-geo-acquisition-client",
-      "sources-citees-ia-site-ne-suffit-pas",
-      "consultant-geo-role-missions-choisir",
-      "outil-geo-suite-seo-ou-plateforme-dediee",
-      "suivre-visibilite-chatgpt-ia",
+      "premier-agent-ia-quelle-tache-confier",
+      "agent-ia-sur-mesure-pme",
+      "agent-ia-ou-embauche-pme",
     ],
-    faqTitle: "FAQ : audit SEO / GEO",
+    faqTitle: "FAQ : audit IA pour PME",
     faqItems: [
       {
-        question: "Combien de temps dure un audit SEO / GEO ?",
+        question: "Combien de temps dure un audit IA ?",
         answer:
-          "Comptez une à trois semaines selon le nombre de moteurs, de villes et de concurrents suivis. Le relevé des prompts se fait sur plusieurs jours pour lisser les variations des réponses, puis l’analyse du site et des sources prend quelques jours de plus.",
+          "Cela dépend de sa forme. Un premier repérage tient en un échange : chez PulseoAI, l’audit gratuit dure environ 30 minutes, en visio ou par téléphone. Un inventaire complet, tâche par tâche et chiffré en heures, demande plus de temps, parce qu’il faut relever ce qui se passe réellement dans la semaine de l’équipe.",
       },
       {
-        question: "Peut-on faire un audit GEO soi-même ?",
+        question: "L’audit IA est-il payant ?",
         answer:
-          "Oui, pour un premier état des lieux : une liste de questions clients, trois ou quatre moteurs, un tableur. Un prestataire apporte le volume, la régularité, la lecture des sources citées et un plan d’action priorisé. Les deux approches se complètent.",
+          "Chez PulseoAI, l’audit est gratuit et sans engagement : rien ne vous est vendu pendant l’échange. Si un projet suit, le budget est fixé sur devis, après l’étude du projet, avant tout lancement.",
       },
       {
-        question: "Quelle différence entre un audit GEO et un suivi de visibilité IA ?",
+        question: "Faut-il donner accès à ses outils pendant l’audit ?",
         answer:
-          "L’audit est une photographie complète à un instant donné, avec diagnostic du site et des sources. Le suivi est la mesure répétée du même jeu de prompts, chaque semaine ou chaque mois, pour voir si les actions produisent un effet.",
+          "Non. L’audit porte sur vos tâches, pas sur vos données : vous décrivez comment le travail se fait aujourd’hui et dans quels outils. La question des accès ne se pose qu’au moment de construire l’agent, et ces accès restent retirables à tout moment.",
       },
       {
-        question: "L’audit couvre-t-il aussi Google et le SEO classique ?",
+        question: "Peut-on faire l’inventaire soi-même ?",
         answer:
-          "Oui, c’est le sens du double intitulé. Les positions Google, la Search Console et l’état technique du site font partie de l’audit, parce que les moteurs IA s’appuient largement sur les mêmes pages et les mêmes signaux.",
+          "Oui. Pendant une ou deux semaines, notez chaque tâche qui revient, le temps qu’elle prend, l’outil utilisé et ce qui se passe si elle est mal faite. Cette liste suffit souvent à faire apparaître un premier cas. Un regard extérieur aide surtout à repérer ce que l’équipe ne voit plus, parce qu’elle le fait depuis des années.",
       },
       {
-        question: "Un audit GEO garantit-il d’être cité par ChatGPT ?",
+        question: "Que se passe-t-il après l’audit ?",
         answer:
-          "Non. Il mesure et explique, puis hiérarchise les actions. Aucune méthode ne garantit une citation, parce que les réponses des IA varient d’une session à l’autre et dépendent de sources que vous ne contrôlez pas toutes.",
+          "Si une tâche se prête à un agent, on étudie le projet puis on vous remet un devis. Comptez ensuite environ un mois entre le premier échange et un agent qui tourne dans vos outils. Au démarrage, les actions sensibles passent par votre validation ; une fois en confiance, l’agent agit seul sur les tâches qui lui sont confiées.",
       },
       {
-        question: "À quelle fréquence refaire un audit SEO / GEO ?",
+        question: "Un audit IA garantit-il un gain de temps ?",
         answer:
-          "Un audit complet une fois par an, ou après un changement important : refonte du site, nouvelle offre, nouveau marché. Entre deux audits, le suivi mensuel des prompts suffit à détecter les évolutions.",
+          "Non. Il estime le temps que la tâche prend aujourd’hui et dit si un agent peut la prendre en charge. Le gain réel se mesure une fois l’agent en place, sur l’indicateur choisi au départ : relances envoyées, demandes traitées, heures libérées.",
       },
     ],
     intro:
-      "Un audit SEO / GEO sert à transformer un sujet flou en lecture exploitable. L’objectif n’est pas seulement de savoir si votre marque est visible. Il s’agit de comprendre sur quelles requêtes elle apparaît, qui prend la place, quelles sources sont citées et quelles actions donneront le plus d’impact.",
+      "Un audit IA répond à une question simple : quelles tâches de votre entreprise un agent IA peut-il prendre en charge, et par laquelle commencer ? Il ne part pas de la technologie. Il part de votre semaine de travail, tâche par tâche, et range ce qui peut être confié, ce qui doit attendre et ce qui doit rester humain.",
     sections: [
       {
-        title: "Qu’est-ce qu’un audit GEO ?",
+        title: "Ce qu’un audit IA doit livrer",
         paragraphs: [
-          "Un audit GEO, pour Generative Engine Optimization, est l’état des lieux de la présence d’une entreprise dans les réponses des moteurs IA : ChatGPT, Gemini, Perplexity, Claude et les Aperçus IA de Google. Il mesure, explique et hiérarchise.",
-          "Il répond à quatre questions : sur quelles demandes clients votre entreprise est-elle citée, quels concurrents apparaissent à votre place, quelles sources les IA utilisent pour répondre, et que faut-il changer sur votre site et autour de lui.",
-          "L’enjeu grandit vite. [D’après France Num, près d’un Français sur deux utilise désormais l’IA générative, 48 % selon le Baromètre du numérique 2026, et 40 % des Français déclarent avoir utilisé une IA générative pour préparer un projet d’achat au cours des douze derniers mois, contre 28 % en septembre 2025](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia).",
-          "Les entreprises suivent le mouvement. [Le Baromètre France Num 2026 indique que 40 % des TPE et PME utilisent désormais des solutions d’IA, 14 points de plus en un an, et 53 % chez les PME](https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence). Vos clients comme vos concurrents interrogent donc ces moteurs : l’audit dit ce qu’ils y trouvent.",
+          "Le mot recouvre des offres très différentes, du questionnaire en ligne à la mission de conseil de plusieurs jours. Ce qui compte n’est pas le nom, mais ce que l’audit vous laisse à la fin. Un audit utile laisse quatre choses entre vos mains.",
         ],
         bullets: [
-          "Mesure : présence, part de voix, sources citées, par moteur",
-          "Diagnostic : contenus, données structurées, accès des robots IA, cohérence des informations",
-          "Priorités : actions classées par impact, avec un point de départ chiffré",
+          "Un inventaire des tâches répétitives : ce qui revient chaque jour ou chaque semaine, qui s’en charge et dans quel outil.",
+          "Un chiffrage en heures : le temps que chaque tâche prend aujourd’hui, par semaine, estimé avec les personnes qui la font.",
+          "Une priorité : la première tâche à confier, celles qui peuvent suivre, et pourquoi dans cet ordre.",
+          "La liste des tâches à ne pas automatiser : celles où une erreur coûterait trop cher, où l’information n’existe nulle part, ou où le contact humain fait la valeur du service.",
         ],
-        subsections: [
-          {
-            title: "Quelle différence entre un audit SEO et un audit GEO ?",
-            paragraphs: [
-              "L’audit SEO mesure des positions sur des mots-clés dans Google et analyse la technique, le contenu et les liens. L’audit GEO mesure des citations dans des réponses générées, à partir de questions complètes, et analyse en plus les sources tierces que les IA reprennent.",
-              "Les deux se recoupent largement : une page bien construite pour Google est souvent celle que les IA citent. [Google rappelle que les bonnes pratiques SEO restent pertinentes pour les Aperçus IA et le Mode IA, et qu’aucune optimisation spéciale n’est requise pour y apparaître](https://developers.google.com/search/docs/appearance/ai-features?hl=fr). D’où notre choix de les auditer ensemble, comme nous l’expliquons dans [SEO classique vs GEO](/blog/seo-classique-vs-geo-acquisition-client).",
-            ],
-          },
+        closing: [
+          "Un audit qui se termine par une liste d’outils à acheter, sans parler de vos tâches, n’a pas fait son travail.",
         ],
       },
       {
-        title: "Mesurer Google et les moteurs IA",
+        title: "Comment repérer une tâche à confier à un agent IA ?",
         paragraphs: [
-          "L’audit commence par un constat double : visibilité Google et visibilité IA. Il faut savoir comment votre site ressort dans les recherches classiques, mais aussi comment ChatGPT, Gemini, Claude, Perplexity ou Google AI Overviews parlent de votre entreprise.",
-          "Cette double lecture permet de voir si votre problème vient d’un manque de référencement naturel, d’un manque de clarté pour les IA, ou des deux.",
-          "Côté Google, la Search Console donne désormais une partie de la réponse. [Google précise que les sites qui apparaissent dans les Aperçus IA et le Mode IA sont inclus dans le trafic de recherche global de la Search Console, dans le rapport sur les performances, type de recherche Web](https://developers.google.com/search/docs/appearance/ai-features?hl=fr). [France Num ajoute que, depuis le 31 août 2026, la Search Console propose un rapport consacré aux performances d’un site dans les fonctionnalités d’IA générative de Google Search](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia).",
+          "Quatre questions suffisent pour trier les tâches de la semaine. Notre guide [premier agent IA : par quelle tâche commencer](/blog/premier-agent-ia-quelle-tache-confier) les applique à quatre cas concrets.",
         ],
         bullets: [
-          "Positions Google sur les requêtes clés",
-          "Présence dans ChatGPT, Gemini, Claude et Perplexity",
-          "Google AI Overviews et réponses enrichies",
+          "La répétition : la tâche revient-elle chaque semaine, avec à peu près le même déroulé ? Un agent se rentabilise sur ce qui se répète.",
+          "Le volume : représente-t-elle assez de temps ou de messages pour que la confier change votre semaine ?",
+          "Des règles claires : pouvez-vous expliquer en quelques phrases comment la faire, et à partir de quelles informations ? Si la décision repose sur une intuition difficile à formuler, elle reste humaine pour l’instant.",
+          "Le coût d’une erreur : que se passe-t-il si elle est mal faite ? Une erreur qui se voit avant l’envoi et reste interne est acceptable au démarrage ; une erreur visible par un client ou sur un paiement demande une validation humaine.",
+        ],
+        closing: [
+          "Une tâche qui coche les trois premières cases et dont l’erreur reste rattrapable est un bon premier cas.",
         ],
       },
       {
-        title: "Les signaux que nous analysons",
+        title: "Les tâches les plus fréquentes par fonction",
         paragraphs: [
-          "Un audit de visibilité IA regarde les prompts clients, les concurrents cités, le ton des réponses, les sources mentionnées, vos contenus importants, vos fiches locales, vos avis et les éléments qui construisent votre crédibilité.",
-          "Il permet aussi d’identifier les pages qui peuvent être renforcées en priorité pour améliorer votre capacité à être cité par les IA.",
-          "Les sources tierces pèsent autant que votre site. [Google indique s’appuyer sur les données structurées trouvées sur le web pour recueillir des informations sur le monde en général, par exemple les entreprises incluses dans le balisage](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=fr). Nous détaillons ce point dans [les sources citées par les IA](/blog/sources-citees-ia-site-ne-suffit-pas) et dans le guide du [balisage Schema.org Organization](/blog/schema-org-organization-baliser-entreprise).",
+          "Dans une PME, les tâches candidates reviennent souvent dans les mêmes fonctions. Chaque ligne renvoie au guide qui détaille ce que fait l’agent.",
         ],
         bullets: [
-          "Prompts clients réellement posés",
-          "Concurrents cités à votre place",
-          "Sources utilisées par les IA",
-          "Pages, avis et profils qui renforcent votre crédibilité",
+          "Prospection : trouver des prospects dans la cible, les qualifier et préparer le premier contact. Voir [l’agent IA de prospection commerciale](/blog/agent-ia-prospection-commerciale-pme).",
+          "Service client : répondre aux questions courantes par e-mail, chat ou messagerie, trier les demandes et transmettre les cas délicats. Voir [l’agent IA service client](/blog/agent-ia-service-client-pme).",
+          "E-mails : trier la boîte, préparer les réponses, relancer et résumer ce qui demande une décision. Voir [l’agent IA pour Outlook et la boîte mail](/blog/agent-ia-outlook-gestion-emails-pme).",
+          "Recrutement : trier les candidatures, répondre aux candidats et caler les entretiens ; la décision d’embauche reste humaine. Voir [l’agent IA de recrutement](/blog/agent-ia-recrutement-pme-trier-candidatures).",
+          "Devis et relances : relancer au bon moment les devis restés sans réponse. Voir [l’agent IA pour les devis et les relances](/blog/agent-ia-artisan-devis-relances).",
+          "Comptabilité : lecture des factures fournisseurs, relance des impayés, préparation du rapprochement bancaire et des pièces pour l’expert-comptable. Voir [l’agent IA comptabilité](/blog/agent-ia-comptabilite-pme).",
         ],
       },
       {
-        title: "Comment faire un audit géo ?",
+        title: "Ce que l’audit ne fait pas",
         paragraphs: [
-          "Un audit GEO se fait en six étapes : construire le jeu de questions, relever les réponses de chaque moteur, classer les sources citées, auditer le site, comparer aux concurrents, puis hiérarchiser les actions. Chaque étape produit un livrable précis.",
-          "[France Num propose un test en dix minutes pour un premier état des lieux : l’objectif n’est pas d’obtenir un classement, mais de voir ce que perçoivent vos prospects quand ils interrogent une IA, avec un corpus de questions à réutiliser à intervalles réguliers](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia). L’audit complet reprend cette logique avec plus de questions, plus de moteurs et une analyse des causes.",
-        ],
-        bullets: [
-          "1. Lister 20 à 30 questions clients : découverte, comparaison, prix, local, marque",
-          "2. Les poser sur ChatGPT, Gemini, Perplexity et le Mode IA de Google, sur plusieurs jours, sans compte connecté",
-          "3. Noter pour chaque réponse : mention de votre entreprise, concurrents cités, sources liées",
-          "4. Auditer le site : pages réponses, données structurées, robots IA autorisés, cohérence des coordonnées",
-          "5. Comparer avec deux ou trois concurrents : contenus, profils, avis, présence dans les comparatifs",
-          "6. Classer les actions par impact et par effort, avec un indicateur de départ",
-        ],
-        subsections: [
-          {
-            title: "Comment auditer sa visibilité dans ChatGPT ?",
-            paragraphs: [
-              "Un audit de visibilité ChatGPT isole ce moteur : mêmes questions, posées avec la recherche web activée et sans historique, en notant si votre entreprise est nommée, si votre site est cité comme source et quels concurrents reviennent. Le relevé se répète trois fois pour lisser les variations.",
-              "[OpenAI indique que Business Hub fournit aux entreprises des statistiques agrégées sur la façon dont les utilisateurs interagissent avec elles dans ChatGPT, dont le nombre de mentions et de clics vers leur site, ainsi que les sujets de découverte](https://openai.com/index/introducing-businesses-chatgpt/). Ce tableau de bord complète l’audit manuel ; il ne le remplace pas, puisqu’il ne montre ni les concurrents cités ni les sources. Notre guide pour [se référencer sur ChatGPT](/blog/apparaitre-chatgpt-client-cherche-entreprise) détaille la marche à suivre.",
-            ],
-          },
-          {
-            title: "Qu’est-ce qu’un audit de prompts GEO ?",
-            paragraphs: [
-              "L’audit de prompts est le cœur de la méthode : un jeu fixe de questions, formulées comme vos clients les posent, réparties entre découverte, comparaison, prix, local et marque. Il sert de thermomètre, puis de base au suivi, décrit dans [suivre sa visibilité dans ChatGPT, Perplexity et Gemini](/blog/suivre-visibilite-chatgpt-ia).",
-            ],
-          },
-          {
-            title: "Comment faire un audit GEO local ?",
-            paragraphs: [
-              "Un audit GEO local ajoute la ville à chaque question et vérifie trois choses : la fiche d’établissement Google, la cohérence des coordonnées sur le web et les sources locales reprises par les IA, annuaires, avis, presse régionale. Notre guide [GEO local](/blog/geo-local-guide-entreprises) détaille ces leviers, et [l’audit de la SERP locale](/blog/serp-locale-definition-apparaitre) complète le volet Google.",
-            ],
-          },
-        ],
-      },
-      {
-        title: "Quel est le meilleur outil GEO ?",
-        paragraphs: [
-          "Il n’y a pas de meilleur outil GEO dans l’absolu : il y a le bon outil pour votre volume. Un tableur suffit pour un audit ponctuel sur un marché local ; une plateforme devient utile dès qu’on suit plusieurs moteurs, plusieurs villes et des concurrents chaque semaine.",
-          "Les outils gratuits couvrent le socle : la Search Console pour Google et ses fonctionnalités d’IA, le [test des résultats enrichis](https://search.google.com/test/rich-results) pour les données structurées, le Business Hub de ChatGPT pour les mentions. Les plateformes payantes automatisent le relevé des prompts et les rapports.",
-          "Avant de choisir, lisez notre comparatif [module IA de sa suite SEO ou plateforme GEO dédiée](/blog/outil-geo-suite-seo-ou-plateforme-dediee), et nos méthodes de suivi pour [ChatGPT](/blog/suivre-visibilite-chatgpt-ia) et pour [le Mode IA de Google](/blog/suivre-visibilite-ai-mode-google). L’outil mesure ; l’audit interprète.",
-        ],
-        bullets: [
-          "Audit ponctuel, marché local : tableur et relevé manuel",
-          "Suivi régulier, plusieurs villes ou moteurs : plateforme de suivi des prompts",
-          "Dans tous les cas : Search Console, test des résultats enrichis, fiche d’établissement",
-        ],
-      },
-      {
-        title: "Quel est le tarif d’un audit GEO ?",
-        paragraphs: [
-          "Le tarif d’un audit GEO dépend de quatre paramètres : le nombre de questions et de moteurs relevés, le nombre de villes, le nombre de concurrents analysés et la profondeur de l’audit du site. Un audit pour une PME sur un marché local coûte moins cher qu’un audit multi-pays.",
-          "Demandez toujours ce qui est livré : relevé brut des prompts, liste des sources citées, diagnostic technique, plan d’action priorisé, et si un premier mois de suivi est inclus. Deux devis au même prix peuvent couvrir des périmètres très différents.",
-          "Notre article sur le [consultant GEO](/blog/consultant-geo-role-missions-choisir) donne des repères de tarifs et les questions à poser avant de signer. Pour notre part, chaque mission de stratégie SEO / GEO commence par cet audit.",
-        ],
-        subsections: [
-          {
-            title: "Qui peut réaliser un audit GEO ?",
-            paragraphs: [
-              "Un consultant SEO formé au GEO, une agence de référencement IA ou une équipe interne outillée. Le critère n’est pas le titre mais la méthode : un jeu de prompts explicite, des relevés datés, des sources citées et un plan d’action mesurable.",
-              "[France Num liste dix questions à poser à un prestataire en référencement pour les moteurs IA afin de décrypter ses promesses, et signale comme alerte les pourcentages spectaculaires dont la méthode ou le point de départ ne sont pas expliqués](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia). Nos guides pour choisir une [agence de référencement ChatGPT](/blog/agence-referencement-chatgpt-comment-choisir) et notre [agence SEO / GEO à Nantes](/) reprennent ces critères.",
-            ],
-          },
-        ],
-      },
-      {
-        title: "Que contient le rapport d’un audit SEO / GEO ?",
-        paragraphs: [
-          "Un rapport d’audit SEO / GEO contient cinq blocs : la part de présence par moteur et par famille de questions, les concurrents cités avec leur fréquence, les sources utilisées par les IA classées par type, le diagnostic du site, et le plan d’action classé par impact.",
-          "Le rapport doit permettre de refaire la mesure. Les prompts, les dates et les captures sont fournis, pour que le relevé suivant soit comparable. Sans cela, impossible de dire si la visibilité a progressé ou si la réponse a simplement varié.",
-        ],
-        bullets: [
-          "Part de présence par moteur : ChatGPT, Gemini, Perplexity, Mode IA",
-          "Concurrents cités et fréquence, par famille de questions",
-          "Sources citées par type : site, avis, annuaires, presse, comparatifs",
-          "Diagnostic du site : contenus, Schema.org, robots IA, cohérence",
-          "Plan d’action priorisé et indicateur de départ",
-        ],
-      },
-      {
-        title: "Pourquoi cette méthode aide à décider",
-        paragraphs: [
-          "Un bon audit SEO / GEO ne livre pas seulement un constat. Il hiérarchise les priorités. Quelles pages revoir, quels contenus créer, quelles sources renforcer et quels concurrents surveiller.",
-          "Pour un dirigeant ou un responsable marketing, c’est ce qui rend la visibilité IA mesurable, pilotable et plus utile au business. Une fois l’audit livré, la mesure se poursuit chaque semaine avec un jeu de prompts fixe : nous décrivons cette routine dans [suivre sa visibilité dans ChatGPT, Perplexity et Gemini](/blog/suivre-visibilite-chatgpt-ia).",
-          "Quand l’audit révèle qu’un concurrent est systématiquement cité à votre place, la cause se lit dans les sources : il est souvent mieux documenté par des tiers. Notre article [ChatGPT recommande votre concurrent : pourquoi et que faire](/blog/chatgpt-recommande-concurrent-pourquoi) détaille cette lecture.",
-        ],
-        bullets: [
-          "Actions à lancer en premier",
-          "Contenus à produire ou à reprendre",
-          "Sources à renforcer pour gagner des citations IA",
-        ],
-      },
-      {
-        title: "Scénario illustratif : un cabinet d’expertise comptable de 20 personnes",
-        paragraphs: [
-          "Le scénario suivant est illustratif : il montre une progression plausible sur huit semaines, pas un résultat garanti. Un cabinet d’expertise comptable de 20 personnes, bien placé sur Google dans sa ville, n’apparaît presque jamais quand un dirigeant demande à ChatGPT ou à Perplexity un cabinet pour sa création d’entreprise.",
-          "Semaines 1 et 2 : audit. Jeu de 25 questions, relevé sur quatre moteurs et trois jours, lecture des sources : deux annuaires professionnels et un comparatif reviennent dans la majorité des réponses, le site du cabinet n’est jamais cité, deux confrères le sont régulièrement.",
-          "Semaines 3 à 5 : actions issues du plan. Réécriture de trois pages de services en réponse directe, ajout du balisage Organization et FAQPage, mise à jour des deux annuaires, demande d’avis clients, publication d’une page par type de client.",
-          "Semaines 6 à 8 : second relevé avec le même jeu de questions. Le cabinet apparaît sur une partie des questions locales et de comparaison, son site est cité comme source sur plusieurs réponses, les deux confrères restent présents. Le suivi mensuel prend le relais, avec l’indicateur de départ fixé par l’audit.",
-        ],
-        bullets: [
-          "L’audit a désigné les sources à travailler avant tout changement sur le site",
-          "Le second relevé est comparable parce que le jeu de questions n’a pas bougé",
-          "Les gains viennent d’abord des questions locales et de comparaison",
+          "Un audit sérieux ne promet pas un agent autonome dès le premier jour. Au démarrage, l’agent prépare et un humain valide les actions sensibles : un envoi à un client, un devis, un paiement. L’autonomie s’élargit ensuite, tâche par tâche, une fois que vous êtes en confiance.",
+          "Il ne remplace pas non plus le chiffrage du projet. L’audit dit quelle tâche confier et pourquoi ; le budget dépend ensuite des outils à connecter, du volume et des règles de votre métier, et il est fixé sur devis, après l’étude du projet.",
+          "Enfin, il ne demande aucun accès à vos outils : on parle de la façon dont le travail se fait, pas de vos données.",
         ],
       },
       {
         title: "Ce qu’il faut retenir",
         paragraphs: [
-          "Un audit SEO / GEO est une mesure, un diagnostic et un plan d’action, dans cet ordre. Voici l’essentiel avant de lancer le vôtre.",
+          "Un audit IA est un inventaire, un chiffrage et une priorité, dans cet ordre. Voici l’essentiel avant de lancer le vôtre.",
         ],
         bullets: [
-          "Il mesure la présence de votre entreprise dans Google et dans les réponses des IA, à partir de questions clients réelles",
-          "Il explique les écarts par les sources citées et par l’état du site, puis classe les actions par impact",
-          "Un test de dix minutes donne un premier repère ; l’audit complet ajoute le volume, les concurrents et les causes",
-          "Le bon outil dépend du volume à suivre ; la Search Console et le Business Hub de ChatGPT couvrent le socle gratuit",
-          "Le tarif dépend du périmètre : questions, moteurs, villes, concurrents, profondeur technique",
-          "Le rapport doit permettre de refaire la mesure à l’identique ; [demandez un audit SEO / GEO](/contact) pour fixer votre point de départ",
+          "Il part de vos tâches réelles, pas de la technologie",
+          "Il livre un inventaire, un chiffrage en heures, une priorité et la liste de ce qu’il ne faut pas automatiser",
+          "Une bonne première tâche se répète, suit des règles claires et reste rattrapable en cas d’erreur",
+          "Au démarrage, l’agent prépare et vous validez les actions sensibles",
+          "Chez PulseoAI, l’audit est gratuit : un échange d’environ 30 minutes, sans engagement",
         ],
       },
     ],
@@ -2920,6 +2816,7 @@ const blogSectionPlan: Array<{
       "agent-ia-vs-chatbot-difference-pme",
       "combien-coute-agent-ia-pme",
       "premier-agent-ia-quelle-tache-confier",
+      "audit-seo-geo-visibilite-ia",
       "agent-ia-ou-embauche-pme",
     ],
   },
@@ -2984,7 +2881,6 @@ const blogSectionPlan: Array<{
       "comment-se-referencer-sur-perplexity",
       "geo-2026-pourquoi-votre-entreprise-ne-peut-plus-ignorer-les-moteurs-ia",
       "veille-concurrentielle-seo-ia-serp-locales",
-      "audit-seo-geo-visibilite-ia",
       "seo-ia-ecommerce-recommandation-marketplace",
       "schema-org-guide-complet-geo",
       "sources-citees-ia-site-ne-suffit-pas",

@@ -12,11 +12,11 @@ import "@/styles/article.css";
 export const metadata: Metadata = {
   title: "Balisage Schema.org : le guide complet",
   description:
-    "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
+    "Guide Schema.org : types de balisage (LocalBusiness, Organization, FAQPage), JSON-LD, outils de test, erreurs à éviter et exemples pour une entreprise.",
   openGraph: {
     title: "Balisage Schema.org : le guide complet",
     description:
-      "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
+      "Guide Schema.org : types de balisage (LocalBusiness, Organization, FAQPage), JSON-LD, outils de test, erreurs à éviter et exemples pour une entreprise.",
     url: "https://www.pulseoai.fr/blog/schema-org-guide-complet-geo",
     type: "article",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Balisage Schema.org : le guide complet" }],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Balisage Schema.org : le guide complet",
     description:
-      "Guide Schema.org pour le SEO et le GEO : types Hotel, Restaurant, LocalBusiness, Organization, JSON-LD, outils de test, erreurs et limites.",
+      "Guide Schema.org : types de balisage (LocalBusiness, Organization, FAQPage), JSON-LD, outils de test, erreurs à éviter et exemples pour une entreprise.",
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/blog/schema-org-guide-complet-geo" },
@@ -64,7 +64,7 @@ const blogPostingJsonLd = {
   },
   image: "https://www.pulseoai.fr/og-image.png",
   description:
-    "Guide Schema.org pour le GEO. Comprendre les données structurées qui aident Google, ChatGPT, Gemini et les moteurs IA à mieux interpréter votre entreprise.",
+    "Guide Schema.org : types de balisage (LocalBusiness, Organization, FAQPage), JSON-LD, outils de test, erreurs à éviter et exemples pour une entreprise.",
   ...(articleSchemaEnhancements?.about ? { about: articleSchemaEnhancements.about } : {}),
   ...(articleSchemaEnhancements?.mentions
     ? { mentions: articleSchemaEnhancements.mentions }

@@ -1538,18 +1538,22 @@ const agenceAgentsIa: ArticleWithTables = {
             "Quelles actions exigent une validation humaine au démarrage, et comment décide-t-on de l’élargir ?",
             "Que se passe-t-il quand le fournisseur de modèle change de version ou de tarif ?",
             "Pouvez-vous me montrer un agent en production chez un client, avec son relevé de résultats ?",
+            "Quel délai annoncez-vous pour le premier agent, et l’écrivez-vous dans le devis ?",
+            "Que se passe-t-il si l’indicateur ne progresse pas après le premier mois ?",
           ],
         },
         {
           title: "Les signaux d’alerte",
           paragraphs: [
-            "Quatre arguments doivent faire arrêter la discussion.",
+            "Six arguments doivent faire arrêter la discussion.",
           ],
           bullets: [
             "Une promesse d’autonomie totale dès le premier jour, sans validation humaine ni période de test.",
             "Un devis sans atelier de cadrage : l’agence ne connaît pas votre processus et vend le même lot à tout le monde.",
             "Aucune réponse écrite sur l’hébergement et la conservation des données.",
             "Un « agent » qui se révèle être un chatbot de site web ou une automatisation à règles fixes.",
+            "Une garantie chiffrée de résultat : personne ne contrôle entièrement une réponse générée par un modèle d’IA.",
+            "Un « partenariat officiel » avec un éditeur de modèle (OpenAI, Google, Anthropic) présenté comme une preuve de compétence : il ne dit rien de la qualité de l’agent livré chez vous.",
           ],
         },
       ],

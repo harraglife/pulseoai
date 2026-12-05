@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Les redirections de next.config.ts ne savent pas renvoyer un 410, d'ou ce middleware.
  * Le corps HTML reste lisible pour un visiteur qui arrive par un ancien lien.
  */
-const GONE = ["/offre", "/geo-hotellerie"];
+const GONE = ["/geo-hotellerie", "/blog/geo-hotels-guide-complet"];
 
 const PAGE_410 = `<!doctype html>
 <html lang="fr">
@@ -42,5 +42,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/offre", "/geo-hotellerie"],
+  matcher: ["/geo-hotellerie", "/blog/geo-hotels-guide-complet"],
 };

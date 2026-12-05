@@ -432,51 +432,9 @@ export const articleMetadataBySlug: Record<string, ArticleSchemaEnhancement> = {
   "audit-seo-geo-visibilite-ia": {
     about: {
       "@type": "Thing",
-      name: "Audit SEO GEO",
+      name: "Audit IA pour PME",
       description:
-        "Méthode pour auditer la visibilité d’une entreprise sur Google et dans les moteurs IA.",
-    },
-    mentions: buildMentions(["Google", "ChatGPT", "Gemini", "Perplexity"]),
-    howTo: {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "Comment auditer sa visibilité SEO et IA",
-      description:
-        "Méthode en 5 étapes pour évaluer votre visibilité sur Google et dans les moteurs IA comme ChatGPT, Gemini et Perplexity.",
-      totalTime: "PT45M",
-      inLanguage: "fr-FR",
-      step: [
-        {
-          "@type": "HowToStep",
-          position: 1,
-          name: "Analyser les positions Google actuelles",
-          text: "Utilisez Google Search Console pour identifier vos requêtes, positions moyennes et pages indexées.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 2,
-          name: "Tester les prompts IA pertinents",
-          text: "Posez à ChatGPT, Gemini et Perplexity les questions que vos clients posent. Notez si votre marque est citée.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 3,
-          name: "Vérifier le balisage technique",
-          text: "Contrôlez vos schemas JSON-LD, votre fichier llms.txt, votre robots.txt et vos meta descriptions.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 4,
-          name: "Analyser vos sources de citations",
-          text: "Identifiez les plateformes comme LinkedIn, Reddit, annuaires, médias et comparatifs où votre marque est mentionnée.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 5,
-          name: "Prioriser les actions correctives",
-          text: "Classez les opportunités par impact et effort. Commencez par les quick wins : meta descriptions, FAQ, maillage interne et contenu answer-first.",
-        },
-      ],
+        "Inventaire des tâches répétitives d’une PME pour choisir celles à confier à un agent IA.",
     },
   },
   "google-ai-overviews-entreprises-comprendre": {

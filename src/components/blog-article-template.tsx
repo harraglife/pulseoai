@@ -514,6 +514,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
 
 /** Carte d’action de fin d’article : agents IA vers le formulaire de /agents-ia, le reste vers /contact. */
 function articleCta(article: BlogArticle) {
+  if (article.finalCta) return article.finalCta;
   if (article.category === "Agents IA") {
     return {
       href: "/agents-ia#cadrer",
