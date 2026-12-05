@@ -5615,7 +5615,7 @@ const agentIaProspection: ArticleWithTables = {
           title: "Outil du marché ou agent IA sur mesure ?",
           paragraphs: [
             "Les grands éditeurs de CRM proposent désormais leurs propres agents : [l’agent de prospection de HubSpot](https://www.hubspot.fr/products/sales/ai-prospecting-agent) identifie des leads, personnalise des e-mails et automatise le suivi dans le CRM ; [celui de Salesforce](https://www.salesforce.com/fr/sales/prospecting/agent/) établit une liste hiérarchisée de comptes et de contacts.",
-            "Ces outils conviennent si vous utilisez déjà leur CRM et si votre cible est standard. Dès que la prospection dépend de données métier, d’un outil maison ou de règles particulières, [l’agent IA sur mesure](/blog/agent-ia-sur-mesure-pme) devient plus adapté, parce qu’il se branche sur ce que vous avez déjà.",
+            "Ces outils conviennent si vous utilisez déjà leur CRM et si votre cible est standard. Dès que la prospection dépend de données métier, d’un outil maison ou de règles particulières, [l’agent IA sur mesure](/blog/agent-ia-sur-mesure-pme) devient plus adapté, parce qu’il se branche sur ce que vous avez déjà. Les outils sur lesquels nos agents se branchent, CRM compris, sont détaillés sur notre page [agent IA et vos outils](/agents-ia/outils-connectes).",
           ],
         },
       ],

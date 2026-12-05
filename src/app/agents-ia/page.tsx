@@ -338,6 +338,9 @@ export default function AgentsIaPage() {
           </div>
 
           <div className="pa-inner">
+            <p className="pa-chiffrage-link">
+              <Link href="/agents-ia/outils-connectes">Voir comment chaque outil change votre journée</Link>
+            </p>
             <p className="pa-note">
               Un agent IA se connecte aux outils que votre entreprise utilise
               déjà, via leurs interfaces de connexion publiques. Les noms cités sont ceux

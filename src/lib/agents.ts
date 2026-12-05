@@ -444,7 +444,7 @@ export const AGENTS: Agent[] = [
         subsections: [
           {
             title: "Agenda",
-            text: "Il prépare le planning de la semaine, repère les conflits entre deux rendez-vous et rassemble, avant chaque réunion, les documents utiles. Il travaille dans votre agenda, Google Agenda ou Outlook, et avec vos outils comme Calendly, Notion ou Monday.com. Au démarrage, il vous propose les créneaux et les changements de rendez-vous ; une fois que vous êtes en confiance, il les cale et les déplace lui-même dans votre agenda.",
+            text: "Il prépare le planning de la semaine, repère les conflits entre deux rendez-vous et rassemble, avant chaque réunion, les documents utiles. Il travaille dans votre agenda, Google Agenda ou Outlook, et avec vos outils comme Calendly, Notion ou Monday.com. Au démarrage, il vous propose les créneaux et les changements de rendez-vous ; une fois que vous êtes en confiance, il les cale et les déplace lui-même dans votre agenda. Le détail des outils connectés est sur notre page [agent IA et vos outils](/agents-ia/outils-connectes).",
           },
           {
             title: "E-mails",
@@ -512,7 +512,7 @@ export const AGENTS: Agent[] = [
 export const OUTILS: { domaine: string; outils: string }[] = [
   { domaine: "Messagerie", outils: "Gmail, Outlook, Microsoft Teams, Slack, WhatsApp Business, Instagram et Messenger" },
   { domaine: "Agenda et documents", outils: "Google Agenda, Google Drive et Sheets, Excel et SharePoint, Notion, Calendly, Monday.com" },
-  { domaine: "CRM et vente", outils: "HubSpot, Salesforce, Pipedrive, Sellsy, Axonaut" },
+  { domaine: "CRM et vente", outils: "HubSpot, Salesforce, Pipedrive, Sellsy, Axonaut, Odoo" },
   { domaine: "Prospection et e-mailing", outils: "lemlist, Brevo" },
   { domaine: "Service client et téléphonie", outils: "Zendesk, Intercom, Aircall, Ringover" },
   { domaine: "Compta et paiement", outils: "Pennylane, Qonto, Stripe" },
