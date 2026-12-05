@@ -16,6 +16,10 @@ export type BlogArticle = BlogPostMeta & {
   metaDescription?: string;
   /** Headline du JSON-LD BlogPosting, quand il doit différer du H1. */
   schemaHeadline?: string;
+  /** Title sans « · PulseoAI », quand le suffixe ferait dépasser 60 caractères. */
+  titleWithoutBrand?: boolean;
+  /** Nombre de cartes « Articles liés » (3 par défaut). */
+  relatedLimit?: number;
   dateModified?: string;
   articleSection?: string;
   keywords?: string[];
@@ -3026,7 +3030,7 @@ export function buildBlogArticleMetadata(article: BlogArticle) {
   const metaDescription = article.metaDescription ?? article.description;
 
   return {
-    title: seoTitle,
+    title: article.titleWithoutBrand ? { absolute: seoTitle } : seoTitle,
     description: metaDescription,
     openGraph: {
       title: seoTitle,

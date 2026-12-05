@@ -19,6 +19,8 @@ export type Agent = {
   cardItems?: string[];
   /** Texte de la carte, à la place des lignes. */
   cardText?: string;
+  /** Lien vers un guide, en bas de la carte du hub. */
+  cardGuide?: { href: string; label: string };
   /** Sections H2 sous l'intro. */
   sections: { title: string; text: string }[];
   /** Phrase propre à l'agent, à la fin du bloc « Comment on démarre ». */
@@ -89,6 +91,10 @@ export const AGENTS: Agent[] = [
       "Qualifier les demandes entrantes avant votre première lecture",
       "Préparer le suivi de chaque prospect",
     ],
+    cardGuide: {
+      href: "/blog/agent-ia-prospection-commerciale-pme",
+      label: "Lire le guide : ce que fait un agent de prospection dans une PME",
+    },
     sections: [
       {
         title: "Ce que l’agent de prospection fait",
@@ -175,6 +181,7 @@ export const AGENTS: Agent[] = [
       "Décrocher à la place d’un standard, comprendre la demande, prendre un rendez-vous ou transférer vers la bonne personne.",
     cardText:
       "Il décroche à la place d’un standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne. Il annonce qu’il est une IA.",
+    cardGuide: { href: "/blog/agent-ia-telephonique-pme", label: "Lire le guide" },
     sections: [
       {
         title: "Ce que l’agent vocal fait au téléphone",

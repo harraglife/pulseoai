@@ -454,7 +454,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             </section>
           ) : null}
 
-          <RelatedPosts currentSlug={article.slug} explicitSlugs={article.relatedSlugs} />
+          <RelatedPosts currentSlug={article.slug} explicitSlugs={article.relatedSlugs} limit={article.relatedLimit} />
         </div>
 
         <section className="ba-form-section" id="formulaire">

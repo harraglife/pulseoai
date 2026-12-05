@@ -5,10 +5,11 @@ import { getRelatedBlogPosts } from "@/lib/blog-posts";
 type RelatedPostsProps = {
   currentSlug: string;
   explicitSlugs?: string[];
+  limit?: number;
 };
 
-export function RelatedPosts({ currentSlug, explicitSlugs = [] }: RelatedPostsProps) {
-  const posts = getRelatedBlogPosts(currentSlug, explicitSlugs, 3);
+export function RelatedPosts({ currentSlug, explicitSlugs = [], limit = 3 }: RelatedPostsProps) {
+  const posts = getRelatedBlogPosts(currentSlug, explicitSlugs, limit);
 
   if (!posts.length) {
     return null;
@@ -34,7 +35,7 @@ export function RelatedPosts({ currentSlug, explicitSlugs = [] }: RelatedPostsPr
         </Link>
       </div>
 
-      <div className="mt-6 grid gap-3.5 md:grid-cols-3">
+      <div className={`mt-6 grid gap-3.5 ${posts.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
         {posts.map((post) => (
           <Link
             key={post.slug}

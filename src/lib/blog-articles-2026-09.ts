@@ -4226,7 +4226,9 @@ const coutAgentIa: ArticleWithTables = {
     "agent-ia-sur-mesure-pme",
     "agence-agents-ia-comment-choisir-prestataire",
     "agent-ia-vs-chatbot-difference-pme",
+    "agent-ia-prospection-commerciale-pme",
   ],
+  relatedLimit: 4,
   faqTitle: "FAQ : le prix d’un agent IA",
   faqItems: [
     {
@@ -4354,7 +4356,7 @@ const coutAgentIa: ArticleWithTables = {
     {
       title: "Comment calculer le ROI d’un agent IA ?",
       paragraphs: [
-        "Le calcul tient en une formule : gain mensuel moins coût mensuel, divisé par le coût de mise en place, ce qui donne le nombre de mois avant d’avoir récupéré l’investissement. Le gain se compose du temps libéré, valorisé au coût horaire réel, et des revenus récupérés quand l’agent évite des demandes perdues.",
+        "Le calcul tient en une formule : gain mensuel moins coût mensuel, divisé par le coût de mise en place, ce qui donne le nombre de mois avant d’avoir récupéré l’investissement. Le gain se compose du temps libéré, valorisé au coût horaire réel, et des revenus récupérés quand l’agent évite des demandes perdues. Pour un agent de prospection, le temps à mesurer est celui de la recherche de contacts et de la saisie CRM : le [guide sur l’agent IA de prospection commerciale](/blog/agent-ia-prospection-commerciale-pme) détaille ce qu’il libère et ce qu’il laisse au commercial.",
         "La difficulté n’est pas la formule, c’est le point de départ. Avant de construire l’agent, comptez pendant deux semaines le temps passé sur la tâche et les demandes restées sans réponse. Sans cette mesure, impossible de savoir si l’agent a servi.",
       ],
       bullets: [
@@ -5474,12 +5476,16 @@ const consultantGeo: ArticleWithTables = {
 
 const agentIaProspection: ArticleWithTables = {
   slug: "agent-ia-prospection-commerciale-pme",
-  title: "Agent IA de prospection commerciale : ce qu’il fait pour une PME",
-  seoTitle: "Agent IA prospection commerciale : le guide PME 2026",
+  // Title, meta, H1, intro et réponse rapide : spec Semchat du 5 décembre 2026.
+  title: "Agent IA de prospection commerciale : comment trouver et qualifier vos clients",
+  seoTitle: "Agent IA prospection commerciale : trouver et qualifier",
+  titleWithoutBrand: true,
   description:
     "Ce qu’un agent IA de prospection automatise vraiment dans une PME : ciblage, scoring, messages, relances, CRM. Règles CNIL, coûts et erreurs.",
+  metaDescription:
+    "Comment un agent IA trouve et qualifie vos clients dans une PME : ciblage, scoring, messages, relances, CRM. Règles CNIL, coûts et erreurs.",
   date: "3 novembre 2026",
-  dateModified: "3 novembre 2026",
+  dateModified: "5 décembre 2026",
   readingTime: "11 min",
   category: "Agents IA",
   articleSection: "Agents IA",
@@ -5494,11 +5500,11 @@ const agentIaProspection: ArticleWithTables = {
     "IA pour prospecter",
   ],
   intro:
-    "Un agent IA de prospection commerciale lit vos sources, repère les bons prospects, rédige des messages adaptés et relance au bon moment, puis écrit tout dans votre CRM. Pour une PME sans équipe de SDR, c’est la promesse de retrouver du temps de vente. Cet article explique ce que cet agent fait réellement, ce qu’il doit laisser à l’humain, et comment le mettre en place sans casser votre réputation.",
+    "Pour une PME sans équipe de SDR, trouver des clients et qualifier ceux qui répondent vraiment prend du temps, et c’est souvent le premier travail qu’on repousse. Un agent IA de prospection prend en charge cette étape. À partir de votre cible écrite (secteur, taille, zone, fonction du contact) et des signaux qui déclenchent un contact (recrutement, ouverture, appel d’offres), il repère les comptes, les note selon vos règles, prépare le premier message, programme les relances et écrit tout dans votre CRM. Vous gardez la décision : la cible, le seuil de contact, la validation des messages au démarrage et l’appel.",
   quickAnswer: {
-    question: "Qu’est-ce qu’un agent IA de prospection commerciale ?",
+    question: "Comment un agent IA trouve et qualifie vos clients ?",
     answer:
-      "Un agent IA de prospection commerciale est un logiciel qui enchaîne seul les tâches répétitives d’un commercial : constituer une liste de prospects selon vos critères, les qualifier à partir de données publiques et de votre CRM, préparer des messages personnalisés, programmer les relances et mettre à jour les fiches. Il travaille à partir d’un modèle de langage et d’accès à vos outils. Le commercial garde la décision d’envoi, l’appel et le rendez-vous. Il convient aux PME qui ont une cible claire et une base de données propre.",
+      "Il applique une cible écrite à une base de comptes propre, classe les comptes selon des règles que vous fixez, prépare un premier message adapté au contexte, et saisit chaque échange dans le CRM. Commencez par un échantillon de 30 à 50 comptes, validez chaque message, puis élargissez.",
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
@@ -5546,7 +5552,7 @@ const agentIaProspection: ArticleWithTables = {
     {
       question: "Combien de temps faut-il pour mettre en place un agent IA de prospection ?",
       answer:
-        "Comptez quatre à huit semaines pour un premier périmètre : définition de la cible, nettoyage de la base, connexion au CRM, rédaction des règles, tests sur un échantillon, puis mise en production progressive. Le délai dépend surtout de l’état de vos données et de la clarté de votre cible.",
+        "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils, puis des réglages au fil des cas réels, couverts par l’abonnement mensuel. Ce mois sert à définir la cible, nettoyer la base, connecter le CRM, écrire les règles et tester sur un échantillon. Le délai dépend surtout de l’état de vos données et de la clarté de votre cible.",
     },
   ],
   sections: [
@@ -5568,7 +5574,7 @@ const agentIaProspection: ArticleWithTables = {
       ],
     },
     {
-      title: "Comment utiliser l’IA pour prospecter ?",
+      title: "Comment un agent IA trouve et qualifie vos clients ?",
       paragraphs: [
         "France Num, le service public de la transformation numérique des TPE-PME, décrit dans sa [fiche sur l’IA au service de la prospection](https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/comprendre-et-adopter-lia/lintelligence-artificielle-4) du 9 mars 2026 cinq usages observés chez des PME : qualifier les prospects, préparer la prise de contact, relancer, répondre via un chatbot et enrichir la base client.",
         "Dans la même fiche, un agent de préparation de rendez-vous et de messages personnalisés a apporté 10 % de productivité en plus aux commerciaux et 8 points de conversion supplémentaires. Ce sont des ordres de grandeur réalistes, loin des promesses de pipeline multiplié par dix.",
@@ -5665,12 +5671,12 @@ const agentIaProspection: ArticleWithTables = {
       ],
     },
     {
-      title: "Scénario illustratif : une PME industrielle de 25 personnes sur six semaines",
+      title: "Scénario illustratif : une PME industrielle sur six semaines",
       paragraphs: [
-        "Ce scénario est illustratif : il décrit un déroulé type, pas un client nommé. Un fabricant de mobilier professionnel de 25 personnes a deux commerciaux qui passent leurs matinées à chercher des contacts et à mettre à jour un CRM qu’ils n’aiment pas.",
-        "Semaine 1 : la cible est écrite, avec trois signaux qui déclenchent un contact : ouverture d’un établissement, recrutement d’un responsable achats, appel d’offres publié. La base de 1 800 contacts est nettoyée, 400 fiches sont archivées.",
-        "Semaines 2 et 3 : l’agent est connecté au CRM avec un compte dédié. Il surveille les signaux, qualifie les comptes et prépare un brouillon de premier message et deux relances par compte. Chaque message est validé à la main par un commercial.",
-        "Semaines 4 à 6 : l’envoi des relances simples est automatisé, le premier message reste validé. Résultat plausible : 120 comptes contactés, 14 réponses, 6 rendez-vous, et deux heures par jour rendues à chaque commercial. Rien de spectaculaire, mais un pipeline qui se remplit sans heures supplémentaires.",
+        "Ce scénario est illustratif : il décrit un déroulé type, pas un client nommé, et ne donne volontairement aucun résultat chiffré. Les chiffres qui y figurent sont ceux de notre méthode. Un fabricant de mobilier professionnel a des commerciaux qui passent leurs matinées à chercher des contacts et à mettre à jour un CRM qu’ils n’aiment pas. Comme pour tout agent, comptez environ un mois entre le premier échange et un agent qui tourne dans ses outils.",
+        "Semaine 1 : la cible est écrite, avec les signaux qui déclenchent un contact : ouverture d’un établissement, recrutement d’un responsable achats, appel d’offres publié. La base de contacts est nettoyée, les fiches inutiles sont archivées, et un premier échantillon de 30 à 50 comptes est retenu pour le test.",
+        "Semaines 2 et 3 : l’agent est connecté au CRM avec un compte dédié. Il surveille les signaux, qualifie les comptes de l’échantillon et prépare un brouillon de premier message et deux relances par compte, programmées par défaut à J+3 et J+10, des délais qui se règlent avec vous. Chaque message de l’échantillon est validé à la main par un commercial.",
+        "Semaines 4 à 6 : une fois le ton validé sur l’échantillon, l’agent passe au reste de la base. L’envoi des relances simples est automatisé, le premier message reste validé. Les commerciaux passent moins de temps à chercher des contacts et davantage à appeler ceux qui ont répondu. Rien de spectaculaire, mais un pipeline qui se remplit sans heures supplémentaires.",
       ],
     },
     {

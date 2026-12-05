@@ -273,9 +273,9 @@ export default function AgentsIaPage() {
                   </ul>
                 )}
                 {agent.cardText && <p className="pa-fam-text">{agent.cardText}</p>}
-                {agent.slug === "agent-vocal" && (
+                {agent.cardGuide && (
                   <p className="pa-fam-link">
-                    <Link href="/blog/agent-ia-telephonique-pme">Lire le guide</Link>
+                    <Link href={agent.cardGuide.href}>{agent.cardGuide.label}</Link>
                   </p>
                 )}
               </article>
