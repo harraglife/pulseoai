@@ -141,7 +141,7 @@ export const blogPosts: BlogPostMeta[] = [
     title: "Comment être référencé sur Perplexity ?",
     seoTitle: "Être référencé sur Perplexity : 6 leviers concrets",
     description:
-      "Découvrez comment se référencer sur Perplexity : sources citées, contenus answer-first, autorité, données structurées, mentions de marque et suivi des requêtes IA.",
+      "Comment être référencé sur Perplexity : contenus qui répondent aux questions, sources fiables, données structurées et suivi des requêtes, étape par étape.",
     date: "13 mai 2026",
     readingTime: "8 min",
     category: "SEO IA",
@@ -1729,8 +1729,6 @@ const newArticles: Record<string, BlogArticle> = {
     seoTitle: "Être référencé sur Perplexity : 6 leviers concrets",
     titleWithoutBrand: true,
     description:
-      "Découvrez comment se référencer sur Perplexity : sources citées, contenus answer-first, autorité, données structurées, mentions de marque et suivi des requêtes IA.",
-    metaDescription:
       "Comment être référencé sur Perplexity : contenus qui répondent aux questions, sources fiables, données structurées et suivi des requêtes, étape par étape.",
     date: "13 mai 2026",
     dateModified: "5 décembre 2026",
@@ -1756,7 +1754,7 @@ const newArticles: Record<string, BlogArticle> = {
       { label: "Référencement ChatGPT", href: "/blog/referencement-chatgpt-apparaitre-ia" },
       { label: "Comment se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
       { label: "Sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
-      { label: "Schema.org pour le GEO", href: "/blog/schema-org-guide-complet-geo" },
+      { label: "Schema.org pour les moteurs IA", href: "/blog/schema-org-guide-complet-geo" },
       { label: "Guide llms.txt", href: "/blog/llms-txt-guide-pratique" },
       { label: "Référencement Gemini", href: "/blog/comment-se-referencer-sur-gemini" },
     ],
@@ -1804,7 +1802,7 @@ const newArticles: Record<string, BlogArticle> = {
           {
             title: "1. Créer des contenus qui répondent directement aux questions",
             paragraphs: [
-              "Les pages qui répondent clairement aux questions des prospects ont plus de chances d’être citées. Un contenu answer-first réduit l’effort d’interprétation du moteur.",
+              "Les pages qui répondent clairement aux questions des prospects ont plus de chances d’être citées. Un contenu qui répond dès la première phrase réduit l’effort d’interprétation du moteur.",
             ],
           },
           {
@@ -1870,7 +1868,7 @@ const newArticles: Record<string, BlogArticle> = {
       {
         question: "Comment se référencer sur Perplexity ?",
         answer:
-          "Il faut travailler des contenus answer-first, des titres clairs, des sources externes cohérentes, des données structurées utiles et un suivi régulier des requêtes où vos clients cherchent une solution.",
+          "Il faut travailler des contenus qui répondent directement aux questions, des titres clairs, des sources externes cohérentes, des données structurées utiles et un suivi régulier des requêtes où vos clients cherchent une solution.",
       },
       {
         question: "Quelle différence entre Google et Perplexity ?",
