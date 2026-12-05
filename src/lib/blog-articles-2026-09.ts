@@ -4186,7 +4186,7 @@ const coutAgentIa: ArticleWithTables = {
   description:
     "Quatre postes de coût, prix réel des appels au modèle, no-code ou sur mesure, aides publiques et méthode simple de calcul du ROI d’un agent IA.",
   date: "22 octobre 2026",
-  dateModified: "22 octobre 2026",
+  dateModified: "5 décembre 2026",
   readingTime: "12 min",
   category: "Agents IA",
   articleSection: "Agents IA",
@@ -4201,11 +4201,11 @@ const coutAgentIa: ArticleWithTables = {
     "prix token IA",
   ],
   intro:
-    "Les devis d’agents IA vont de quelques dizaines d’euros par mois à plusieurs dizaines de milliers d’euros, et un dirigeant de PME ne sait pas ce qui justifie l’écart. La réponse tient dans la structure du coût, pas dans la technologie. Cet article décompose les quatre postes, donne les prix publics vérifiés et propose une méthode de calcul du retour sur investissement.",
+    "Le prix d’un agent IA sur mesure se fixe sur devis, après l’étude de votre projet, et un dirigeant de PME veut comprendre ce qui le compose. La réponse tient dans la structure du coût, pas dans la technologie. Cet article décompose les quatre postes, donne les prix publics vérifiés et propose une méthode de calcul du retour sur investissement.",
   quickAnswer: {
     question: "Combien coûte un agent IA pour une PME ?",
     answer:
-      "Le coût d’un agent IA pour une PME se compose de quatre postes : le cadrage du processus, la construction de l’agent, les appels au modèle de langage facturés à l’usage, puis l’hébergement et la maintenance. Un agent simple monté sur une plateforme no-code coûte quelques dizaines d’euros par mois. Un agent sur mesure connecté au CRM se chiffre sur devis selon les outils à relier et la sensibilité des actions. Les appels au modèle restent en général le plus petit poste.",
+      "Le coût d’un agent IA pour une PME se compose de quatre postes : le cadrage du processus, la construction de l’agent, les appels au modèle de langage facturés à l’usage, puis l’hébergement et la maintenance. Un agent sur mesure se chiffre sur devis, après l’étude du projet, selon les outils à relier et la sensibilité des actions. Les appels au modèle restent en général le plus petit poste.",
   },
   contextualLinks: [
     { label: "nos agents IA pour PME", href: "/agents-ia" },
@@ -4324,9 +4324,9 @@ const coutAgentIa: ArticleWithTables = {
       title: "Agent no-code, SaaS métier ou sur mesure : quel budget pour quel niveau ?",
       paragraphs: [
         "Trois façons d’obtenir un agent coexistent, et elles ne s’adressent pas aux mêmes besoins. La bonne question n’est pas « laquelle est la moins chère ? » mais « laquelle couvre mon processus sans le simplifier à l’excès ? ».",
-        "La plateforme no-code convient à un processus linéaire avec peu d’exceptions. La [page de tarifs de n8n](https://n8n.io/pricing/), par exemple, affiche un plan Starter à 20 € par mois en facturation annuelle pour 2 500 exécutions de workflows, et un plan Pro à 50 € par mois pour 10 000 exécutions. Le coût du modèle s’ajoute, et surtout le temps de la personne qui construit et entretient le workflow.",
+        "La plateforme no-code convient à un processus linéaire avec peu d’exceptions. À l’abonnement de la plateforme s’ajoutent le coût du modèle et surtout le temps de la personne qui construit et entretient le workflow.",
         "Le SaaS métier, comme un standard téléphonique IA ou un assistant de prise de rendez-vous, se paie par abonnement et se déploie vite. Il couvre un cas précis et ne s’adapte pas à vos particularités. Nous avons détaillé ce format pour l’[agent IA téléphonique](/blog/agent-ia-telephonique-pme).",
-        "L’agent sur mesure se construit autour de votre processus et de vos outils. Il se chiffre sur devis selon les quatre postes, et c’est lui qui justifie une vraie réflexion sur le retour attendu. Pour savoir quoi demander à un prestataire, lisez [comment choisir une agence agents IA](/blog/agence-agents-ia-comment-choisir-prestataire).",
+        "L’agent sur mesure se construit autour de votre processus et de vos outils. Il se chiffre sur devis, après l’étude du projet, selon les quatre postes, et c’est lui qui justifie une vraie réflexion sur le retour attendu. Pour savoir quoi demander à un prestataire, lisez [comment choisir une agence agents IA](/blog/agence-agents-ia-comment-choisir-prestataire).",
       ],
       table: {
         caption: "Trois niveaux d’agent IA et ce que chacun implique pour une PME",

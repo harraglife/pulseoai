@@ -149,8 +149,7 @@ export function Questionnaire() {
   const [answers, setAnswers] = useState<Answers>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const source = useRef("autre");
-  const started = useRef(false);
+  const source = useRef("direct");
   const formOpened = useRef(false);
   const touched = useRef(false);
   const headingRef = useRef<HTMLElement | null>(null);
@@ -160,9 +159,12 @@ export function Questionnaire() {
   const done = step >= TOTAL;
   const question = QUESTIONS[Math.min(step, TOTAL - 1)];
 
+  // Premier affichage du questionnaire : provenance lue dans ?src (« direct » sans paramètre).
   useEffect(() => {
-    const src = new URLSearchParams(window.location.search).get("src") ?? "";
-    source.current = SOURCES.includes(src) ? src : "autre";
+    const src = new URLSearchParams(window.location.search).get("src");
+    source.current = !src ? "direct" : SOURCES.includes(src) ? src : "autre";
+    track("simulateur_debut", { source: source.current });
+    track("simulateur_etape", { numero: 1 });
   }, []);
 
   // Après une action du visiteur, le focus va sur la nouvelle question ou le résultat.
@@ -179,11 +181,6 @@ export function Questionnaire() {
   }, [step]);
 
   function choose(id: keyof Answers, value: string) {
-    if (!started.current) {
-      started.current = true;
-      track("simulateur_debut", { source: source.current });
-      track("simulateur_etape", { numero: 1 });
-    }
     setAnswers((prev) => ({ ...prev, [id]: value }));
   }
 
@@ -224,6 +221,7 @@ export function Questionnaire() {
       `Données sensibles : ${labelOf("donnees", answers.donnees)?.label ?? "Non renseigné"}`,
       `Temps passé par semaine : ${labelOf("heures", answers.heures)?.label ?? "Non renseigné"}`,
       `Nombre de salariés : ${taille}`,
+      `Provenance : ${source.current}`,
     ].join("\n");
     const libre = val("message");
     const data = {
