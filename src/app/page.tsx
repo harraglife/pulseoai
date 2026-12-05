@@ -167,12 +167,24 @@ export default function Home() {
             </Link>
           </div>
 
+          <ul className="th-chips" aria-label="Nos engagements">
+            <li className="th-chip th-chip-strong">Plus de 40 entreprises accompagnées sur l’IA</li>
+            <li className="th-chip">Réponse sous 48 h maximum</li>
+            <li className="th-chip">Audit IA gratuit et sans engagement</li>
+            <li className="th-chip">Devis avant tout lancement</li>
+            <li className="th-chip">Agent testé avant sa mise en service</li>
+            <li className="th-chip">En place en un mois environ</li>
+            <li className="th-chip">Accès retirables à tout moment</li>
+            <li className="th-chip">Données en France, en Suisse ou dans l’UE selon le projet</li>
+          </ul>
+
           <p className="th-brief">
             <strong>En bref.</strong> PulseoAI est une agence IA basée à Saint-Herblain, dans la métropole
             nantaise. Nous concevons des agents IA sur mesure pour les PME : chaque agent prend en charge une
             tâche répétitive précise, comme relancer des devis, trier des e-mails ou répondre aux clients,
             directement dans vos outils. Au démarrage, vous validez ce qu’il prépare ; une fois en confiance, il
-            agit seul. Comptez environ un mois entre le premier échange et un agent qui tourne.
+            agit seul. Comptez environ un mois entre le premier échange et un agent qui tourne. Nous avons déjà
+            accompagné plus de 40 entreprises sur l’IA.
           </p>
         </div>
       </section>
@@ -527,6 +539,10 @@ export default function Home() {
             </p>
             <p className="tt-link">
               <Link href="/a-propos">Découvrir l’équipe de PulseoAI</Link>
+              {" · "}
+              <a href="https://www.linkedin.com/in/sofiane-aiche-0ab833277/" target="_blank" rel="noopener noreferrer">
+                Profil LinkedIn de Sofiane Aiche
+              </a>
             </p>
           </div>
         </div>
