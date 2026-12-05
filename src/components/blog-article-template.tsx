@@ -225,7 +225,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           name: item.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: item.answer,
+            text: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
           },
         })),
       }
@@ -323,7 +323,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                 key={paragraph}
                 className={`text-[16px] font-medium leading-7 text-navy/86 sm:text-[18px] sm:leading-8${i > 0 ? " mt-3" : ""}`}
               >
-                {paragraph}
+                {renderInline(paragraph)}
               </p>
             ))}
           </div>
@@ -447,7 +447,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                       <span className="text-cyan transition-transform group-open:rotate-45">+</span>
                     </summary>
                     <p className="mt-4 max-w-[78ch] text-[15px] leading-7 text-navy/68">
-                      {item.answer}
+                      {renderInline(item.answer)}
                     </p>
                   </details>
                 ))}

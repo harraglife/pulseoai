@@ -4215,6 +4215,7 @@ const coutAgentIa: ArticleWithTables = {
     { label: "l’agent IA sur mesure", href: "/blog/agent-ia-sur-mesure-pme" },
     { label: "choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
     { label: "agent IA ou chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
+    { label: "agent IA ou embauche : comment décider", href: "/blog/agent-ia-ou-embauche-pme" },
   ],
   bodyCta: {
     intro: "Vous voulez un chiffrage honnête pour votre premier agent ?",
@@ -8012,6 +8013,7 @@ const agentIaRecrutement: ArticleWithTables = {
     { label: "la différence entre agent IA et chatbot", href: "/blog/agent-ia-vs-chatbot-difference-pme" },
     { label: "le coût d’un agent IA", href: "/blog/combien-coute-agent-ia-pme" },
     { label: "comment choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
+    { label: "agent IA ou embauche", href: "/blog/agent-ia-ou-embauche-pme" },
   ],
   bodyCta: {
     intro: "Vous recrutez sans service RH et les candidatures s’empilent ?",
@@ -8134,6 +8136,9 @@ const agentIaRecrutement: ArticleWithTables = {
           ["Intégration", "Liste des documents, accès, planning, relances", "Accueille et accompagne", "Données du salarié limitées au nécessaire"],
         ],
       },
+      closing: [
+        "Si vous hésitez entre recruter et confier une partie de ce travail à un agent, notre page [agent IA ou embauche](/blog/agent-ia-ou-embauche-pme) donne les critères pour décider, tâche par tâche.",
+      ],
     },
     {
       title: "Quelles règles s’appliquent à un agent IA de recrutement en 2026 ?",
@@ -8565,6 +8570,143 @@ const premierAgentIa: ArticleWithTables = {
   ],
 };
 
+const agentIaOuEmbauche: ArticleWithTables = {
+  // Page de décision : brief Semchat du 5 décembre 2026. Aucun chiffre ni montant.
+  slug: "agent-ia-ou-embauche-pme",
+  title: "Agent IA ou embauche : quand automatiser, quand recruter",
+  seoTitle: "Agent IA ou embauche : comment décider pour votre PME",
+  titleWithoutBrand: true,
+  description:
+    "Recruter ou automatiser ? Les tâches où l’humain reste préférable, celles où un agent IA aide, et les critères pour décider dans votre PME.",
+  date: "5 décembre 2026",
+  dateModified: "5 décembre 2026",
+  readingTime: "7 min",
+  category: "Agents IA",
+  articleSection: "Agents IA",
+  keywords: [
+    "agent IA ou embauche",
+    "agent IA ou salarié",
+    "recruter ou automatiser",
+    "automatiser ou embaucher",
+    "agent IA PME",
+  ],
+  intro:
+    "Un agent IA n’est pas une personne qui décide : il exécute des tâches répétitives à partir de règles écrites. Une embauche reste préférable quand la tâche demande du jugement, de la relation ou une présence. Cette page donne les critères pour trancher tâche par tâche, avant de parler de budget.\n\nSi vous hésitez aussi entre [agent IA ou chatbot](/blog/agent-ia-vs-chatbot-difference-pme), nous l’expliquons dans un article dédié.",
+  relatedSlugs: ["combien-coute-agent-ia-pme", "agent-ia-recrutement-pme-trier-candidatures", "premier-agent-ia-quelle-tache-confier"],
+  faqTitle: "Questions fréquentes",
+  faqItems: [
+    {
+      question: "Un agent IA peut-il remplacer un salarié ?",
+      answer:
+        "Non pour la décision : il exécute des tâches répétitives selon des règles écrites. Les relations, les arbitrages et les responsabilités restent humains.",
+    },
+    {
+      question: "Quelle tâche confier en premier ?",
+      answer:
+        "Une tâche répétitive, à règle claire, peu risquée si elle se trompe, dans un outil déjà utilisé. Notre comparatif [par quelle tâche commencer](/blog/premier-agent-ia-quelle-tache-confier) vous aide à choisir.",
+    },
+    {
+      question: "Faut-il recruter avant d’automatiser ?",
+      answer: "Pas forcément : on décide tâche par tâche, pas poste par poste.",
+    },
+    {
+      question: "Peut-on confier le tri des candidatures à un agent ?",
+      answer:
+        "L’agent peut préparer le tri ; la décision de retenir ou d’écarter un candidat reste humaine. Notre guide de l’[agent IA de recrutement](/blog/agent-ia-recrutement-pme-trier-candidatures) détaille ce partage.",
+    },
+    {
+      question: "Comment comparer le prix d’un agent à celui d’un salarié ?",
+      answer:
+        "Sur la même tâche : d’un côté le coût employeur du poste, que le simulateur de l’Urssaf calcule à partir d’un salaire, de l’autre le budget de l’agent, détaillé dans notre article sur [le budget d’un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
+    },
+  ],
+  sections: [
+    {
+      title: "Ce qu’un agent IA fait mieux qu’un salarié, et ce qu’il ne fait pas",
+      paragraphs: ["Les deux ne font pas le même travail. Le tableau compare leurs points forts, critère par critère."],
+      table: {
+        caption: "Agent IA ou salarié : qui fait quoi le mieux",
+        headers: ["Critère", "Agent IA", "Salarié"],
+        rows: [
+          ["Disponibilité sur les demandes entrantes", "Traite les demandes à toute heure, dès leur arrivée", "Traite les demandes pendant ses heures de travail"],
+          ["Régularité d’une règle appliquée", "Applique la même règle à chaque cas, sans variation", "Peut varier selon la charge et la fatigue"],
+          ["Montée en compétence sur la culture de l’entreprise", "Suit les règles qu’on lui a écrites, sans les dépasser", "Apprend les usages, les clients et les non-dits de l’entreprise"],
+          ["Jugement sur une exception", "Remonte le cas imprévu à une personne", "Tranche un cas que personne n’avait prévu"],
+          ["Négociation et relation", "Prépare un échange factuel", "Négocie, rassure et entretient la relation"],
+          ["Responsabilité d’une décision", "N’engage pas l’entreprise à sa place", "Porte la décision et en répond"],
+        ],
+      },
+    },
+    {
+      title: "Les quatre questions pour décider, tâche par tâche",
+      paragraphs: ["Pour chaque tâche, posez ces quatre questions."],
+      bullets: [
+        "La tâche revient-elle souvent, avec une règle que l’on peut écrire ?",
+        "Une erreur est-elle coûteuse ou difficile à corriger ?",
+        "La tâche demande-t-elle du jugement, de la relation ou une présence physique ?",
+        "Les outils où elle se passe (e-mail, CRM, agenda, devis) sont-ils accessibles ?",
+      ],
+      closing: [
+        "Règle de lecture : si la tâche revient avec une règle écrite et se passe dans des outils accessibles, sans demander de jugement ni de relation, confiez-la à un agent. Si elle demande du jugement, de la relation ou une présence, gardez-la à une personne. Entre les deux, l’agent prépare et la personne valide.",
+      ],
+    },
+    {
+      title: "Quand l’humain reste préférable",
+      paragraphs: ["Certaines tâches restent humaines, quel que soit l’outil."],
+      bullets: [
+        "Négocier un prix ou conclure une vente.",
+        "Décider d’un recrutement : retenir ou écarter un candidat. Le tri automatisé de CV est classé à haut risque par l’AI Act ; notre guide de l’[agent IA de recrutement](/blog/agent-ia-recrutement-pme-trier-candidatures) détaille ce partage.",
+        "Gérer un client mécontent, un litige ou une situation sensible.",
+        "Manager une équipe et arbitrer les priorités.",
+        "Traiter une situation sans règle écrite.",
+        "Être présent : chantier, accueil sur place.",
+      ],
+    },
+    {
+      title: "Quand un agent IA aide",
+      paragraphs: ["Un agent prend le relais sur les tâches répétitives, qui se passent dans vos outils."],
+      bullets: [
+        "[Relancer les devis en attente](/blog/agent-ia-artisan-devis-relances).",
+        "[Trier et répondre aux e-mails](/blog/agent-ia-outlook-gestion-emails-pme) courants.",
+        "Recevoir les demandes entrantes et [qualifier les prospects](/blog/agent-ia-prospection-commerciale-pme).",
+        "[Répondre aux questions fréquentes](/blog/agent-ia-service-client-pme) de vos clients.",
+        "Saisir des informations entre deux outils, préparer des comptes rendus, suivre des dossiers et prendre des rendez-vous.",
+      ],
+    },
+    {
+      title: "Le cas le plus fréquent : l’agent prépare, la personne valide",
+      paragraphs: [
+        "La réponse n’est souvent ni l’un ni l’autre, mais les deux. Par exemple, un agent prépare un devis à partir d’une demande, puis un collaborateur le relit et l’envoie.",
+        "Cette validation peut être progressive : au démarrage, la personne relit tout ; à mesure que la fiabilité de l’agent est vérifiée, elle lui laisse les envois les plus simples.",
+      ],
+    },
+    {
+      title: "Ce que coûte chaque option",
+      paragraphs: [
+        "Le coût d’un poste ne se limite pas au salaire brut : il comprend les cotisations patronales, le temps de recrutement et d’intégration, et l’encadrement. Le [simulateur de l’Urssaf](https://mon-entreprise.urssaf.fr/simulateurs/salaire-brut-net) calcule le coût employeur à partir d’un salaire.",
+        "Le coût d’un agent dépend du processus à automatiser : nous le détaillons dans notre article sur [le budget d’un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
+        "La bonne méthode compare les deux sur la même tâche : le temps que la personne y passe, face à ce que coûte l’agent pour la prendre en charge. Comparer le prix d’un agent au salaire complet d’un poste fausse la décision, car un poste couvre bien plus qu’une tâche.",
+      ],
+    },
+    {
+      title: "Comment trancher en une semaine",
+      paragraphs: ["Une méthode simple, à suivre dans cet ordre."],
+      bullets: [
+        "Listez les tâches du poste ou du processus en question.",
+        "Passez chaque tâche au crible des quatre questions.",
+        "Gardez à une personne les tâches marquées « jugement » ou « relation ».",
+        "Testez une seule tâche avec un agent, et mesurez le temps passé avant et après.",
+      ],
+    },
+    {
+      title: "Vous hésitez sur une tâche précise ?",
+      paragraphs: [
+        "Vous avez une tâche en tête ? Décrivez-la en quelques lignes : on vous dit si elle relève d’un agent, d’une personne, ou des deux. [Parler de mon projet](/contact), ou découvrir [nos agents IA pour PME](/agents-ia).",
+      ],
+    },
+  ],
+};
+
 export const septemberArticles: Record<string, BlogArticle> = {
   [suivreVisibilite.slug]: suivreVisibilite,
   [agentIaSurMesure.slug]: agentIaSurMesure,
@@ -8600,9 +8742,19 @@ export const septemberArticles: Record<string, BlogArticle> = {
   [agentIaRecrutement.slug]: agentIaRecrutement,
   [agentIaWhatsapp.slug]: agentIaWhatsapp,
   [premierAgentIa.slug]: premierAgentIa,
+  [agentIaOuEmbauche.slug]: agentIaOuEmbauche,
 };
 
 export const septemberPosts: BlogPostMeta[] = [
+  {
+    slug: agentIaOuEmbauche.slug,
+    title: agentIaOuEmbauche.title,
+    seoTitle: agentIaOuEmbauche.seoTitle,
+    description: agentIaOuEmbauche.description,
+    date: agentIaOuEmbauche.date,
+    readingTime: agentIaOuEmbauche.readingTime,
+    category: agentIaOuEmbauche.category,
+  },
   {
     slug: premierAgentIa.slug,
     title: premierAgentIa.title,

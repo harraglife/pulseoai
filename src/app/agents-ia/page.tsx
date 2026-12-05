@@ -282,6 +282,13 @@ export default function AgentsIaPage() {
             ))}
           </div>
 
+          <div className="pa-inner">
+            <p className="pa-note">
+              Vous hésitez entre un agent et un recrutement ?{" "}
+              <Link href="/blog/agent-ia-ou-embauche-pme">agent IA ou embauche : comment décider</Link>.
+            </p>
+          </div>
+
           {/* guides pour choisir, par secteur et sur la conformité */}
           <div className="pa-fams pa-fams-guides">
             {GUIDE_BLOCKS.map((bloc) => (

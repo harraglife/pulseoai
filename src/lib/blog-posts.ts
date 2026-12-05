@@ -2919,6 +2919,7 @@ const blogSectionPlan: Array<{
       "agent-ia-vs-chatbot-difference-pme",
       "combien-coute-agent-ia-pme",
       "premier-agent-ia-quelle-tache-confier",
+      "agent-ia-ou-embauche-pme",
     ],
   },
   {
