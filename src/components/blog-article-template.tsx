@@ -182,7 +182,8 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
     ...(articleSchemaEnhancements?.mentions ? { mentions: articleSchemaEnhancements.mentions } : {}),
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".quick-answer"],
+      // La réponse rapide n’est déclarée que si l’article en a une, sinon le sélecteur ne trouve rien.
+      cssSelector: article.quickAnswer ? ["h1", ".quick-answer"] : ["h1"],
     },
     mainEntityOfPage: {
       "@type": "WebPage",
