@@ -35,6 +35,8 @@ export type Agent = {
   /** Phrase propre à l'agent, à la fin du bloc « Comment on démarre ». */
   start: string;
   faq: { q: string; a: string }[];
+  /** Phrase au-dessus du bouton « Parler de mon projet », quand le brief en donne une. */
+  cta?: string;
   neighbours: string[];
   guides: { href: string; label: string }[];
 };
@@ -421,13 +423,15 @@ export const AGENTS: Agent[] = [
   },
   {
     slug: "assistant-dirigeant",
+    firstTaskLink: true,
     name: "Assistant IA du dirigeant",
-    title: "Assistant IA du dirigeant · PulseoAI",
+    // Page réécrite : brief Semchat du 5 décembre 2026 (même URL, aucune autre page sur ce sujet).
+    title: "Assistant IA du dirigeant : agenda, e-mails, comptes rendus",
     description:
-      "Un assistant IA qui gère votre agenda et vos e-mails, prépare vos comptes rendus et votre rapport de situation, et suit vos dossiers.",
-    h1: "Assistant IA du dirigeant",
+      "Un assistant IA qui prépare votre agenda et vos e-mails, rédige vos comptes rendus et suit vos dossiers. Vous validez ce qui engage votre entreprise.",
+    h1: "Assistant IA du dirigeant : ce qu’il fait pour vous libérer du temps",
     intro:
-      "Construire un rapport de situation à partir de plusieurs outils, suivre votre marché et vos concurrents sans y passer vos soirées.",
+      "Agence IA Nantes sur mesure, spécialisée pour les PME. Un assistant IA prend en charge votre agenda, vos e-mails, vos comptes rendus et le suivi de vos dossiers. Les décisions et les engagements restent les vôtres.",
     cardItems: [
       "Construire un rapport de situation à partir de plusieurs outils",
       "Suivre votre marché et vos concurrents sans y passer vos soirées",
@@ -437,18 +441,45 @@ export const AGENTS: Agent[] = [
       {
         title: "Ce que l’assistant prend en charge",
         text: "L’agenda, le tri des e-mails, la préparation des comptes rendus, le suivi des sujets ouverts, la veille sur votre marché et vos concurrents : ce sont les tâches qui morcellent la journée d’un dirigeant. L’assistant les prend en charge à partir des accès que vous lui donnez. Construit sur mesure, il reprend aussi les autres tâches que vous voulez déléguer.",
+        subsections: [
+          {
+            title: "Agenda",
+            text: "Il prépare le planning de la semaine, repère les conflits entre deux rendez-vous et rassemble, avant chaque réunion, les documents utiles. Il travaille dans votre agenda, Google Agenda ou Outlook, et avec vos outils comme Calendly, Notion ou Monday.com. Au démarrage, il vous propose les créneaux et les changements de rendez-vous ; une fois que vous êtes en confiance, il les cale et les déplace lui-même dans votre agenda.",
+          },
+          {
+            title: "E-mails",
+            text: "Il trie vos messages, résume ceux qui demandent une décision et prépare les réponses. Le détail du travail dans la boîte mail est sur la page de [l’agent IA e-mails](/agents-ia/agent-emails).",
+          },
+          {
+            title: "Comptes rendus",
+            text: "À partir de vos notes de réunion, il rédige le compte rendu et vous le soumet avant de l’envoyer.",
+          },
+          {
+            title: "Suivi des dossiers",
+            text: "Il tient la liste des sujets ouverts, signale ceux qui attendent encore une réponse et prépare la relance. Pour les dossiers administratifs, voir [l’agent IA administratif](/agents-ia/agent-administratif).",
+          },
+        ],
       },
       {
-        title: "Une journée type",
-        text: "Le matin, l’assistant prépare la liste des e-mails à traiter et des relances dues. Pendant la journée, il range les demandes et prépare les comptes rendus. C’est un exemple : l’assistant est conçu sur mesure, et chaque dirigeant le règle selon ses habitudes et ses préférences.",
+        title: "Une journée type, heure par heure",
+        text: "Voici une journée au démarrage, quand vous validez encore ce qu’il prépare. C’est un exemple : l’assistant est conçu sur mesure, et chaque dirigeant le règle selon ses habitudes et ses préférences.",
+        bullets: [
+          "7 h 30 : le rapport de situation arrive, avec l’agenda du jour, les e-mails classés (urgent, à répondre, pour information) et les relances dues.",
+          "8 h : les réponses aux demandes simples sont prêtes. Vous les relisez et les validez.",
+          "De 9 h à 12 h : pendant vos rendez-vous, l’assistant range les demandes qui arrivent.",
+          "12 h 30 : un client relance pour un devis resté sans réponse. L’assistant vous le signale et ne répond pas seul, puisque la réponse engage l’entreprise.",
+          "16 h 30 : les comptes rendus de l’après-midi sont prêts à valider, puis envoyés à l’équipe.",
+          "17 h 30 : point sur les sujets restés ouverts.",
+          "18 h : le résumé de la veille sur votre marché et vos concurrents arrive, et l’agenda de demain est prêt.",
+        ],
       },
       {
         title: "Ce qu’il fait seul, et à partir de quand",
-        text: "Au démarrage, il ne répond pas en votre nom aux messages engageants et ne valide aucun paiement sans votre accord. Une fois que vous êtes en confiance, vous choisissez ce qu’il peut faire seul.",
+        text: "Au démarrage, il ne répond pas en votre nom aux messages engageants et ne valide aucun paiement sans votre accord. Une fois que vous êtes en confiance, vous choisissez ce qu’il peut faire seul : comme [l’agent IA e-mails](/agents-ia/agent-emails), il envoie alors seul les e-mails que vous lui confiez.",
       },
     ],
     start:
-      "Pour l’assistant, le premier échange porte sur vos priorités, vos réunions récurrentes et les tâches à déléguer en premier.",
+      "Pour l’assistant, le premier échange porte sur vos priorités, vos réunions récurrentes et les tâches à déléguer en premier. Si vous hésitez entre un assistant IA et un recrutement, notre article [agent IA ou embauche](/blog/agent-ia-ou-embauche-pme) vous aide à trancher.",
     faq: [
       {
         q: "Mes données servent-elles à entraîner une IA ?",
@@ -458,8 +489,21 @@ export const AGENTS: Agent[] = [
         q: "Puis-je retirer l’accès ?",
         a: "Oui, à tout moment.",
       },
+      {
+        q: "Quelle différence avec ChatGPT ?",
+        a: "ChatGPT attend votre message. L’assistant IA du dirigeant est un agent : il se déclenche sur un événement, comme une demande qui arrive, une échéance ou un dossier qui change d’état, et il agit dans vos outils.",
+      },
+      {
+        q: "Combien coûte un assistant IA du dirigeant ?",
+        a: "Le budget est fixé avec vous sur devis, avant le lancement. Un abonnement mensuel couvre ensuite la maintenance, les mises à jour et les modifications ; son montant dépend de l’agent. Les postes de coût sont détaillés dans notre article [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
+      },
+      {
+        q: "Avec quels outils travaille-t-il ?",
+        a: "Avec ceux que vous utilisez déjà, par exemple Google Agenda, Outlook, Gmail, Calendly, Notion ou Monday.com. La liste des outils compatibles par domaine est sur [notre page agents IA](/agents-ia).",
+      },
     ],
-    neighbours: ["agent-emails", "agent-administratif", "agent-prospection"],
+    cta: "Dites-nous quelle tâche vous prend le plus de temps. Nous vous répondons sous 48 h maximum, souvent plus vite.",
+    neighbours: ["agent-emails", "agent-administratif", "agent-prospection", "agent-service-client"],
     guides: [],
   },
 ];

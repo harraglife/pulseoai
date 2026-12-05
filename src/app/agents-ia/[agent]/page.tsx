@@ -178,7 +178,7 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
             <div className="pa-article-block">
               <h2 className="pa-article-h2">Comment on démarre</h2>
               <p className="pa-article-text">
-                {START_COMMON} {a.start}
+                {START_COMMON} {withLinks(a.start)}
               </p>
             </div>
 
@@ -236,6 +236,7 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
               </section>
             </div>
 
+            {a.cta ? <p className="pa-lead">{a.cta}</p> : null}
             <div className="pa-actions">
               <Link href="/contact" className="pa-btn pa-btn-primary">
                 <span>Parler de mon projet</span>
