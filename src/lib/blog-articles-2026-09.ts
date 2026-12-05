@@ -3973,6 +3973,7 @@ const agentIaVsChatbot: ArticleWithTables = {
     { label: "choisir une agence agents IA", href: "/blog/agence-agents-ia-comment-choisir-prestataire" },
     { label: "les outils IA pour PME", href: "/blog/outils-ia-pme" },
     { label: "les dots d’OpenAI", href: "/blog/dots-openai-agents-ia-pme" },
+    { label: "agent IA pour PME en Suisse", href: "/agent-ia-pme-suisse" },
   ],
   bodyCta: {
     intro: "Vous hésitez entre un chatbot et un agent pour votre activité ?",
@@ -4289,6 +4290,9 @@ const coutAgentIa: ArticleWithTables = {
             "C’est cette comparaison, et non un « salaire » fictif, qui sert de base au calcul du retour sur investissement détaillé plus bas.",
           ],
         },
+      ],
+      closing: [
+        "Vous êtes une PME en Suisse ? Notre page [agent IA pour PME en Suisse](/agent-ia-pme-suisse) liste ce qu’il faut vérifier avant de démarrer, budget compris.",
       ],
     },
     {

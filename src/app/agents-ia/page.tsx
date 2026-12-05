@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AgentContactForm } from "@/components/agent-contact-form";
-import { AGENTS } from "@/lib/agents";
+import { AGENTS, OUTILS } from "@/lib/agents";
 import { blogPosts } from "@/lib/blog-posts";
 import "@/styles/pages/agents-ia.css";
 
@@ -65,22 +65,11 @@ const GUIDE_BLOCKS: { nom: string; cls: string; items?: string[]; guides: { href
   {
     nom: "Conformité",
     cls: "pa-f4",
-    guides: [guide("agent-ia-rgpd-ai-act-pme")],
+    guides: [
+      guide("agent-ia-rgpd-ai-act-pme"),
+      { href: "/agent-ia-pme-suisse", label: "Projet en Suisse ? Voir ce qu’il faut vérifier" },
+    ],
   },
-];
-
-// --- outils que l'agent peut brancher, par domaine ---
-const OUTILS: { domaine: string; outils: string }[] = [
-  { domaine: "Messagerie", outils: "Gmail, Outlook, Microsoft Teams, Slack, WhatsApp Business, Instagram et Messenger" },
-  { domaine: "Agenda et documents", outils: "Google Agenda, Google Drive et Sheets, Excel et SharePoint, Notion, Calendly, Monday.com" },
-  { domaine: "CRM et vente", outils: "HubSpot, Salesforce, Pipedrive, Sellsy, Axonaut" },
-  { domaine: "Prospection et e-mailing", outils: "lemlist, Brevo" },
-  { domaine: "Service client et téléphonie", outils: "Zendesk, Intercom, Aircall, Ringover" },
-  { domaine: "Compta et paiement", outils: "Pennylane, Qonto, Stripe" },
-  { domaine: "E-commerce", outils: "Shopify, WooCommerce" },
-  { domaine: "Signature", outils: "Yousign" },
-  { domaine: "Recrutement", outils: "Teamtailor" },
-  { domaine: "Automatisation", outils: "Zapier, Make, n8n" },
 ];
 
 const FAQ = [

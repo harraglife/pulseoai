@@ -464,4 +464,18 @@ export const AGENTS: Agent[] = [
   },
 ];
 
+// --- outils que l'agent peut brancher, par domaine ---
+export const OUTILS: { domaine: string; outils: string }[] = [
+  { domaine: "Messagerie", outils: "Gmail, Outlook, Microsoft Teams, Slack, WhatsApp Business, Instagram et Messenger" },
+  { domaine: "Agenda et documents", outils: "Google Agenda, Google Drive et Sheets, Excel et SharePoint, Notion, Calendly, Monday.com" },
+  { domaine: "CRM et vente", outils: "HubSpot, Salesforce, Pipedrive, Sellsy, Axonaut" },
+  { domaine: "Prospection et e-mailing", outils: "lemlist, Brevo" },
+  { domaine: "Service client et téléphonie", outils: "Zendesk, Intercom, Aircall, Ringover" },
+  { domaine: "Compta et paiement", outils: "Pennylane, Qonto, Stripe" },
+  { domaine: "E-commerce", outils: "Shopify, WooCommerce" },
+  { domaine: "Signature", outils: "Yousign" },
+  { domaine: "Recrutement", outils: "Teamtailor" },
+  { domaine: "Automatisation", outils: "Zapier, Make, n8n" },
+];
+
 export const getAgent = (slug: string) => AGENTS.find((a) => a.slug === slug);

@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { path: "/",                      lastModified: "2026-06-01", changeFrequency: "weekly"  as const, priority: 1.0 },
     { path: "/agents-ia",             lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.9 },
+    { path: "/agent-ia-pme-suisse",   lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     // Une page par agent IA (spec Semchat du 5 décembre 2026).
     ...AGENTS.map((a) => ({
       path: `/agents-ia/${a.slug}`,
