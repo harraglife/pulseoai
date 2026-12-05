@@ -21,6 +21,8 @@ export type Agent = {
   cardText?: string;
   /** Lien vers un guide, en bas de la carte du hub. */
   cardGuide?: { href: string; label: string };
+  /** Lien vers la comparaison des premières tâches, après la première section. */
+  firstTaskLink?: boolean;
   /** Sections H2 sous l'intro. */
   sections: { title: string; text: string }[];
   /** Phrase propre à l'agent, à la fin du bloc « Comment on démarre ». */
@@ -37,6 +39,7 @@ export const START_COMMON =
 export const AGENTS: Agent[] = [
   {
     slug: "agent-commercial",
+    firstTaskLink: true,
     name: "Agent IA commercial",
     title: "Agent IA commercial pour PME : suivi des devis · PulseoAI",
     description:
@@ -172,6 +175,7 @@ export const AGENTS: Agent[] = [
   },
   {
     slug: "agent-vocal",
+    firstTaskLink: true,
     name: "Agent vocal IA",
     title: "Agent vocal IA sur mesure pour entreprise · PulseoAI",
     description:
@@ -219,6 +223,7 @@ export const AGENTS: Agent[] = [
   },
   {
     slug: "agent-emails",
+    firstTaskLink: true,
     name: "Agent IA e-mails",
     title: "Agent IA pour trier et répondre aux e-mails · PulseoAI",
     description:
@@ -262,6 +267,7 @@ export const AGENTS: Agent[] = [
   },
   {
     slug: "agent-administratif",
+    firstTaskLink: true,
     name: "Agent IA administratif",
     title: "Agent IA administratif pour PME · PulseoAI",
     description:

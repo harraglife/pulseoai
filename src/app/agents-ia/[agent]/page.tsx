@@ -122,10 +122,18 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
 
         <section className="pa-section pa-agent-body">
           <div className="pa-article">
-            {a.sections.map((section) => (
+            {a.sections.map((section, i) => (
               <div key={section.title} className="pa-article-block">
                 <h2 className="pa-article-h2">{section.title}</h2>
                 <p className="pa-article-text">{withLinks(section.text)}</p>
+                {i === 0 && a.firstTaskLink ? (
+                  <p className="pa-article-text">
+                    <Link href="/blog/premier-agent-ia-quelle-tache-confier">
+                      Pour choisir votre premier agent, comparez les quatre premières tâches
+                    </Link>
+                    .
+                  </p>
+                ) : null}
               </div>
             ))}
 

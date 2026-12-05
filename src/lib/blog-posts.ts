@@ -433,8 +433,7 @@ const newArticles: Record<string, BlogArticle> = {
       {
         "title": "Par quoi commencer si vous ne savez pas",
         "paragraphs": [
-          "Posez-vous une seule question. Quelle tâche vous prend le plus de temps cette semaine sans avoir aucun rapport avec votre métier.",
-          "La réponse à cette question est votre premier agent."
+          "Pour choisir votre première tâche, nous avons comparé les relances, les e-mails, les appels et l’administratif avec des critères simples : lisez [par quelle tâche commencer avec un premier agent IA](/blog/premier-agent-ia-quelle-tache-confier)."
         ]
       }
     ]
@@ -2927,6 +2926,7 @@ const blogSectionPlan: Array<{
       "agence-agents-ia-comment-choisir-prestataire",
       "agent-ia-vs-chatbot-difference-pme",
       "combien-coute-agent-ia-pme",
+      "premier-agent-ia-quelle-tache-confier",
     ],
   },
   {

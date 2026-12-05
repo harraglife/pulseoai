@@ -8433,6 +8433,138 @@ const agentIaWhatsapp: ArticleWithTables = {
   ],
 };
 
+const premierAgentIa: ArticleWithTables = {
+  // Page de comparaison : brief Semchat du 5 décembre 2026. Aucun chiffre hors ceux déjà publiés sur le site.
+  slug: "premier-agent-ia-quelle-tache-confier",
+  title: "Premier agent IA en PME : par quelle tâche commencer ?",
+  seoTitle: "Premier agent IA : quelle tâche lui confier en premier ?",
+  titleWithoutBrand: true,
+  description:
+    "Relances, e-mails, appels ou administratif : comparez quatre tâches à confier à un agent IA et choisissez la première selon le temps perdu et le risque.",
+  date: "5 décembre 2026",
+  dateModified: "5 décembre 2026",
+  readingTime: "6 min",
+  category: "Agents IA",
+  articleSection: "Agents IA",
+  keywords: [
+    "premier agent IA",
+    "par où commencer agent IA",
+    "quelle tâche automatiser PME",
+    "premier agent IA entreprise",
+    "agent IA relances",
+    "agent IA e-mails",
+    "agent vocal IA",
+    "agent IA administratif",
+  ],
+  intro:
+    "Pour un premier agent IA, commencez par la tâche qui revient chaque semaine, dont les informations existent déjà dans un outil que vous utilisez, et dont une erreur se voit avant l’envoi. Cette page compare quatre tâches par lesquelles une PME peut commencer : les relances, les e-mails, les appels et l’administratif. Des critères simples vous aident ensuite à choisir la vôtre.",
+  relatedSlugs: ["comment-utiliser-ia-entreprise", "combien-coute-agent-ia-pme", "agent-ia-sur-mesure-pme"],
+  faqTitle: "Questions fréquentes",
+  faqItems: [
+    {
+      question: "Un agent IA peut-il se tromper ?",
+      answer:
+        "Oui, comme tout système automatisé. C’est pour cette raison que l’on définit dès le cadrage ce que l’agent fait seul et ce qu’il vous soumet avant envoi. Au démarrage, les actions sensibles passent par une validation humaine ; l’agent gagne en autonomie une fois que vous êtes en confiance.",
+    },
+    {
+      question: "Que se passe-t-il pendant la mise en place ?",
+      answer:
+        "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. On commence par le cadrage : on choisit la tâche et on définit ce que l’agent fait seul. Viennent ensuite les accès aux outils, la construction, puis les tests sur vos vrais dossiers. Vous relisez ses premières sorties avant qu’il prenne la main.",
+    },
+    {
+      question: "Faut-il des compétences techniques ?",
+      answer:
+        "Non. Il suffit de nous décrire votre quotidien et ce qui vous fait perdre du temps. Nous nous chargeons de la construction de l’agent et de sa connexion à vos outils.",
+    },
+  ],
+  sections: [
+    {
+      title: "Les quatre premières tâches à comparer",
+      paragraphs: [
+        "Voici les quatre tâches comparées : ce que l’agent fait pour chacune, les informations dont il a besoin et le principal risque à surveiller. La dernière colonne renvoie vers la page de l’agent concerné.",
+      ],
+      table: {
+        caption: "Quatre tâches pour un premier agent IA, comparées",
+        headers: ["Tâche", "Ce que l’agent fait", "Informations nécessaires", "Risque principal (notre appréciation)", "Page à lire"],
+        rows: [
+          [
+            "Relances (devis et factures)",
+            "Relance un devis resté sans réponse ou une facture impayée, avec un ton adapté au retard ; au démarrage, vous validez chaque envoi",
+            "CRM (Pipedrive, Sellsy, Axonaut, HubSpot…) ou outil de facturation (Pennylane, Qonto, Stripe…)",
+            "Un ton mal choisi auprès d’un client",
+            "[Agent commercial](/agents-ia/agent-commercial) pour les devis, [agent administratif](/agents-ia/agent-administratif) pour les factures",
+          ],
+          [
+            "E-mails",
+            "Trie et priorise les messages, résume la boîte, prépare les réponses ; au démarrage, vous validez avant envoi",
+            "Messagerie (Gmail, Outlook…)",
+            "Une réponse partie au mauvais interlocuteur si l’envoi n’est pas relu",
+            "[Agent e-mails](/agents-ia/agent-emails)",
+          ],
+          [
+            "Appels",
+            "Décroche à la place du standard, comprend la demande, prend un rendez-vous ou transfère vers la bonne personne ; se présente comme une IA",
+            "Standard téléphonique et agenda (Aircall, Ringover…)",
+            "Le client parle directement à l’agent : une erreur est entendue sur le moment",
+            "[Agent vocal](/agents-ia/agent-vocal), [guide de l’agent vocal](/blog/agent-ia-telephonique-pme)",
+          ],
+          [
+            "Administratif",
+            "Ressaisie entre deux logiciels, classement de documents, facturation récurrente et suivi des acomptes",
+            "Outils de compta et de facturation",
+            "Une donnée recopiée de travers dans le logiciel de compta",
+            "[Agent administratif](/agents-ia/agent-administratif)",
+          ],
+        ],
+      },
+      closing: [
+        "Les relances conviennent quand vos devis et vos factures sont suivis dans un outil : l’agent se charge de la [relance d’un devis resté sans réponse](/agents-ia/agent-commercial) comme de la [relance des factures impayées](/agents-ia/agent-administratif).",
+        "Les e-mails conviennent quand la boîte se remplit de messages qui se ressemblent : un agent de [tri et réponses aux e-mails](/agents-ia/agent-emails) travaille directement dans votre messagerie.",
+        "Les appels demandent plus de préparation, car l’appelant parle directement à l’[agent vocal IA](/agents-ia/agent-vocal). Notre [guide de l’agent vocal](/blog/agent-ia-telephonique-pme) détaille ce qu’il sait faire et ses limites.",
+        "L’administratif est le plus discret : une erreur reste interne, et vous la repérez en relisant ce que l’agent a saisi.",
+      ],
+    },
+    {
+      title: "Quatre critères pour choisir",
+      paragraphs: ["Passez chaque tâche au crible de ces quatre questions."],
+      bullets: [
+        "Elle revient chaque semaine. Un agent se rentabilise sur ce qui se répète et vous fait perdre du temps chaque semaine.",
+        "Ses informations existent déjà dans un outil que vous utilisez : messagerie, CRM, facturation. Si l’information vit sur des bouts de papier, il faut d’abord la remettre au bon endroit.",
+        "Une erreur se voit avant l’envoi. Au démarrage, l’agent prépare et vous validez, notamment sur un envoi client, un devis ou un paiement ; il gagne en autonomie une fois que vous êtes en confiance.",
+        "Le client ne parle pas directement à l’agent dès le premier jour.",
+      ],
+      closing: [
+        "Règle de choix : une tâche qui coche les trois premiers critères et dont l’erreur reste interne est un bon premier cas. Si deux tâches se valent, prenez celle où une erreur serait la moins visible pour vos clients.",
+      ],
+    },
+    {
+      title: "Quand il vaut mieux attendre",
+      paragraphs: [
+        "Un agent n’est pas toujours la bonne réponse, et mieux vaut le savoir avant de commencer. Trois situations invitent à attendre.",
+      ],
+      bullets: [
+        "L’organisation est floue et l’information n’existe nulle part : si les devis vivent sur des bouts de papier et que rien n’est tracé, l’agent n’a rien à lire. On commence alors par remettre les données au bon endroit.",
+        "Votre entreprise change de modèle dans les semaines qui viennent : l’agent serait construit sur des règles qui vont changer.",
+        "La tâche visée revient deux fois par an : un agent se rentabilise sur ce qui se répète.",
+      ],
+    },
+    {
+      title: "Pourquoi les relances viennent souvent en premier",
+      paragraphs: [
+        "Les relances cochent souvent les trois premiers critères : elles reviennent chaque semaine, l’information existe déjà dans votre CRM ou votre outil de facturation, et chaque message peut être relu avant l’envoi au démarrage. Notre guide [comment utiliser l’IA dans son entreprise](/blog/comment-utiliser-ia-entreprise) range d’ailleurs la relance des factures impayées parmi les cas les plus fréquents et les plus rentables.",
+        "C’est un point de départ fréquent, pas une règle. Si vos appels manqués vous coûtent plus que vos devis oubliés, ce sont eux qu’il faut regarder en premier : ce sont les critères ci-dessus qui décident. Pour estimer ce que vous coûte une tâche aujourd’hui et ce qu’un agent changerait, lisez notre article [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
+      ],
+    },
+    {
+      title: "Et après le premier agent ?",
+      paragraphs: [
+        "On commence par une seule tâche. Une fois que le premier agent est en service et que vous êtes en confiance, on passe à la suivante, avec la même méthode : cadrage, accès aux outils, tests sur vos dossiers réels.",
+        "Chaque agent est conçu sur mesure, et la liste complète est sur notre page [Agents IA pour PME](/agents-ia). [Dites-nous quelle tâche vous prend le plus de temps](/contact) : nous vous répondons sous 48 h maximum, souvent plus vite.",
+      ],
+    },
+  ],
+};
+
 export const septemberArticles: Record<string, BlogArticle> = {
   [suivreVisibilite.slug]: suivreVisibilite,
   [agentIaSurMesure.slug]: agentIaSurMesure,
@@ -8467,9 +8599,19 @@ export const septemberArticles: Record<string, BlogArticle> = {
   [agentVocalTransfertHumain.slug]: agentVocalTransfertHumain,
   [agentIaRecrutement.slug]: agentIaRecrutement,
   [agentIaWhatsapp.slug]: agentIaWhatsapp,
+  [premierAgentIa.slug]: premierAgentIa,
 };
 
 export const septemberPosts: BlogPostMeta[] = [
+  {
+    slug: premierAgentIa.slug,
+    title: premierAgentIa.title,
+    seoTitle: premierAgentIa.seoTitle,
+    description: premierAgentIa.description,
+    date: premierAgentIa.date,
+    readingTime: premierAgentIa.readingTime,
+    category: premierAgentIa.category,
+  },
   {
     slug: suivreVisibilite.slug,
     title: suivreVisibilite.title,

@@ -104,26 +104,26 @@ export function AgentContactForm() {
         <label htmlFor="ag-name">
           Nom et prénom <span aria-hidden>*</span>
         </label>
-        <input id="ag-name" name="name" type="text" required placeholder="Jean Dupont" />
+        <input id="ag-name" name="name" type="text" required autoComplete="name" placeholder="Jean Dupont" />
       </div>
 
       <div className="pa-field">
         <label htmlFor="ag-email">
           Email <span aria-hidden>*</span>
         </label>
-        <input id="ag-email" name="email" type="email" required placeholder="jean@monentreprise.fr" />
+        <input id="ag-email" name="email" type="email" required autoComplete="email" placeholder="jean@monentreprise.fr" />
       </div>
 
       <div className="pa-field">
         <label htmlFor="ag-phone">Téléphone</label>
-        <input id="ag-phone" name="phone" type="tel" placeholder="06 12 34 56 78" />
+        <input id="ag-phone" name="phone" type="tel" autoComplete="tel" placeholder="06 12 34 56 78" />
       </div>
 
       <div className="pa-field">
         <label htmlFor="ag-hotel">
           Entreprise <span aria-hidden>*</span>
         </label>
-        <input id="ag-hotel" name="hotel" type="text" required placeholder="Mon entreprise" />
+        <input id="ag-hotel" name="hotel" type="text" required autoComplete="organization" placeholder="Mon entreprise" />
       </div>
 
       <div className="pa-field pa-field-full">

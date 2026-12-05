@@ -346,6 +346,13 @@ export default function AgentsIaPage() {
               déjà, via leurs interfaces de connexion publiques. Les noms cités sont ceux
               de leurs éditeurs respectifs.
             </p>
+            <p className="pa-note">
+              Vous hésitez sur la tâche à confier en premier ?{" "}
+              <Link href="/blog/premier-agent-ia-quelle-tache-confier">
+                Comparer les quatre premières tâches
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
