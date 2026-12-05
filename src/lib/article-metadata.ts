@@ -243,9 +243,9 @@ export const articleMetadataBySlug: Record<string, ArticleSchemaEnhancement> = {
       "@type": "Thing",
       name: "Test du balisage Schema.org",
       description:
-        "Comment tester et valider un balisage Schema.org avec le Schema Markup Validator, le test des résultats enrichis de Google et les rapports de la Search Console, les erreurs fréquentes et la cohérence avec le texte visible pour les moteurs IA.",
+        "Comment tester et valider un balisage Schema.org avec le Schema Markup Validator, le test des résultats enrichis de Google et les rapports de la Search Console, les erreurs fréquentes et leur correction, et la cohérence avec le texte visible.",
     },
-    mentions: buildMentions(["Schema.org", "JSON-LD", "Google", "Google AI Overviews", "ChatGPT", "Perplexity", "GEO"]),
+    mentions: buildMentions(["Schema.org", "JSON-LD", "Google"]),
   },
   "agent-ia-artisan-devis-relances": {
     about: {

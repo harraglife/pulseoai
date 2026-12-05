@@ -3710,15 +3710,17 @@ const agentIaArtisan: ArticleWithTables = {
 
 const testerSchemaOrg: ArticleWithTables = {
   slug: "tester-balisage-schema-org-validateur",
+  // Rafraîchi le 5 décembre 2026 (brief Semchat) : guide technique neutre, sans offre SEO / GEO.
   title: "Tester son balisage Schema.org : outils, méthode et erreurs",
-  seoTitle: "Test Schema.org : valider ses données structurées",
+  seoTitle: "Test données structurées : valider son balisage Schema.org",
+  titleWithoutBrand: true,
   description:
     "Comment tester son balisage Schema.org : validateur officiel, test des résultats enrichis de Google, Search Console et erreurs fréquentes à corriger.",
   date: "20 octobre 2026",
-  dateModified: "20 octobre 2026",
+  dateModified: "5 décembre 2026",
   readingTime: "11 min",
-  category: "GEO",
-  articleSection: "GEO",
+  category: "Technique",
+  articleSection: "Technique",
   keywords: [
     "test schema.org",
     "tester balisage schema.org",
@@ -3730,25 +3732,9 @@ const testerSchemaOrg: ArticleWithTables = {
     "JSON-LD validation",
   ],
   intro:
-    "Un balisage Schema.org mal formé n’est pas lu, ni par Google ni par les moteurs IA, et personne ne vous prévient. Trois outils gratuits permettent de le tester en quelques minutes : le validateur officiel de Schema.org, le test des résultats enrichis de Google et les rapports de la Search Console. Voici comment les utiliser, dans quel ordre, et comment lire ce qu’ils renvoient.",
-  quickAnswer: {
-    question: "Comment tester son balisage Schema.org ?",
-    answer:
-      "Pour tester un balisage Schema.org, collez l’URL de la page ou le code JSON-LD dans le Schema Markup Validator (validator.schema.org), qui vérifie la syntaxe et la cohérence du vocabulaire. Passez ensuite la même page dans le test des résultats enrichis de Google, qui indique les résultats enrichis éligibles et les propriétés manquantes. Après mise en ligne, suivez les rapports « Améliorations » de la Search Console pour repérer les pages non valides sur tout le site. Un balisage valide doit aussi correspondre au texte visible de la page.",
-  },
-  contextualLinks: [
-    { label: "le guide Schema.org pour le GEO", href: "/blog/schema-org-guide-complet-geo" },
-    { label: "l’audit SEO / GEO", href: "/blog/audit-seo-geo-visibilite-ia" },
-    { label: "être visible dans les Aperçus IA", href: "/blog/etre-visible-google-ai-overviews" },
-    { label: "le guide llms.txt", href: "/blog/llms-txt-guide-pratique" },
-    { label: "suivre sa visibilité dans les IA", href: "/blog/suivre-visibilite-chatgpt-ia" },
-  ],
-  relatedSlugs: [
-    "schema-org-guide-complet-geo",
-    "audit-seo-geo-visibilite-ia",
-    "etre-visible-google-ai-overviews",
-    "llms-txt-guide-pratique",
-  ],
+    "Pour vérifier que votre site est bien compris, collez l’adresse d’une page dans le Schema Markup Validator (validator.schema.org) : il contrôle la syntaxe du balisage et le vocabulaire Schema.org. Passez ensuite la même page dans le test des résultats enrichis de Google, qui indique ce que Google peut afficher à partir de ce balisage. Une fois le site en ligne, le rapport « Améliorations » de la Search Console signale les pages où le balisage n’est pas valide.\n\nCes trois contrôles ne suffisent pas seuls : le balisage doit dire exactement la même chose que le texte visible de la page. Nom, adresse, services, horaires et prix doivent être identiques dans le code et à l’écran. Ce guide détaille la méthode en quatre étapes, les erreurs les plus fréquentes et comment les corriger.",
+  relatedSlugs: ["schema-org-organization-baliser-entreprise"],
+  relatedLimit: 1,
   faqTitle: "FAQ : tester son balisage Schema.org",
   faqItems: [
     {
@@ -3776,6 +3762,16 @@ const testerSchemaOrg: ArticleWithTables = {
       answer:
         "À chaque modification du gabarit, à chaque changement de CMS ou de thème, et après toute mise à jour d’extension SEO. Entre deux changements, une vérification mensuelle des rapports de la Search Console suffit.",
     },
+    {
+      question: "Comment savoir si mon site est bien compris ?",
+      answer:
+        "Trois contrôles répondent à la question : le validateur Schema.org confirme que le balisage est lisible, le test des résultats enrichis de Google indique ce que Google peut afficher, et la Search Console suit les erreurs sur tout le site. Il n’existe pas de test officiel pour les assistants IA : vérifiez alors que le balisage dit la même chose que le texte visible.",
+    },
+    {
+      question: "Quelle est la première erreur à corriger ?",
+      answer:
+        "La syntaxe. Un bloc JSON-LD mal formé n’est pas exploitable : corrigez la ligne signalée par le validateur, puis relancez le test.",
+    },
   ],
   sections: [
     {
@@ -3783,7 +3779,7 @@ const testerSchemaOrg: ArticleWithTables = {
       paragraphs: [
         "Tester un balisage Schema.org consiste à vérifier trois choses : la syntaxe est correcte, les types et propriétés existent dans le vocabulaire, et les valeurs correspondent au contenu visible de la page. Aucun outil ne couvre les trois seul.",
         "La méthode la plus sûre enchaîne trois contrôles. Le validateur de Schema.org vérifie la syntaxe et le vocabulaire. Le test des résultats enrichis de Google vérifie l’éligibilité aux affichages spéciaux. La Search Console surveille ensuite l’ensemble du site.",
-        "Ce test vient après la mise en place du balisage, décrite dans notre [guide Schema.org pour le GEO](/blog/schema-org-guide-complet-geo). Il fait aussi partie de tout [audit SEO / GEO](/blog/audit-seo-geo-visibilite-ia) sérieux, car un balisage cassé prive la page d’un signal utile.",
+        "Ce test vient après la mise en place du balisage.",
       ],
       bullets: [
         "Étape 1 : Schema Markup Validator pour la syntaxe et le vocabulaire",
@@ -3806,7 +3802,7 @@ const testerSchemaOrg: ArticleWithTables = {
           ["Schema Markup Validator", "Syntaxe, types et propriétés du vocabulaire Schema.org, graphe complet", "Pendant l’écriture du balisage et pour les types hors résultats enrichis"],
           ["Test des résultats enrichis", "Éligibilité aux résultats enrichis Google, propriétés obligatoires et recommandées", "Avant mise en ligne d’un gabarit et après chaque correction"],
           ["Search Console, rapports Améliorations", "Pages valides, non valides ou avec avertissements sur tout le site", "En suivi continu, après indexation"],
-          ["Test manuel dans ChatGPT ou Perplexity", "Ce que les moteurs IA restituent de votre entreprise", "Tous les mois, en complément du suivi de visibilité"],
+          ["Test manuel auprès d’un assistant IA", "Ce que l’assistant restitue de votre entreprise, comparé au balisage", "En complément, après une modification importante du balisage"],
         ],
       },
       subsections: [
@@ -3820,7 +3816,7 @@ const testerSchemaOrg: ArticleWithTables = {
         {
           title: "Quelle différence avec le test des résultats enrichis de Google ?",
           paragraphs: [
-            "Le validateur Schema.org juge le balisage par rapport au vocabulaire : un type Organization avec une propriété inconnue sera signalé, même si Google n’affiche rien de particulier pour ce type. Il est donc utile pour le GEO, où l’on balise bien au-delà des résultats enrichis.",
+            "Le validateur Schema.org juge le balisage par rapport au vocabulaire : un type Organization avec une propriété inconnue sera signalé, même si Google n’affiche rien de particulier pour ce type. Il est donc utile dès que l’on balise au-delà des résultats enrichis.",
             "Le test des résultats enrichis juge le balisage par rapport aux règles d’affichage de Google. Il ignore les types sans résultat enrichi associé et signale les propriétés obligatoires manquantes pour les types qu’il connaît, comme Product, Article ou LocalBusiness.",
           ],
           bullets: [
@@ -3854,28 +3850,32 @@ const testerSchemaOrg: ArticleWithTables = {
       ],
     },
     {
-      title: "Quelles sont les erreurs de balisage les plus fréquentes ?",
+      title: "Les erreurs courantes et comment les corriger",
       paragraphs: [
         "La plupart des balisages échouent pour des raisons simples, que les outils de test repèrent en quelques secondes. D’autres erreurs passent le test mais trahissent les consignes de Google, et celles-là se paient plus tard, par une absence d’affichage ou une action manuelle.",
         "Les [consignes de Google sur les données structurées](https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=fr) sont claires sur un point : le contenu référencé par le balisage doit être visible par l’utilisateur. Une note d’avis, une FAQ ou un prix présents dans le JSON-LD mais absents de la page constituent une infraction.",
         "Google précise aussi, dans son [introduction aux données structurées](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=fr), qu’il vaut mieux fournir moins de propriétés recommandées, mais complètes et exactes, que d’en remplir beaucoup avec des données incomplètes ou imprécises.",
       ],
-      bullets: [
-        "Erreur de syntaxe JSON : virgule en trop, guillemet manquant, accolade non fermée",
-        "Type ou propriété inexistants dans le vocabulaire, souvent une faute de casse",
-        "Propriété obligatoire absente pour le type visé, par exemple le nom ou l’image",
-        "Valeur qui ne correspond pas au texte visible : horaires, prix, note, auteur",
-        "Deux blocs contradictoires sur la même page, laissés par deux extensions SEO",
-        "Balisage présent sur la version ordinateur mais absent de la version mobile",
-        "Page de test inaccessible au robot : environnement de préproduction protégé",
-      ],
+      table: {
+        caption: "Les erreurs de balisage les plus fréquentes et leur correction",
+        headers: ["Erreur", "Correction"],
+        rows: [
+          ["Syntaxe JSON cassée : virgule en trop, guillemet manquant, accolade non fermée", "Corriger la ligne signalée par le validateur, puis relancer le test."],
+          ["Type ou propriété inexistants, souvent une faute de casse", "Reprendre le nom exact du vocabulaire Schema.org (par exemple Organization)."],
+          ["Propriété obligatoire absente pour le type visé (nom, image)", "Renseigner la propriété dans le gabarit, à partir d’un champ déjà présent sur la page."],
+          ["Valeur différente du texte visible (horaires, prix, note, auteur)", "Aligner le balisage sur le texte, ou retirer la propriété. Google demande que le contenu balisé soit visible sur la page."],
+          ["Deux blocs contradictoires laissés par deux extensions SEO", "Garder un seul bloc par entité, par exemple un seul Organization."],
+          ["Balisage présent sur la version ordinateur, absent de la version mobile", "Tester la version mobile (défaut de l’outil) et corriger le gabarit."],
+          ["Page protégée (préproduction, mot de passe)", "L’outil ne peut pas la lire : tester l’adresse publique."],
+        ],
+      },
       subsections: [
         {
           title: "Pourquoi mon balisage est valide mais n’apparaît pas dans Google ?",
           paragraphs: [
             "Parce que la validité ne donne droit à rien. Google choisit d’afficher ou non un résultat enrichi selon ses règles, qui changent. Le cas le plus connu concerne les FAQ et les tutoriels, deux types très utilisés par les PME.",
             "Dans une [annonce du 8 août 2023](https://developers.google.com/search/blog/2023/08/howto-faq-changes?hl=fr), Google a indiqué que les résultats enrichis FAQ ne s’afficheraient plus que pour les sites connus, gouvernementaux et de santé. La même annonce, mise à jour le 14 septembre 2023, précise que les résultats HowTo ne sont plus affichés depuis le 13 septembre 2023.",
-            "Un balisage FAQPage valide reste utile : il structure la page pour les moteurs IA et nourrit nos [réponses prêtes à citer](/blog/sources-citees-ia-site-ne-suffit-pas). Il ne faut simplement plus en attendre un affichage spécial dans les résultats classiques.",
+            "Un balisage FAQPage valide reste utile : il structure la page et aide les moteurs à comprendre vos questions et vos réponses. Il ne faut simplement plus en attendre un affichage spécial dans les résultats classiques.",
           ],
         },
       ],
@@ -3890,30 +3890,24 @@ const testerSchemaOrg: ArticleWithTables = {
       bullets: [
         "Un rapport n’apparaît que si Google a détecté le type sur au moins une page indexée",
         "Un pic de pages non valides après une mise à jour signale presque toujours un changement de thème ou d’extension",
-        "Le rapport de [suivi de visibilité](/blog/suivre-visibilite-ai-mode-google) dans AI Mode ne remplace pas ces rapports, il les complète",
       ],
     },
     {
-      title: "Comment tester son balisage pour ChatGPT, Perplexity et les Aperçus IA ?",
+      title: "Comment vérifier que le balisage correspond au texte visible",
       paragraphs: [
-        "Aucun des moteurs IA ne propose d’outil de test officiel. La bonne nouvelle est que les prérequis sont les mêmes que pour Google. La [documentation de Google sur les fonctionnalités IA](https://developers.google.com/search/docs/appearance/ai-features?hl=fr) indique qu’aucune exigence supplémentaire n’est requise pour apparaître dans les Aperçus IA ou le Mode IA.",
-        "La même documentation demande de s’assurer que les données structurées correspondent au texte visible sur la page. C’est exactement ce que les deux outils de test ne vérifient pas, et ce qu’une relecture humaine doit contrôler : nom, adresse, offres, horaires et chiffres identiques dans le balisage et dans le texte.",
-        "Le test final est manuel. Posez à ChatGPT, Perplexity et Gemini les questions que vos clients posent, et comparez la réponse avec votre balisage : nom exact, zone d’intervention, services. Notre méthode pour [suivre sa visibilité dans les IA](/blog/suivre-visibilite-chatgpt-ia) détaille le jeu de questions à utiliser.",
+        "Les outils de test vérifient la forme du balisage, pas son exactitude. La [documentation de Google](https://developers.google.com/search/docs/appearance/ai-features?hl=fr) demande pourtant de s’assurer que les données structurées correspondent au texte visible sur la page.",
+        "C’est exactement ce que les deux outils de test ne vérifient pas, et ce qu’une relecture humaine doit contrôler : nom, adresse, offres, horaires et chiffres identiques dans le balisage et dans le texte.",
+        "Un test manuel complète cette relecture. Posez à un assistant IA les questions que vos clients posent, puis comparez sa réponse avec votre balisage : nom exact, zone d’intervention, services.",
       ],
-      bullets: [
-        "Balisage et texte visible doivent dire la même chose, au chiffre près",
-        "Un fichier [llms.txt](/blog/llms-txt-guide-pratique) complète le balisage sans le remplacer",
-        "Pour une entreprise locale, le balisage LocalBusiness doit coïncider avec la fiche Google, voir notre guide [GEO local](/blog/geo-local-guide-entreprises)",
-        "Les conditions pour [être visible dans les Aperçus IA](/blog/etre-visible-google-ai-overviews) commencent par une page indexée avec un extrait affichable",
-      ],
+      bullets: ["Balisage et texte visible doivent dire la même chose, au chiffre près"],
     },
     {
       title: "Scénario illustratif : un cabinet d’expertise comptable corrige son balisage",
       paragraphs: [
-        "Ce scénario est illustratif : il décrit une progression plausible, pas un résultat garanti. Un cabinet d’expertise comptable de trois associés dispose d’un site de 60 pages, balisé par une extension SEO jamais vérifiée depuis l’installation.",
+        "Ce scénario est illustratif : il décrit une progression plausible, pas un résultat garanti. Un cabinet d’expertise comptable dispose d’un site balisé par une extension SEO jamais vérifiée depuis l’installation.",
         "Semaine 1 : test du gabarit de page service dans le Schema Markup Validator. Deux blocs Organization contradictoires sont détectés, l’un avec l’ancienne adresse. Le test des résultats enrichis signale une propriété image manquante sur les articles.",
         "Semaines 2 et 3 : suppression du bloc en double, passage de Organization à AccountingService, ajout des horaires, de la zone desservie et des images d’articles. Chaque correction est relancée dans le mode « Code » avant déploiement.",
-        "Semaines 4 à 8 : la Search Console fait passer les pages non valides de 38 à 0 après validation. Les tests manuels dans ChatGPT et Perplexity restituent la bonne adresse et la liste des services. Le trafic, lui, bouge peu sur cette période : le balisage corrige un signal, il ne crée pas la demande.",
+        "Semaines 4 à 8 : après validation, la Search Console ne signale plus de page non valide. Un test manuel auprès d’un assistant IA restitue la bonne adresse et la liste des services. Le trafic, lui, bouge peu sur cette période : le balisage corrige un signal, il ne crée pas la demande.",
       ],
       bullets: [
         "Le premier gain est la cohérence des informations restituées, pas le trafic",
@@ -3924,15 +3918,17 @@ const testerSchemaOrg: ArticleWithTables = {
     {
       title: "Ce qu’il faut retenir",
       paragraphs: [
-        "Tester son balisage Schema.org prend dix minutes par gabarit et évite des mois de signal perdu. Les outils sont gratuits, officiels et complémentaires.",
+        "Tester son balisage Schema.org prend quelques minutes par gabarit et évite des mois de signal perdu. Les outils sont gratuits, officiels et complémentaires.",
       ],
       bullets: [
         "Le Schema Markup Validator vérifie la syntaxe et le vocabulaire, pour tous les types",
         "Le test des résultats enrichis vérifie ce que Google peut afficher, avec les propriétés obligatoires",
         "La Search Console surveille l’ensemble du site et date chaque problème",
         "Un balisage valide n’est pas forcément affiché : FAQ et HowTo en sont la preuve depuis 2023",
-        "Pour les moteurs IA, le seul test est la cohérence entre balisage et texte visible, puis l’essai manuel",
-        "Pour un contrôle complet de vos pages, découvrez notre offre d’audit SEO / GEO",
+        "Dernier contrôle : la cohérence entre balisage et texte visible",
+      ],
+      closing: [
+        "Vous avez une tâche répétitive à confier à un agent IA ? [Découvrir nos agents IA](/agents-ia).",
       ],
     },
   ],
