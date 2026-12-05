@@ -100,7 +100,7 @@ const AIDES_REGION: Aide[] = [
       "Cette subvention aide les petites entreprises à acquérir des logiciels à forte valeur ajoutée, dans le cadre d’un projet de développement significatif.",
     points: [
       "**Montant :** 30 % du coût hors taxe des dépenses éligibles (40 % pour une solution éco-conçue), avec au moins 5 000 € HT de dépenses. L’aide est plafonnée à 15 000 €, et une entreprise ne peut l’obtenir qu’une seule fois.",
-      "**Dépenses retenues :** acquisition, installation, paramétrage et intégration du logiciel, abonnement et maintenance sur un an au plus, formation à son utilisation.",
+      "**Dépenses retenues :** acquisition, installation, paramétrage et intégration du logiciel, abonnement et maintenance sur un an au plus, formation liée à l’intégration du logiciel, hors formations prises en charge par un OPCO.",
       "**Pour qui :** entreprises de moins de 50 salariés, créées depuis plus de 2 ans, à activité marchande majoritaire, avec un chiffre d’affaires d’au plus 10 M€ et implantées en Pays de la Loire. Les professions non commerciales réglementées, les établissements publics et l’e-commerce sont exclus.",
       "**À fournir :** la preuve que l’investissement s’inscrit dans une démarche stratégique, par un rapport d’étude rédigé par un conseil externe ou par l’entreprise elle-même.",
       "**Non retenu :** les achats financés par crédit-bail ou location financière.",
@@ -194,7 +194,7 @@ const REGLES = [
 
 const OU_VALIDER = [
   `**La Région Pays de la Loire**, qui instruit ses propres aides : chaque fiche donne le service à contacter, et le dépôt se fait en ligne sur son portail des aides.`,
-  `**[Solutions&co](${SRC.solutionsCo})**, l’agence de développement économique de la Région, pour vous orienter parmi les dispositifs.`,
+  `**[Solutions&co](${SRC.solutionsCo})**, dont les principales activités sont intégrées aux services économiques de la Région depuis le 1er avril 2026, pour vous orienter parmi les dispositifs.`,
   `**La CCI ou la CMA de votre département** : leurs conseillers font partie des Activateurs France Num, les experts du numérique référencés près de chez vous.`,
   `**Les Activateurs France Num référencés Ambassadeurs IA en Pays de la Loire**, listés sur la [page régionale de France Num](${SRC.franceNumRegion}), pour comprendre et adopter l’IA.`,
   `**Bpifrance**, pour le Diag Data IA, l’Accélérateur IA et le Prêt Boost.`,
@@ -267,11 +267,13 @@ const jsonLd = {
 
 /** Gras écrit **texte** en début de puce, puis liens. */
 function rich(text: string) {
-  const m = text.match(/^\*\*(.+?)\*\*\s?([\s\S]*)$/);
+  const m = text.match(/^\*\*(.+?)\*\*(\s?)([\s\S]*)$/);
   if (!m) return withLinks(text);
   return (
     <>
-      <strong>{withLinks(m[1])}</strong> {withLinks(m[2])}
+      <strong>{withLinks(m[1])}</strong>
+      {m[2]}
+      {withLinks(m[3])}
     </>
   );
 }
