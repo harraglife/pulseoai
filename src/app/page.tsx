@@ -376,6 +376,10 @@ export default function Home() {
             <span>Parler de mon projet</span>
           </a>
         </div>
+        <p className="tr-audit-link">
+          Vous ne savez pas encore quelle tâche confier ?{" "}
+          <Link href="/audit-ia-gratuit">Réservez un audit IA gratuit</Link>.
+        </p>
       </section>
 
       {/* ---------- SECTION RESSOURCES ---------- */}

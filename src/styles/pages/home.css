@@ -1202,3 +1202,7 @@ footer.bg-navy [class*="border-white"] { border-color: rgba(17, 17, 16, 0.12) !i
 @media (max-width: 899px) {
   .tp-lion-img { height: clamp(220px, 34vh, 300px); }
 }
+
+/* lien vers l'audit IA gratuit sous le bouton final de l'accueil */
+.tr-audit-link { margin: 22px auto 0; text-align: center; font-size: 0.95rem; color: rgba(17, 17, 16, 0.72); }
+.tr-audit-link a { color: #111110; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }

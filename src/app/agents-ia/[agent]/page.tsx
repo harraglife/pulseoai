@@ -244,6 +244,8 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
             </div>
             <p className="pa-chiffrage-link">
               <Link href="/chiffrage-agent-ia?src=agents-ia">Faites chiffrer votre agent IA en 7 questions</Link>
+              {" · "}
+              <Link href="/audit-ia-gratuit">Réserver un audit IA gratuit</Link>
             </p>
           </div>
         </section>

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/aides-financement-agent-ia-pays-de-la-loire", lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/chiffrage-agent-ia",    lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/agents-ia/outils-connectes", lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/audit-ia-gratuit",      lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     // Une page par agent IA (spec Semchat du 5 décembre 2026).
     ...AGENTS.map((a) => ({
       path: `/agents-ia/${a.slug}`,
