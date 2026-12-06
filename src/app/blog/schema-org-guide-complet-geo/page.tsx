@@ -91,7 +91,7 @@ const faqJsonLd = {
       "name": "Le balisage Schema.org améliore-t-il directement le classement Google ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Google indique que les données structurées rendent une page éligible aux résultats enrichis, sans garantir leur affichage ni améliorer le classement en soi. Le gain vient de la compréhension de la page, d’un affichage plus visible quand un résultat enrichi est accordé, et de la cohérence des informations que Google et les IA retrouvent partout."
+        "text": "Non. Google indique que les données structurées rendent une page éligible aux résultats enrichis, sans garantir leur affichage ni améliorer le classement en soi. Le balisage aide Google à comprendre la page. Quand Google accorde un résultat enrichi, l’affichage devient plus visible, et la cohérence des informations évite les erreurs d’interprétation."
       }
     },
     {
@@ -99,7 +99,7 @@ const faqJsonLd = {
       "name": "Schema.org est-il obligatoire pour apparaître dans ChatGPT ou les Aperçus IA ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Google précise qu’aucun balisage spécial n’est nécessaire pour ses fonctionnalités d’IA générative, tout en recommandant les données structurées dans une stratégie SEO globale. Pour les moteurs IA, le balisage reste un signal de clarté parmi d’autres : un contenu qui répond directement, des informations identiques sur toutes les sources et des mentions sur des sites tiers pèsent au moins autant."
+        "text": "Non. Google précise qu’aucun balisage spécial n’est nécessaire pour ses fonctionnalités d’IA générative, tout en recommandant les données structurées dans une stratégie SEO globale. Pour les moteurs IA, le balisage reste un signal de clarté parmi d’autres : un contenu qui répond directement, des informations identiques sur toutes les sources et des mentions sur des sites tiers pèsent aussi."
       }
     },
     {
@@ -913,27 +913,24 @@ export default function SchemaOrgGuideCompletGeo() {
             </h2>
 
             <p>
-              Après avoir audité des centaines de sites, nous
-              avons identifié les erreurs les plus fréquentes
-              dans l'implémentation du balisage Schema.org.
+              Voici les erreurs qui rendent un balisage Schema.org peu fiable.
             </p>
 
             <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
               <li>
                 <strong className="text-navy">Balisage incomplet.</strong>{" "}
                 Indiquer uniquement le nom et l'adresse ne suffit pas.
-                Les IA ont besoin d'informations riches : description
+                Les moteurs gagnent à disposer d’informations riches : description
                 détaillée, services, horaires, fourchette de
-                prix, avis agrégés. Plus votre balisage est
-                complet, plus vous avez de chances d'être
-                recommandé.
+                prix, avis agrégés. Un balisage complet décrit
+                mieux votre entreprise.
               </li>
               <li>
                 <strong className="text-navy">Informations incohérentes.</strong>{" "}
                 Si votre balisage indique une adresse différente de
                 celle affichée sur la page, ou un nom
-                différent de votre fiche Google Business, les IA
-                perdent confiance. Assurez-vous que toutes vos
+                différent de votre fiche Google Business, les moteurs
+                peuvent hésiter. Assurez-vous que toutes vos
                 données sont parfaitement alignées.
               </li>
               <li>
@@ -954,16 +951,15 @@ export default function SchemaOrgGuideCompletGeo() {
                 Les propriétés{" "}
                 <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">latitude</code> et{" "}
                 <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">longitude</code>{" "}
-                sont essentielles pour les requêtes
-                géolocalisées. Sans elles, les IA ne peuvent
-                pas associer votre établissement à une zone
-                géographique précise.
+                aident à situer votre établissement dans les requêtes
+                géolocalisées. Sans elles, les moteurs ont plus de
+                mal à le situer.
               </li>
               <li>
                 <strong className="text-navy">Ne pas mettre à jour le balisage.</strong>{" "}
                 Des horaires obsolètes, un ancien numéro de
                 téléphone ou une description datée
-                envoient un signal négatif. Mettez à jour
+                donnent aux moteurs des informations fausses. Mettez à jour
                 votre balisage à chaque modification de vos services.
               </li>
               <li>
@@ -982,7 +978,7 @@ export default function SchemaOrgGuideCompletGeo() {
             </h3>
 
             <p>
-              Au-delà des erreurs techniques, certaines pratiques font perdre les résultats enrichis. <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Les consignes de Google demandent de ne pas baliser un contenu non visible pour les lecteurs de la page, ni un contenu non pertinent ou trompeur comme de faux avis</a>. Un balisage qui décrit un artiste ou un produit absent du HTML est hors règles.
+              Au-delà des erreurs techniques, certaines pratiques font perdre les résultats enrichis. <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Les consignes de Google demandent de ne pas baliser un contenu non visible pour les lecteurs de la page, ni un contenu non pertinent ou trompeur comme de faux avis</a>. Un balisage qui décrit une prestation ou un produit absent du HTML est hors règles.
             </p>
 
             <p>
@@ -1059,7 +1055,7 @@ export default function SchemaOrgGuideCompletGeo() {
             </h2>
 
             <p>
-              La mise en place suit toujours le même chemin, quelle que soit la taille du site. Comptez une demi-journée pour un commerce avec un site vitrine, quelques jours pour un site de plusieurs centaines de pages avec un CMS.
+              La mise en place suit toujours le même chemin, quelle que soit la taille du site.
             </p>
 
             <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
@@ -1083,11 +1079,11 @@ export default function SchemaOrgGuideCompletGeo() {
             </p>
 
             <p>
-              Les moteurs IA s’appuient sur des pages accessibles à leurs robots, des réponses directes dans le texte visible et des sources tierces qui confirment ce que votre site affirme. Notre article sur les sources citées par les IA montre pourquoi un site seul ne suffit pas, et celui sur être cité par ChatGPT détaille l’ordre des priorités.
+              Pour les moteurs IA, comptent aussi des pages accessibles à leurs robots, des réponses directes dans le texte visible et des sources tierces qui confirment ce que votre site affirme. Un site seul ne suffit pas.
             </p>
 
             <p>
-              Le balisage Schema.org intervient au bon moment dans cet ensemble : il rend l’extraction fiable une fois que le contenu existe. Un fichier <Link href="/blog/llms-txt-guide-pratique" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">llms.txt</Link> peut compléter la description du site, et nos conseils pour être visible dans les Aperçus IA de Google reprennent cette logique de clarté d’abord.
+              Le balisage Schema.org s’ajoute à cet ensemble : il rend les informations plus faciles à extraire une fois que le contenu existe. Un fichier <Link href="/blog/llms-txt-guide-pratique" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">llms.txt</Link> peut compléter la description du site.
             </p>
 
             <ul className="list-disc pl-6 text-navy/70 leading-relaxed mb-4 space-y-2">
@@ -1113,7 +1109,7 @@ export default function SchemaOrgGuideCompletGeo() {
               <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">script</code>{" "}
               avec <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">dangerouslySetInnerHTML</code>.
               Cette approche fonctionne avec le Server Side Rendering et
-              garantit que le balisage est présent dès le
+              permet que le balisage soit présent dès le
               premier rendu HTML.
             </p>
 
@@ -1147,7 +1143,7 @@ export default function Page() {
             </h3>
 
             <p>
-              Pour WordPress, trois options s'offrent à vous.
+              Pour WordPress, deux options s’offrent à vous.
               La plus simple est d'utiliser une extension comme Yoast
               SEO ou Rank Math, qui génèrent automatiquement
               certains balisages. Cependant, pour un balisage complet,
@@ -1246,7 +1242,7 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
               <li>Les résultats enrichis FAQ et HowTo ont disparu pour la plupart des sites en 2023 : balisez pour la structure, pas pour l’affichage</li>
               <li>Ne balisez que ce qui est visible et vrai : contenu caché, faux avis et types trompeurs exposent à une action manuelle</li>
               <li>Auditez le site entier avec la Search Console et un crawler, puis corrigez page par page avec les validateurs</li>
-              <li>Pour les IA, le balisage est un socle : accessibilité, réponses directes, cohérence des informations et sources tierces comptent au moins autant</li>
+              <li>Pour les IA, le balisage est un socle : accessibilité, réponses directes, cohérence des informations et sources tierces comptent aussi</li>
               <li>Mesurez sur 28 jours avec l’apparence dans les résultats de recherche et un jeu de questions fixe posé aux IA</li>
             </ul>
 
@@ -1280,10 +1276,8 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
               puis étendez progressivement avec FAQPage,
               BreadcrumbList et le balisage de votre contenu
               éditorial. Testez systématiquement avec les
-              outils de validation. Et surtout, pensez chaque
-              propriété comme une réponse à
-              une question que pourrait poser un utilisateur à une
-              IA.
+              outils de validation. Et surtout, vérifiez que chaque
+              propriété correspond à ce que la page affiche.
             </p>
 
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
@@ -1303,7 +1297,7 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
             </h3>
 
             <p>
-              Non. Google indique que les données structurées rendent une page éligible aux résultats enrichis, sans garantir leur affichage ni améliorer le classement en soi. Le gain vient de la compréhension de la page, d’un affichage plus visible quand un résultat enrichi est accordé, et de la cohérence des informations que Google et les IA retrouvent partout.
+              Non. Google indique que les données structurées rendent une page éligible aux résultats enrichis, sans garantir leur affichage ni améliorer le classement en soi. Le balisage aide Google à comprendre la page. Quand Google accorde un résultat enrichi, l’affichage devient plus visible, et la cohérence des informations évite les erreurs d’interprétation.
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
@@ -1311,7 +1305,7 @@ add_action('wp_head', 'add_schema_markup');`}</code></pre>
             </h3>
 
             <p>
-              Non. Google précise qu’aucun balisage spécial n’est nécessaire pour ses fonctionnalités d’IA générative, tout en recommandant les données structurées dans une stratégie SEO globale. Pour les moteurs IA, le balisage reste un signal de clarté parmi d’autres : un contenu qui répond directement, des informations identiques sur toutes les sources et des mentions sur des sites tiers pèsent au moins autant.
+              Non. Google précise qu’aucun balisage spécial n’est nécessaire pour ses fonctionnalités d’IA générative, tout en recommandant les données structurées dans une stratégie SEO globale. Pour les moteurs IA, le balisage reste un signal de clarté parmi d’autres : un contenu qui répond directement, des informations identiques sur toutes les sources et des mentions sur des sites tiers pèsent aussi.
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">

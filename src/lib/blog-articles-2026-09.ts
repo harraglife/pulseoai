@@ -6703,7 +6703,7 @@ const schemaOrganization: ArticleWithTables = {
   description:
     "Balisage Schema.org Organization pour une entreprise : utilité, Organization ou LocalBusiness, propriétés, SIREN, sameAs, tests et erreurs.",
   date: "17 novembre 2026",
-  dateModified: "17 novembre 2026",
+  dateModified: "6 décembre 2026",
   readingTime: "11 min",
   category: "Technique",
   articleSection: "Technique",
@@ -6717,7 +6717,6 @@ const schemaOrganization: ArticleWithTables = {
     "JSON-LD Organization",
     "sameAs schema.org",
     "entité de marque",
-    "GEO",
   ],
   intro:
     "Le balisage Schema.org Organization est la carte d’identité de votre entreprise pour Google, Bing et les moteurs IA. Il dit, dans un format que les machines lisent sans ambiguïté, qui vous êtes, où vous êtes et par quels profils officiels vous reconnaître. Voici comment le choisir, le remplir, le placer et le tester, sans jargon de développeur.",
@@ -6768,12 +6767,12 @@ const schemaOrganization: ArticleWithTables = {
   ],
   sections: [
     {
-      title: "Qu’est-ce que le balisage Schema.org Organization ?",
+      title: "Ce que décrit le balisage Organization",
       paragraphs: [
         "Le balisage Schema.org Organization est une fiche descriptive de votre entreprise, écrite dans le vocabulaire Schema.org et insérée dans le code de votre site. Les moteurs de recherche et les IA la lisent pour identifier votre entité sans deviner.",
         "Schema.org est le vocabulaire commun des données structurées sur le web. [Le site Schema.org indique que son vocabulaire compte aujourd’hui 826 types et 1 540 propriétés](https://schema.org/docs/schemas.html), et Organization est l’un des types les plus utilisés par les entreprises.",
         "[Schema.org précise que ce vocabulaire est né d’une initiative des entreprises fondatrices Google, Microsoft, Yahoo et Yandex, puis s’est ouvert à la communauté du web](https://schema.org/docs/about.html). C’est ce qui en fait un standard lu par tous les moteurs, et non une spécificité de Google.",
-        "Concrètement, le bloc prend la forme d’un script JSON-LD dans l’en-tête de la page. Notre [guide complet Schema.org](/blog/schema-org-guide-complet-geo) replace ce type parmi les autres balisages utiles.",
+        "Concrètement, le bloc prend la forme d’un script JSON-LD dans l’en-tête de la page. Notre [guide complet Schema.org](/blog/schema-org-guide-complet-geo) place ce type parmi les autres balisages utiles.",
       ],
       bullets: [
         "Un type : Organization, ou un sous-type comme LocalBusiness, Corporation ou ProfessionalService",
@@ -6793,9 +6792,9 @@ const schemaOrganization: ArticleWithTables = {
         {
           title: "Le balisage Organization aide-t-il à être cité par ChatGPT et les IA ?",
           paragraphs: [
-            "Il y contribue, sans garantie. Les moteurs IA qui citent des entreprises s’appuient sur des index de recherche et sur des sources tierces. Une entité clairement identifiée, avec un nom, une adresse et des profils cohérents, est plus facile à retenir et à décrire correctement.",
+            "Il y contribue, sans garantie. Les réponses des moteurs IA peuvent s’appuyer sur des sources tierces. Une entité clairement identifiée, avec un nom, une adresse et des profils cohérents, est plus facile à retenir et à décrire correctement.",
             "Il faut rester honnête sur le périmètre. [Google écrit que les bonnes pratiques SEO restent pertinentes pour les Aperçus IA et le Mode IA, qu’aucune optimisation spéciale n’est requise, et qu’il n’est pas nécessaire d’ajouter de données structurées Schema.org particulières pour y apparaître](https://developers.google.com/search/docs/appearance/ai-features?hl=fr). Le balisage est une aide à la compréhension, pas un sésame.",
-            "L’usage, lui, progresse vite. [D’après France Num, près d’un Français sur deux utilise désormais l’IA générative, 48 % selon le Baromètre du numérique 2026, et 85 % des 18-24 ans y ont recours](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/etre-visible-dans-les-reponses-des-ia). Être décrit correctement par ces outils devient un sujet d’entreprise, détaillé dans notre guide pour [se référencer sur ChatGPT](/blog/apparaitre-chatgpt-client-cherche-entreprise).",
+            "Être décrit correctement par ces outils devient un sujet pour l’entreprise.",
           ],
         },
       ],
@@ -6806,7 +6805,7 @@ const schemaOrganization: ArticleWithTables = {
         "Organization décrit l’entreprise en tant qu’entité : sa raison sociale, sa marque, son site. LocalBusiness, qui est un sous-type d’Organization, décrit un lieu physique où cette entreprise reçoit des clients : un magasin, un cabinet, une agence, un restaurant.",
         "La règle pratique tient en une question : des clients viennent-ils dans vos locaux ? Si oui, votre établissement mérite un LocalBusiness, avec adresse, horaires, téléphone et zone desservie. Si non, par exemple pour un éditeur de logiciel ou une boutique en ligne sans magasin, Organization suffit.",
         "[La documentation Google sur LocalBusiness rend la propriété address obligatoire pour ce type, et recommande d’inclure autant de propriétés que possible pour améliorer le résultat proposé aux utilisateurs](https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=fr). À l’inverse, [pour Organization, Google précise qu’aucune propriété n’est obligatoire et recommande d’ajouter celles qui sont pertinentes](https://developers.google.com/search/docs/appearance/structured-data/organization?hl=fr).",
-        "Une entreprise à plusieurs établissements combine les deux : un bloc Organization pour le siège et la marque, puis un LocalBusiness par établissement, chacun relié à l’Organization par la propriété parentOrganization. Notre guide [GEO local](/blog/geo-local-guide-entreprises) détaille le cas des réseaux et des franchises.",
+        "Une entreprise à plusieurs établissements combine les deux : un bloc Organization pour le siège et la marque, puis un LocalBusiness par établissement, chacun relié à l’Organization par la propriété parentOrganization.",
       ],
       table: {
         caption: "Organization ou LocalBusiness : repères de choix",
@@ -6861,7 +6860,7 @@ const schemaOrganization: ArticleWithTables = {
           paragraphs: [
             "La propriété sameAs relie votre bloc Organization aux pages qui parlent officiellement de vous ailleurs : profil LinkedIn de l’entreprise, page Facebook, fiche Wikidata, annuaire professionnel de référence. Le moteur comprend que toutes ces traces désignent la même entité.",
             "Choisissez des profils actifs et cohérents avec le site : même nom, même adresse, même logo. Une fiche Wikidata n’est pertinente que si votre entreprise est documentée par des tiers : [Wikidata réserve ses entrées aux entités clairement identifiables qui peuvent être décrites à partir de références sérieuses et publiquement disponibles](https://www.wikidata.org/wiki/Wikidata:Notability).",
-            "C’est aussi là que le balisage rejoint la stratégie de sources : les IA croisent votre site avec ce que disent les tiers, comme l’explique notre article sur [les sources citées par les IA](/blog/sources-citees-ia-site-ne-suffit-pas).",
+            "C’est aussi là que le balisage rejoint la stratégie de sources : des informations cohérentes sur des sites tiers renforcent ce que votre site affirme.",
           ],
         },
       ],
