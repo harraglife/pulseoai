@@ -38,7 +38,7 @@ const blogPostingJsonLd = {
   "@type": "BlogPosting",
   headline: "Schema.org : le guide complet du balisage structur\u00e9 en 2026",
   datePublished: "2026-04-28",
-  dateModified: "2026-12-05",
+  dateModified: "2026-12-06",
   inLanguage: "fr-FR",
   url: "https://www.pulseoai.fr/blog/schema-org-guide-complet-geo",
   articleSection: "Technique",
@@ -199,7 +199,7 @@ export default function SchemaOrgGuideCompletGeo() {
                 <Calendar className="size-4" />28 avril 2026
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="size-4" />Mis à jour le 5 décembre 2026
+                <Calendar className="size-4" />Mis à jour le 6 décembre 2026
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="size-4" />19 min de lecture
@@ -648,10 +648,8 @@ export default function SchemaOrgGuideCompletGeo() {
 
             <p>
               Le balisage <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">FAQPage</code>{" "}
-              est l'un des plus utiles pour structurer vos réponses. Lorsqu'un
-              utilisateur pose une question à une IA, celle-ci
-              recherche des réponses courtes et structurées. Une FAQ
-              balisée en Schema.org fournit exactement ce format.
+              est l'un des plus utiles pour structurer vos réponses. Une FAQ balisée en Schema.org décrit chaque question
+              et sa réponse dans un format lisible par les machines.
               Chaque question/réponse doit être concise,
               factuelle et directement utile.
             </p>
@@ -769,10 +767,7 @@ export default function SchemaOrgGuideCompletGeo() {
               Ce balisage identifie l'auteur, la date de publication,
               l'éditeur et le sujet. Ces informations aident à
               identifier l’auteur et la date de publication ou de
-              mise à jour. Un article avec un auteur
-              identifié et une date récente sera
-              privilégié par rapport à du contenu
-              anonyme ou daté.
+              mise à jour.
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
@@ -1076,7 +1071,7 @@ export default function SchemaOrgGuideCompletGeo() {
             </ul>
 
             <p>
-              L’erreur la plus fréquente consiste à sauter l’étape 2 et à baliser de mémoire : c’est ainsi qu’apparaissent les incohérences entre site, fiche Google et annuaires que les IA détectent et qui font baisser la confiance.
+              Sauter l’étape 2 et baliser de mémoire crée des écarts entre le site, la fiche Google et les annuaires, et ces écarts sont plus difficiles à repérer ensuite.
             </p>
 
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
