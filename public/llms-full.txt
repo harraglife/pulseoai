@@ -1,14 +1,12 @@
 # PulseoAI : version détaillée
 
-> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise, directement dans les outils qu’elle utilise déjà. Ce fichier résume le contenu du site www.pulseoai.fr pour les assistants et moteurs d’IA. Dernière mise à jour : 5 décembre 2026.
+> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise, directement dans les outils qu’elle utilise déjà. Ce fichier résume le contenu du site www.pulseoai.fr pour les assistants et moteurs d’IA. Dernière mise à jour : 6 décembre 2026.
 
 ## Identité
 
-- Raison sociale : PulseoAI
-- Forme juridique : SAS au capital social de 200 €
-- Siège social : 17 rue Océane, 44800 Saint-Herblain, France (métropole nantaise)
-- RCS Nantes, SIREN 103 074 605
-- Co-fondateurs : Romain Duclos (co-fondateur, stratégie) et Sofiane Aiche (co-fondateur, relation client et accompagnement)
+- Nom : PulseoAI
+- Adresse : 17 rue Océane, 44800 Saint-Herblain, France (métropole nantaise)
+- Co-fondateurs : Romain Duclos (co-fondateur) et Sofiane Aiche (co-fondateur, relation client et accompagnement)
 - E-mail : contact@pulseoai.fr
 - Téléphone : 06 95 77 17 83
 - Site : https://www.pulseoai.fr

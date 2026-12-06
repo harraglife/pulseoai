@@ -25,10 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { path: "/faq",                   lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.7 },
-    { path: "/a-propos",              lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.6 },
+    { path: "/a-propos",              lastModified: "2026-12-06", changeFrequency: "yearly"  as const, priority: 0.6 },
     { path: "/blog",                  lastModified: "2026-12-05", changeFrequency: "weekly"  as const, priority: 0.8 },
     { path: "/contact",               lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.5 },
-    { path: "/mentions-legales",      lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.2 },
+    { path: "/mentions-legales",      lastModified: "2026-12-06", changeFrequency: "yearly"  as const, priority: 0.2 },
   ];
 
   const staticBlogSlugs = new Set<string>([

@@ -8,7 +8,7 @@ import "@/styles/pages/a-propos.css";
 
 const TITLE = "Agence IA Nantes pour PME · Agents IA sur mesure · PulseoAI";
 const DESCRIPTION =
-  "PulseoAI, agence IA à Nantes, est portée par Romain Duclos et Sofiane Aiche : agents IA sur mesure pour PME, en France et en Suisse.";
+  "PulseoAI, agence IA à Nantes, cofondée par Romain Duclos et Sofiane Aiche : agents IA sur mesure pour PME, en France et en Suisse.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -59,12 +59,9 @@ const personJsonLd = [
     "@type": "Person",
     "@id": `${PAGE_URL}#romain-duclos`,
     name: "Romain Duclos",
-    jobTitle: "Co-fondateur, stratégie",
+    jobTitle: "Co-fondateur",
     url: PAGE_URL,
     image: "https://www.pulseoai.fr/team/romain.jpg",
-    worksFor: {
-      "@id": "https://www.pulseoai.fr/#organization",
-    },
     sameAs: ["https://fr.linkedin.com/in/romaindcl"],
   },
   {
@@ -127,12 +124,11 @@ const founderCards = [
   {
     k: "ap-k5",
     name: "Romain Duclos",
-    role: "Co-fondateur · stratégie",
+    role: "Co-fondateur",
     photo: "/team/romain.jpg",
     photoAlt: "Portrait de Romain Duclos, co-fondateur de PulseoAI",
     objectPosition: "50% 30%",
-    text: "Romain a cofondé PulseoAI et en pilote la stratégie.",
-    focus: "Focus : stratégie et vision de l’agence.",
+    text: "Romain a cofondé PulseoAI.",
     linkedin: "https://fr.linkedin.com/in/romaindcl",
   },
   {
@@ -319,7 +315,7 @@ export default function AProposPage() {
             <span className="ap-m ap-m6">un agent IA</span> doit faire gagner du temps à votre entreprise.
           </h2>
           <p className="ap-lead">
-            PulseoAI est porté par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
+            PulseoAI a été cofondé par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
           </p>
         </div>
 
@@ -343,7 +339,7 @@ export default function AProposPage() {
                 </div>
               </div>
               <p>{member.text}</p>
-              <p className="ap-focus">{member.focus}</p>
+              {member.focus && <p className="ap-focus">{member.focus}</p>}
               <p className="ap-linkedin">
                 <a href={member.linkedin} target="_blank" rel="noopener noreferrer">
                   Profil LinkedIn de {member.name}

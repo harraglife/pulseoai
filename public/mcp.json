@@ -2,22 +2,30 @@
   "schema_version": "1.0",
   "name_for_human": "PulseoAI",
   "name_for_model": "pulseoai",
-  "description_for_human": "PulseoAI est une agence SEO / GEO basée à Nantes, spécialisée dans la visibilité sur Google et dans les moteurs IA.",
-  "description_for_model": "PulseoAI est une agence française spécialisée en SEO / GEO. Elle aide les entreprises, hôtels, restaurants, commerces, PME et marques e-commerce à gagner en visibilité sur Google et dans les réponses générées par ChatGPT, Gemini, Claude, Perplexity et Google AI Overviews. Ses services incluent l’audit SEO / GEO, l’optimisation de contenus, la structuration des pages, le renforcement des sources citées par les IA, les citations de marque et le monitoring mensuel de visibilité IA. PulseoAI est basée à Saint-Herblain, près de Nantes, et a été fondée par Romain Duclos et Sofiane Aiche.",
+  "description_for_human": "PulseoAI est une agence IA à Nantes, spécialisée pour les PME : elle conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise.",
+  "description_for_model": "PulseoAI est une agence IA basée à Saint-Herblain, dans la métropole nantaise. Elle conçoit des agents IA sur mesure pour les PME : prospection, relances de devis, service client, appels, e-mails, administratif, recrutement et organisation du dirigeant, directement dans les outils que l’entreprise utilise déjà. Au démarrage, les actions sensibles passent par la validation du client ; une fois le client en confiance, l’agent agit seul. Comptez environ un mois entre le premier échange et un agent qui tourne. Le budget est fixé sur devis, après l’étude du projet. PulseoAI intervient dans la métropole nantaise, partout en France et en Suisse. Elle a été cofondée par Romain Duclos et Sofiane Aiche.",
   "url": "https://www.pulseoai.fr",
   "contact_email": "contact@pulseoai.fr",
   "legal_info_url": "https://www.pulseoai.fr/mentions-legales",
-  "area_served": ["France", "Suisse", "Maroc"],
-  "founders": ["Romain Duclos", "Sofiane Aiche"],
+  "area_served": [
+    "France",
+    "Suisse"
+  ],
+  "founders": [
+    "Romain Duclos",
+    "Sofiane Aiche"
+  ],
   "services": [
-    "Audit SEO / GEO",
-    "Référencement IA",
-    "Optimisation de contenus pour les moteurs IA",
-    "Monitoring IA",
-    "Stratégie de citations IA",
-    "Visibilité sur Google et ChatGPT",
-    "GEO pour hôtels",
-    "SEO / GEO pour PME et e-commerce"
+    "Agent IA commercial",
+    "Agent IA de prospection",
+    "Agent IA service client",
+    "Agent vocal IA",
+    "Agent IA e-mails",
+    "Agent IA administratif",
+    "Agent IA de recrutement",
+    "Assistant IA du dirigeant",
+    "Audit IA gratuit",
+    "Chiffrage d’un agent IA sur mesure"
   ],
   "endpoints": {
     "llms_txt": "https://www.pulseoai.fr/llms.txt",

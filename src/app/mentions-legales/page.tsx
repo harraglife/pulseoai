@@ -50,17 +50,11 @@ const sections = [
     content: (
       <>
         <p>
-          Le site pulseoai.fr est édité par PulseoAI, SAS au capital social de 200 €.
+          Le site pulseoai.fr est édité par PulseoAI.
         </p>
         <ul className="mt-4 space-y-2">
-          <li>Raison sociale : PulseoAI</li>
-          <li>Forme juridique : SAS</li>
-          <li>Capital social : 200 €</li>
-          <li>Siège social : 17 rue Océane, 44800 Saint-Herblain, France</li>
-          <li>RCS : Nantes</li>
-          <li>SIREN : 103 074 605</li>
-          <li>Activité : Conseil pour les affaires et autres conseils de gestion</li>
-          <li>Code NAF / APE : 70.22Z</li>
+          <li>Nom : PulseoAI</li>
+          <li>Adresse : 17 rue Océane, 44800 Saint-Herblain, France</li>
           <li>Email : contact@pulseoai.fr</li>
         </ul>
       </>
@@ -70,8 +64,8 @@ const sections = [
     title: "Direction de la publication",
     content: (
       <>
-        <p>Le directeur de la publication du site est Romain Duclos.</p>
-        <p className="mt-3">Dirigeants : Romain Duclos et Sofiane Aiche, co-fondateurs.</p>
+        <p>Le directeur de la publication du site est Sofiane Aiche.</p>
+        <p className="mt-3">Co-fondateurs : Romain Duclos et Sofiane Aiche.</p>
       </>
     ),
   },

@@ -53,7 +53,6 @@ export function OrganizationJsonLd() {
       { "@type": "Person", name: "Romain Duclos", jobTitle: "Co-fondateur" },
       { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Co-fondateur" },
     ],
-    foundingDate: "2026-01-15",
     foundingLocation: { "@type": "Place", name: "Nantes, France" },
     sameAs: SAME_AS,
   };
