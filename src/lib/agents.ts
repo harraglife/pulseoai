@@ -478,7 +478,7 @@ export const AGENTS: Agent[] = [
       },
       {
         title: "Ce qu’il fait seul, et à partir de quand",
-        text: "Au démarrage, il ne répond pas en votre nom aux messages engageants et ne valide aucun paiement sans votre accord. Une fois que vous êtes en confiance, vous choisissez ce qu’il peut faire seul : comme [l’agent IA e-mails](/agents-ia/agent-emails), il envoie alors seul les e-mails que vous lui confiez.",
+        text: "Au démarrage, il ne répond pas en votre nom aux messages engageants et ne valide aucun paiement sans votre accord. Une fois que vous êtes en confiance, vous choisissez ce qu’il peut faire seul : comme [l’agent IA e-mails](/agents-ia/agent-emails), il envoie alors seul les e-mails que vous lui confiez. [Un cas réel dans une PME suisse : voir l’article](/blog/assistant-ia-dirigeant-pme).",
       },
     ],
     start:

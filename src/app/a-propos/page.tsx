@@ -198,7 +198,7 @@ export default function AProposPage() {
           </h1>
 
           <p className="ap-lead">
-            Nous sommes une agence IA basée à Saint-Herblain, près de Nantes. Nous concevons des agents IA qui prennent en charge les tâches répétitives des PME, partout en France et en Suisse. PulseoAI est en activité et accepte de nouveaux projets.
+            PulseoAI : agence IA Nantes sur mesure, spécialisée pour les PME. Nous sommes une agence IA basée à Saint-Herblain, près de Nantes. Nous concevons des agents IA qui prennent en charge les tâches répétitives des PME, partout en France et en Suisse. PulseoAI est en activité et accepte de nouveaux projets.
           </p>
 
           <div className="ap-chips">

@@ -18,9 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/agents-ia/outils-connectes", lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/audit-ia-gratuit",      lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     // Une page par agent IA (spec Semchat du 5 décembre 2026).
+    // Date de la dernière vraie modification, par page (6 décembre : lien vers l'article assistant).
     ...AGENTS.map((a) => ({
       path: `/agents-ia/${a.slug}`,
-      lastModified: "2026-12-05",
+      lastModified: a.slug === "assistant-dirigeant" ? "2026-12-06" : "2026-12-05",
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

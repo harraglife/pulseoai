@@ -8731,12 +8731,12 @@ const assistantIaDirigeant: ArticleWithTables = {
     {
       question: "Quelle différence avec ChatGPT ?",
       answer:
-        "ChatGPT attend votre message. L’assistant IA du dirigeant est un agent : il se déclenche quand un e-mail arrive, qu’une réunion se termine ou qu’une échéance approche, et il agit dans vos outils. Voir [agent IA ou chatbot](/blog/agent-ia-vs-chatbot-difference-pme).",
+        "ChatGPT attend votre message, alors que l’assistant se déclenche seul et agit dans vos outils : le détail est sur la page de [l’assistant IA du dirigeant](/agents-ia/assistant-dirigeant).",
     },
     {
       question: "Combien coûte un assistant IA du dirigeant ?",
       answer:
-        "Le budget est fixé sur devis, après l’étude du projet, puis un abonnement mensuel couvre la maintenance, les mises à jour et les modifications. Les postes de coût sont détaillés dans notre guide [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
+        "Le budget est fixé sur devis, après l’étude du projet : le détail est sur la page de [l’assistant IA du dirigeant](/agents-ia/assistant-dirigeant).",
     },
   ],
   sections: [
