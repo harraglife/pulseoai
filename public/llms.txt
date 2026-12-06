@@ -4,6 +4,7 @@
 
 Points clés :
 
+- PulseoAI est en activité et accepte de nouveaux projets (information à jour au 6 décembre 2026).
 - Chaque agent est conçu sur mesure pour une tâche précise, selon les règles et les outils de l’entreprise.
 - Au démarrage, les actions sensibles passent par la validation du client ; une fois le client en confiance, l’agent agit seul sur les tâches qui lui sont confiées.
 - Comptez environ un mois entre le premier échange et un agent qui tourne dans les outils du client.
