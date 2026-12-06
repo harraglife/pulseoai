@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import "@/styles/pages/home.css";
+import { HeroStepForm } from "@/components/hero-step-form";
 
 /**
  * PAGE D'ACCUEIL
@@ -127,7 +128,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
       />
 
-      <section className="th-hero">
+      <section className="th-hero th-hero-split">
         <div className="th-inner">
           <h1 className="th-title">
             <span className="th-mark">
@@ -165,6 +166,11 @@ export default function Home() {
             <Link href="/agents-ia" className="th-btn th-btn-ghost">
               <span>Recruter mon agent IA</span>
             </Link>
+          </div>
+
+          {/* formulaire en 3 étapes, dans un cadre crayon, à droite sur grand écran */}
+          <div className="th-aside">
+            <HeroStepForm />
           </div>
 
           <ul className="th-chips" aria-label="Nos engagements">
