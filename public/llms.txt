@@ -52,6 +52,7 @@ Points clés :
 - [Agent IA comptabilité](https://www.pulseoai.fr/blog/agent-ia-comptabilite-pme)
 - [Agent IA recrutement PME](https://www.pulseoai.fr/blog/agent-ia-recrutement-pme-trier-candidatures)
 - [Agent IA pour devis et relances](https://www.pulseoai.fr/blog/agent-ia-artisan-devis-relances)
+- [Assistant IA du dirigeant : ce qu’il peut vraiment prendre en charge](https://www.pulseoai.fr/blog/assistant-ia-dirigeant-pme)
 
 ## Secteurs, cadre et budget
 

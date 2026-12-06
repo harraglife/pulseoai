@@ -186,6 +186,7 @@ Sous 48 h maximum, souvent plus vite.
 - [Agent IA comptabilité : ce qu’il automatise dans une PME](https://www.pulseoai.fr/blog/agent-ia-comptabilite-pme) : Factures fournisseurs, relances, rapprochement bancaire, clôture : ce qu’un agent IA comptabilité automatise dans une PME, et ses limites.
 - [Agent IA recrutement PME : trier, répondre, planifier sans dérive](https://www.pulseoai.fr/blog/agent-ia-recrutement-pme-trier-candidatures) : Ce qu’un agent IA de recrutement fait pour une PME : tri des candidatures, réponses, entretiens, limites, règles Code du travail, CNIL et AI Act.
 - [Agent IA pour devis et relances : PME et artisans](https://www.pulseoai.fr/blog/agent-ia-artisan-devis-relances) : Ce qu’un agent IA fait vraiment pour un artisan du bâtiment : demandes, devis, relances, suivi de chantier, avis. Limites et mise en place.
+- [Assistant IA du dirigeant : ce qu’il peut vraiment prendre en charge](https://www.pulseoai.fr/blog/assistant-ia-dirigeant-pme) : Agenda, e-mails, comptes rendus, suivi des projets, répartition des tâches : ce qu’un assistant IA du dirigeant prend en charge, avec un cas réel en Suisse.
 
 ### Secteurs, cadre et budget
 

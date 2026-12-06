@@ -47,6 +47,8 @@ const GUIDE_BLOCKS: { nom: string; cls: string; items?: string[]; guides: { href
       guide("combien-coute-agent-ia-pme"),
       { href: "/aides-financement-agent-ia-pays-de-la-loire", label: "Aides pour financer un agent IA en Pays de la Loire" },
       guide("agence-agents-ia-comment-choisir-prestataire"),
+      guide("cout-integration-ia-pme-budget"),
+      guide("agent-vocal-ia-transfert-conseiller-humain-comparer"),
     ],
   },
   {
@@ -84,7 +86,7 @@ const FAQ = [
   },
   {
     q: "Qui garde le contrôle ?",
-    a: "Vous. L'agent travaille dans les outils de votre entreprise, avec les accès que vous lui donnez, et vous pouvez les retirer à tout moment. Chaque automatisation est réversible et le périmètre reste défini par vous.",
+    a: "Vous. L'agent travaille dans les outils de votre entreprise, avec les accès que vous lui donnez, et vous pouvez les retirer à tout moment. Chaque action de l'agent est réversible et le périmètre reste défini par vous.",
   },
   {
     q: "Que se passe-t-il pendant le mois de mise en place ?",
@@ -190,7 +192,7 @@ export default function AgentsIaPage() {
               ouvrir les bons accès : connecter l’IA à son CRM pour qu’elle
               retrouve un historique, à la messagerie pour qu’elle lise une
               demande, à l’outil de facturation pour qu’elle sache ce qui reste
-              impayé. C’est ce qui transforme un assistant en automatisation sur
+              impayé. C’est ce qui transforme un assistant en agent IA sur
               mesure, ancrée dans le quotidien de votre entreprise.
             </p>
           </div>
@@ -418,8 +420,8 @@ export default function AgentsIaPage() {
               <span className="pa-mark pa-mark-vert">ne fait pas</span>
             </h2>
             <p className="pa-text">
-              Une automatisation sur mesure n’a d’intérêt que si vous savez aussi
-              où elle s’arrête. Voici ce que nous ne promettons pas.
+              Un agent IA sur mesure n’a d’intérêt que si vous savez aussi
+              où il s’arrête. Voici ce que nous ne promettons pas.
             </p>
 
             <div className="pa-duo">
@@ -509,9 +511,10 @@ export default function AgentsIaPage() {
               Pour aller plus loin, lisez notre guide{" "}
               <Link href="/blog/comment-utiliser-ia-entreprise">
                 comment utiliser l’IA dans son entreprise
-              </Link>{" "}
-              et notre comparatif{" "}
-              <Link href="/blog/outils-ia-pme">quels outils IA pour une PME</Link>.
+              </Link>
+              , notre comparatif{" "}
+              <Link href="/blog/outils-ia-pme">quels outils IA pour une PME</Link> et notre article sur{" "}
+              <Link href="/blog/dots-openai-agents-ia-pme">ce que les agents Dots d’OpenAI changent pour une PME</Link>.
             </p>
           </div>
         </section>

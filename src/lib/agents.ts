@@ -150,6 +150,7 @@ export const AGENTS: Agent[] = [
       "Répondre au premier niveau sur les questions qui reviennent chaque semaine",
       "Rassembler et résumer les avis clients",
     ],
+    cardGuide: { href: "/blog/agent-ia-whatsapp-business-pme", label: "Lire le guide : agent IA sur WhatsApp Business" },
     sections: [
       {
         title: "Ce que l’agent traite",
@@ -292,6 +293,7 @@ export const AGENTS: Agent[] = [
       "Automatiser la relance des factures impayées, avec le ton adapté au retard",
       "Automatiser la facturation récurrente et le suivi des acomptes",
     ],
+    cardGuide: { href: "/blog/agent-ia-comptabilite-pme", label: "Lire le guide : agent IA comptabilité dans une PME" },
     sections: [
       {
         title: "Les tâches de bureau répétitives",
@@ -435,8 +437,9 @@ export const AGENTS: Agent[] = [
     cardItems: [
       "Construire un rapport de situation à partir de plusieurs outils",
       "Suivre votre marché et vos concurrents sans y passer vos soirées",
-      "Automatisation de workflow entre vos outils de pilotage",
+      "Faire circuler l’information entre vos outils de pilotage",
     ],
+    cardGuide: { href: "/blog/assistant-ia-dirigeant-pme", label: "Lire le guide : ce qu’un assistant IA du dirigeant prend en charge" },
     sections: [
       {
         title: "Ce que l’assistant prend en charge",

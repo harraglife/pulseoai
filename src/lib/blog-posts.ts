@@ -2839,6 +2839,7 @@ const blogSectionPlan: Array<{
       "agent-ia-comptabilite-pme",
       "agent-ia-recrutement-pme-trier-candidatures",
       "agent-ia-artisan-devis-relances",
+      "assistant-ia-dirigeant-pme",
     ],
   },
   {
@@ -2858,9 +2859,9 @@ const blogSectionPlan: Array<{
   },
   {
     id: "ressources",
-    title: "Ressources : visibilité Google et IA",
-    navLabel: "Ressources",
-    mark: "Google et IA",
+    title: "Guides techniques : balisage, llms.txt et suivi des IA",
+    navLabel: "Guides techniques",
+    mark: "Guides techniques",
     intro:
       "Des guides techniques pour suivre la place de votre entreprise dans les réponses des IA et rendre votre site plus lisible par les moteurs : outils de mesure, balisage Schema.org, fichier llms.txt.",
     slugs: [

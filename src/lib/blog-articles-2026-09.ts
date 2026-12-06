@@ -8688,6 +8688,138 @@ const agentIaOuEmbauche: ArticleWithTables = {
   ],
 };
 
+const assistantIaDirigeant: ArticleWithTables = {
+  // Article sur le modèle Semchat du 6 décembre 2026. Cas réel fourni par Sofiane (client anonyme, PME en Suisse) ; aucun autre chiffre.
+  slug: "assistant-ia-dirigeant-pme",
+  title: "Assistant IA du dirigeant : ce qu’il peut vraiment prendre en charge",
+  seoTitle: "Assistant IA du dirigeant : ce qu’il prend en charge",
+  titleWithoutBrand: true,
+  description:
+    "Agenda, e-mails, comptes rendus, suivi des projets, répartition des tâches : ce qu’un assistant IA du dirigeant prend en charge, avec un cas réel en Suisse.",
+  date: "6 décembre 2026",
+  dateModified: "6 décembre 2026",
+  readingTime: "5 min",
+  category: "Agents IA",
+  articleSection: "Agents IA",
+  keywords: [
+    "assistant IA du dirigeant",
+    "assistant IA dirigeant PME",
+    "assistant IA chef d’entreprise",
+    "assistant IA Outlook Teams",
+    "agent IA dirigeant",
+  ],
+  intro:
+    "Un assistant IA du dirigeant prend en charge les tâches qui morcellent la journée : l’agenda, le tri des e-mails, les comptes rendus de réunion, le suivi des dossiers et des projets, les relances et la répartition des tâches dans l’équipe. Les décisions et les engagements restent les vôtres. Nous concevons ces assistants sur mesure pour les PME, à Nantes, en Loire-Atlantique, partout en France et en Suisse.",
+  relatedSlugs: ["agent-ia-outlook-gestion-emails-pme", "agent-ia-vs-chatbot-difference-pme", "agent-ia-ou-embauche-pme"],
+  faqTitle: "Questions fréquentes",
+  faqItems: [
+    {
+      question: "Un assistant IA peut-il envoyer des e-mails à ma place ?",
+      answer:
+        "Oui, quand vous l’avez décidé. Au démarrage, il prépare les messages qui engagent l’entreprise et vous les validez ; une fois que vous êtes en confiance, vous choisissez ceux qu’il envoie seul.",
+    },
+    {
+      question: "Fonctionne-t-il avec Microsoft 365 et Teams ?",
+      answer:
+        "Oui. Dans le cas décrit sur cette page, l’assistant travaille dans Outlook, le calendrier et Teams. Il peut aussi travailler avec Gmail et Google Agenda.",
+    },
+    {
+      question: "Combien de temps faut-il pour le mettre en place ?",
+      answer:
+        "Comptez environ un mois entre le premier échange et un assistant qui tourne dans vos outils : cadrage, accès, construction, puis tests sur vos vrais dossiers.",
+    },
+    {
+      question: "Quelle différence avec ChatGPT ?",
+      answer:
+        "ChatGPT attend votre message. L’assistant IA du dirigeant est un agent : il se déclenche quand un e-mail arrive, qu’une réunion se termine ou qu’une échéance approche, et il agit dans vos outils. Voir [agent IA ou chatbot](/blog/agent-ia-vs-chatbot-difference-pme).",
+    },
+    {
+      question: "Combien coûte un assistant IA du dirigeant ?",
+      answer:
+        "Le budget est fixé sur devis, après l’étude du projet, puis un abonnement mensuel couvre la maintenance, les mises à jour et les modifications. Les postes de coût sont détaillés dans notre guide [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme).",
+    },
+  ],
+  sections: [
+    {
+      title: "Ce qu’un assistant IA du dirigeant prend en charge",
+      paragraphs: [
+        "Ce sont les tâches qui reviennent chaque jour et qui coupent la journée d’un dirigeant en petits morceaux. L’assistant les prend en charge dans vos outils, selon les règles écrites avec vous.",
+      ],
+      bullets: [
+        "L’agenda : il prépare la semaine, repère les conflits entre deux rendez-vous et rassemble les documents utiles avant chaque réunion.",
+        "Le tri des e-mails : il classe les messages qui arrivent, résume ceux qui demandent une décision et prépare les réponses.",
+        "Les comptes rendus de réunion : il les rédige et les transmet aux personnes concernées.",
+        "La répartition des tâches : à partir des e-mails qui arrivent, il attribue chaque tâche à la bonne personne de l’équipe.",
+        "Le suivi des dossiers et des projets : il tient la liste des sujets ouverts et signale ceux qui attendent une réponse.",
+        "Les relances : il prépare et envoie les relances sur les sujets restés sans réponse.",
+      ],
+      closing: [
+        "Le détail de sa journée, heure par heure, est sur la page de [l’assistant IA du dirigeant](/agents-ia/assistant-dirigeant).",
+      ],
+    },
+    {
+      title: "Un cas réel : l’assistant d’un dirigeant de PME en Suisse",
+      paragraphs: [
+        "Un dirigeant de PME en Suisse nous a confié une grande partie de ces tâches. Son entreprise travaille avec les outils Microsoft : Outlook pour les e-mails, le calendrier, et Teams pour l’équipe. L’assistant a été branché sur ces outils.",
+      ],
+      bullets: [
+        "Ce que l’assistant fait seul : les résumés, les comptes rendus de réunion, le tri des e-mails, et l’attribution des tâches à chaque membre de l’équipe à partir des seuls e-mails qui arrivent.",
+        "Ce qu’il prend aussi en charge : l’agenda, le suivi des dossiers et des projets, les relances et l’envoi des e-mails.",
+        "La mise en place : environ un mois entre le premier échange et l’assistant en service.",
+        "Le temps gagné : une vingtaine d’heures par semaine, selon l’estimation faite avec le dirigeant.",
+      ],
+      closing: [
+        "Ce que le dirigeant en retient : il a pu se libérer du temps pour se concentrer sur les tâches à plus forte valeur ajoutée.",
+        "Pour un projet en Suisse, notre page [agent IA pour PME en Suisse](/agent-ia-pme-suisse) liste ce qu’il faut vérifier avant de démarrer : données, langue et règles locales.",
+      ],
+    },
+    {
+      title: "Ce qui reste humain",
+      paragraphs: [
+        "L’assistant prépare et exécute, mais certaines décisions ne lui reviennent pas. On les écrit dès le cadrage.",
+      ],
+      bullets: [
+        "Les décisions qui engagent l’entreprise : un devis, un prix, un contrat.",
+        "Les paiements : il n’en valide aucun sans votre accord.",
+        "Les réponses sensibles : un client mécontent, un litige, un sujet confidentiel.",
+        "Le management de l’équipe et les arbitrages entre priorités.",
+      ],
+      closing: [
+        "Au démarrage, les actions sensibles passent par votre validation ; une fois que vous êtes en confiance, vous choisissez ce que l’assistant fait seul.",
+      ],
+    },
+    {
+      title: "Les outils dans lesquels il travaille",
+      paragraphs: [
+        "L’assistant ne vous fait pas changer d’outils : il travaille dans ceux de votre entreprise, avec les accès que vous lui donnez et que vous pouvez retirer à tout moment.",
+      ],
+      bullets: [
+        "La messagerie : Outlook ou Gmail.",
+        "L’agenda : le calendrier Outlook ou Google Agenda.",
+        "La messagerie d’équipe : Teams, comme dans le cas décrit plus haut.",
+        "Le suivi des dossiers : votre CRM ou un tableur.",
+      ],
+      closing: [
+        "La liste des logiciels compatibles est sur notre page [agent IA et vos outils](/agents-ia/outils-connectes). Pour la boîte mail seule, voir notre guide de l’[agent IA pour Outlook](/blog/agent-ia-outlook-gestion-emails-pme).",
+      ],
+    },
+    {
+      title: "Combien coûte un assistant IA du dirigeant",
+      paragraphs: [
+        "Le budget est fixé sur devis, après l’étude du projet, avant tout lancement. Un abonnement mensuel couvre ensuite la maintenance, les mises à jour et les modifications. Il n’y a pas de prix catalogue : le budget dépend des tâches confiées et des outils à brancher.",
+        "Les postes de coût sont détaillés dans notre guide [combien coûte un agent IA pour une PME](/blog/combien-coute-agent-ia-pme). Si vous hésitez entre un assistant et un recrutement, lisez [agent IA ou embauche](/blog/agent-ia-ou-embauche-pme).",
+      ],
+    },
+    {
+      title: "Par où commencer",
+      paragraphs: [
+        "Listez les tâches qui vous prennent le plus de temps chaque semaine, puis commencez par une seule, par exemple le tri des e-mails ou les comptes rendus. On peut le faire ensemble pendant l’[audit IA gratuit](/audit-ia-gratuit), un échange d’environ 30 minutes, en visio ou par téléphone.",
+        "Vous préférez décrire votre besoin directement ? [Parler de mon projet](/contact), ou découvrir [nos agents IA pour PME](/agents-ia).",
+      ],
+    },
+  ],
+};
+
 export const septemberArticles: Record<string, BlogArticle> = {
   [suivreVisibilite.slug]: suivreVisibilite,
   [agentIaSurMesure.slug]: agentIaSurMesure,
@@ -8724,9 +8856,19 @@ export const septemberArticles: Record<string, BlogArticle> = {
   [agentIaWhatsapp.slug]: agentIaWhatsapp,
   [premierAgentIa.slug]: premierAgentIa,
   [agentIaOuEmbauche.slug]: agentIaOuEmbauche,
+  [assistantIaDirigeant.slug]: assistantIaDirigeant,
 };
 
 export const septemberPosts: BlogPostMeta[] = [
+  {
+    slug: assistantIaDirigeant.slug,
+    title: assistantIaDirigeant.title,
+    seoTitle: assistantIaDirigeant.seoTitle,
+    description: assistantIaDirigeant.description,
+    date: assistantIaDirigeant.date,
+    readingTime: assistantIaDirigeant.readingTime,
+    category: assistantIaDirigeant.category,
+  },
   {
     slug: agentIaOuEmbauche.slug,
     title: agentIaOuEmbauche.title,
