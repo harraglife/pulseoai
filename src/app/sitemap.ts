@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       // Date de dernière modification de l'article quand elle existe (remarque Semchat du 5 décembre 2026).
-      lastModified: isoDay(parseFrenchDate(getNewBlogArticleBySlug(post.slug)?.dateModified ?? post.date)),
+      lastModified: isoDay(parseFrenchDate(getNewBlogArticleBySlug(post.slug)?.dateModified ?? post.dateModified ?? post.date)),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));

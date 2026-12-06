@@ -6727,7 +6727,7 @@ const schemaOrganization: ArticleWithTables = {
       "Le balisage Schema.org Organization est un bloc de données structurées, le plus souvent en JSON-LD, qui décrit une entreprise ou une organisation : nom officiel, URL, logo, description, adresse, contact, date de création, identifiants comme le SIREN et profils officiels via sameAs. Placé sur la page d’accueil ou la page À propos, il aide Google à distinguer votre entité, à afficher votre logo et votre fiche info, et donne aux moteurs IA une source fiable pour vous décrire. LocalBusiness en est le sous-type pour un établissement physique.",
   },
   contextualLinks: [
-    { label: "le guide Schema.org pour le GEO", href: "/blog/schema-org-guide-complet-geo" },
+    { label: "le guide complet Schema.org", href: "/blog/schema-org-guide-complet-geo" },
     { label: "tester son balisage Schema.org", href: "/blog/tester-balisage-schema-org-validateur" },
     { label: "se référencer sur ChatGPT", href: "/blog/apparaitre-chatgpt-client-cherche-entreprise" },
     { label: "les sources citées par les IA", href: "/blog/sources-citees-ia-site-ne-suffit-pas" },
@@ -6773,7 +6773,7 @@ const schemaOrganization: ArticleWithTables = {
         "Le balisage Schema.org Organization est une fiche descriptive de votre entreprise, écrite dans le vocabulaire Schema.org et insérée dans le code de votre site. Les moteurs de recherche et les IA la lisent pour identifier votre entité sans deviner.",
         "Schema.org est le vocabulaire commun des données structurées sur le web. [Le site Schema.org indique que son vocabulaire compte aujourd’hui 826 types et 1 540 propriétés](https://schema.org/docs/schemas.html), et Organization est l’un des types les plus utilisés par les entreprises.",
         "[Schema.org précise que ce vocabulaire est né d’une initiative des entreprises fondatrices Google, Microsoft, Yahoo et Yandex, puis s’est ouvert à la communauté du web](https://schema.org/docs/about.html). C’est ce qui en fait un standard lu par tous les moteurs, et non une spécificité de Google.",
-        "Concrètement, le bloc prend la forme d’un script JSON-LD dans l’en-tête de la page. Notre [guide Schema.org pour le GEO](/blog/schema-org-guide-complet-geo) replace ce type parmi les autres balisages utiles.",
+        "Concrètement, le bloc prend la forme d’un script JSON-LD dans l’en-tête de la page. Notre [guide complet Schema.org](/blog/schema-org-guide-complet-geo) replace ce type parmi les autres balisages utiles.",
       ],
       bullets: [
         "Un type : Organization, ou un sous-type comme LocalBusiness, Corporation ou ProfessionalService",

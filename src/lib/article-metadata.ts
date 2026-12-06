@@ -458,7 +458,7 @@ export const articleMetadataBySlug: Record<string, ArticleSchemaEnhancement> = {
   "schema-org-guide-complet-geo": {
     about: {
       "@type": "Thing",
-      name: "Schema.org pour GEO",
+      name: "Balisage Schema.org",
       description:
         "Utiliser Schema.org et JSON-LD pour aider Google et les moteurs IA à comprendre un site.",
     },

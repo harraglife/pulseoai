@@ -46,7 +46,6 @@ const blogPostingJsonLd = {
     "Schema.org",
     "données structurées",
     "référencement IA",
-    "SEO / GEO",
     "Google AI Overviews",
     "ChatGPT",
     "llms.txt",
@@ -270,8 +269,8 @@ export default function SchemaOrgGuideCompletGeo() {
               enrichis de Google. Il peut aussi servir de fiche d’identité à
               d’autres systèmes, dont des assistants IA.{" "}
               <a href="https://searchengineland.com/microsoft-bing-copilot-use-schema-for-its-llms-453455" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">D’après le compte rendu de Search Engine Land d’une intervention de Fabrice Canel au SMX Munich, Microsoft utilise le balisage schema pour aider ses modèles de langage à comprendre les contenus</a>.
-              Un établissement décrit sans ambiguïté part donc avec un avantage sur
-              un concurrent dont l’IA doit deviner l’activité et l’adresse.
+              Un établissement décrit sans ambiguïté évite que l’IA doive deviner
+              son activité et son adresse.
             </p>
 
             <ul className="space-y-2 pl-5 text-[15px] leading-7 text-navy/68">
@@ -285,7 +284,6 @@ export default function SchemaOrgGuideCompletGeo() {
               Object Notation for Linked Data). Il s'insère dans
               une balise <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">&lt;script type=&quot;application/ld+json&quot;&gt;</code>{" "}
               directement dans le HTML de la page. <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=fr" target="_blank" rel="noopener noreferrer" className="font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark">Google indique accepter JSON-LD, les microdonnées et RDFa, et recommande JSON-LD parce qu’il est le plus simple à mettre en œuvre et à gérer à grande échelle</a>.
-              Les moteurs IA qui lisent le HTML y accèdent tout aussi facilement.
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
@@ -317,7 +315,7 @@ export default function SchemaOrgGuideCompletGeo() {
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
-              Quel type Schema.org choisir selon votre activité ?
+              Quel type retenir pour votre activité ?
             </h3>
 
             <p>
@@ -577,8 +575,8 @@ export default function SchemaOrgGuideCompletGeo() {
               comptables, agences marketing, consultants et toute
               activité de service professionnel. Il permet de
               décrire vos domaines d'expertise et votre zone
-              d'intervention, deux informations que les IA utilisent
-              pour les recommandations géolocalisées.
+              d'intervention, deux informations qui situent
+              l’activité pour les moteurs.
             </p>
 
             <div className="bg-navy/5 rounded-lg p-4 sm:p-6 my-6 overflow-x-auto">
@@ -650,7 +648,7 @@ export default function SchemaOrgGuideCompletGeo() {
 
             <p>
               Le balisage <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">FAQPage</code>{" "}
-              est l'un des plus utiles pour le GEO. Lorsqu'un
+              est l'un des plus utiles pour structurer vos réponses. Lorsqu'un
               utilisateur pose une question à une IA, celle-ci
               recherche des réponses courtes et structurées. Une FAQ
               balisée en Schema.org fournit exactement ce format.
@@ -702,8 +700,7 @@ export default function SchemaOrgGuideCompletGeo() {
             <p>
               Le type <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">HowTo</code>{" "}
               est conçu pour les guides étape par étape.
-              Les IA apprécient ce format car il leur permet de
-              fournir des réponses organisées et actionables.
+              Ce format décrit des étapes lisibles par les machines.
               Si votre site propose des tutoriels ou des processus (par
               exemple « Comment réserver une table » ou
               « Comment accéder à l'hôtel depuis
@@ -770,9 +767,9 @@ export default function SchemaOrgGuideCompletGeo() {
               balisage <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">Article</code>{" "}
               ou <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">BlogPosting</code>.
               Ce balisage identifie l'auteur, la date de publication,
-              l'éditeur et le sujet. Les IA utilisent ces
-              informations pour évaluer la fiabilité et la
-              fraîcheur du contenu. Un article avec un auteur
+              l'éditeur et le sujet. Ces informations aident à
+              identifier l’auteur et la date de publication ou de
+              mise à jour. Un article avec un auteur
               identifié et une date récente sera
               privilégié par rapport à du contenu
               anonyme ou daté.
@@ -787,19 +784,18 @@ export default function SchemaOrgGuideCompletGeo() {
             </p>
 
             <p>
-              Trois détails font la différence pour les IA : une date de modification sincère, mise à jour seulement quand le texte change, un auteur identifiable avec une page de présentation, et une description qui résume la réponse de l’article en une phrase. Le présent article applique exactement ce schéma.
+              Trois détails rendent le balisage plus fiable : une date de modification sincère, mise à jour seulement quand le texte change, un auteur identifiable avec une page de présentation, et une description qui résume la réponse de l’article en une phrase. Le présent article applique exactement ce schéma.
             </p>
 
             {/* Section 4 */}
             <h2 className="text-[20px] sm:text-2xl font-bold text-navy pt-4">
-              BreadcrumbList : améliorer la navigation pour les IA
+              BreadcrumbList : décrire la navigation du site
             </h2>
 
             <p>
               Le balisage <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">BreadcrumbList</code>{" "}
               décrit la hiérarchie de navigation de votre site.
-              Il aide les moteurs IA à comprendre la structure de
-              votre site et le contexte de chaque page. Un fil d'Ariane
+              Un fil d'Ariane
               balisé indique, par exemple, que la page
               « Chambre Supérieure » se trouve sous
               « Nos Chambres », qui se trouve sous la page
@@ -840,8 +836,8 @@ export default function SchemaOrgGuideCompletGeo() {
 
             <p>
               Un balisage mal formaté ou incomplet est pire que pas de
-              balisage du tout. Il peut envoyer des signaux contradictoires
-              aux IA et réduire votre visibilité. Voici les
+              balisage du tout. Il peut envoyer des informations
+              contradictoires aux moteurs. Voici les
               outils essentiels pour valider votre implémentation.
             </p>
 
@@ -855,9 +851,7 @@ export default function SchemaOrgGuideCompletGeo() {
               cet outil vérifie que votre balisage est valide et
               éligible aux résultats enrichis Google. Il
               signale les erreurs et les avertissements, et affiche un
-              aperçu du rendu. Même si votre objectif est le
-              GEO, un balisage valide pour Google sera également bien
-              interprété par les LLMs.
+              aperçu du rendu.
             </p>
 
             <h3 className="text-lg font-semibold text-navy mt-8 mb-3">
@@ -1032,9 +1026,10 @@ export default function SchemaOrgGuideCompletGeo() {
               <li>
                 <strong className="text-navy">Renseignez l'aggregateRating.</strong>{" "}
                 Les avis agrégés résument votre note en une donnée
-                lisible par les moteurs. Si vous avez des avis sur Google ou TripAdvisor,
-                intégrez votre note moyenne et le nombre d'avis
-                dans votre balisage. Attention : les données doivent
+                lisible par les moteurs. Ne balisez que des avis
+                recueillis et affichés sur votre propre site : la note
+                de votre fiche Google ou de TripAdvisor ne se reprend
+                pas dans votre balisage. Attention : les données doivent
                 être exactes et vérifiables.
               </li>
               <li>
@@ -1160,8 +1155,8 @@ export default function Page() {
               Pour WordPress, trois options s'offrent à vous.
               La plus simple est d'utiliser une extension comme Yoast
               SEO ou Rank Math, qui génèrent automatiquement
-              certains balisages. Cependant, pour un balisage complet et
-              optimisé GEO, nous recommandons d'ajouter
+              certains balisages. Cependant, pour un balisage complet,
+              nous recommandons d'ajouter
               manuellement le JSON-LD via le fichier{" "}
               <code className="bg-navy/5 px-1.5 py-0.5 rounded text-sm">functions.php</code>{" "}
               de votre thème ou via un plugin custom.

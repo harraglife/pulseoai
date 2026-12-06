@@ -6,6 +6,8 @@ export type BlogPostMeta = {
   seoTitle?: string;
   description: string;
   date: string;
+  /** Date de mise à jour d’un article codé à part (page.tsx), reprise dans le sitemap. */
+  dateModified?: string;
   readingTime: string;
   category: string;
   featured?: "primary" | "secondary";
@@ -219,6 +221,7 @@ export const blogPosts: BlogPostMeta[] = [
     description:
       "Hotel, Restaurant, LocalBusiness, FAQPage : les données structurées aident Google et les moteurs IA à mieux comprendre votre entreprise.",
     date: "28 avril 2026",
+    dateModified: "5 décembre 2026",
     readingTime: "12 min",
     category: "Technique",
   },
