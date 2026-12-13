@@ -1,12 +1,19 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
+import { checkBotId } from "botid/server";
 import {
   checkContact,
   isAllowedOrigin,
+  isEmailRateLimited,
+  isFlooding,
   isRateLimited,
   safeForConfirmation,
   type ContactPayload,
 } from "@/lib/contact-spam";
+import { emailDomainAcceptsMail } from "@/lib/email-domain";
+
+/** Taille maximale d’une demande : le formulaire le plus long pèse quelques kilo-octets. */
+const MAX_BODY_BYTES = 16 * 1024;
 
 const SECTOR_LABELS: Record<string, string> = {
   hotellerie: "Hôtellerie",
@@ -19,7 +26,14 @@ const SECTOR_LABELS: Record<string, string> = {
 
 export async function POST(request: Request) {
   try {
-    // 0. Anti-spam : origine, fréquence, piège à robots, délai et contenu.
+    // 0. Anti-spam : format, origine, anti-robot Vercel, fréquence, piège à robots, délai et contenu.
+    if (!(request.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) {
+      return NextResponse.json({ error: "Requête invalide." }, { status: 415 });
+    }
+    const declaredLength = Number(request.headers.get("content-length") ?? "0");
+    if (declaredLength > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Requête trop volumineuse." }, { status: 413 });
+    }
     if (!isAllowedOrigin(request)) {
       console.warn("[Contact] Rejected: bad origin", request.headers.get("origin"), request.headers.get("referer"));
       return NextResponse.json({ error: "Requête non autorisée." }, { status: 403 });
@@ -28,6 +42,16 @@ export async function POST(request: Request) {
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       request.headers.get("x-real-ip") ||
       "unknown";
+    // Vercel BotID : contrôle invisible fait par le navigateur (voir src/instrumentation-client.ts).
+    // Un script qui poste directement sur l’API, sans passer par une vraie page du site, est arrêté ici.
+    const botCheck = await checkBotId();
+    if (botCheck.isBot) {
+      console.warn("[Contact] Rejected: BotID", ip);
+      return NextResponse.json(
+        { error: "Votre demande n'a pas pu être vérifiée. Merci de réessayer, ou écrivez-nous à contact@pulseoai.fr." },
+        { status: 403 }
+      );
+    }
     if (isRateLimited(ip)) {
       console.warn("[Contact] Rejected: rate limit", ip);
       return NextResponse.json(
@@ -35,8 +59,17 @@ export async function POST(request: Request) {
         { status: 429 }
       );
     }
-    const raw = (await request.json().catch(() => null)) as ContactPayload | null;
-    if (!raw || typeof raw !== "object") {
+    const text = await request.text().catch(() => "");
+    if (text.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Requête trop volumineuse." }, { status: 413 });
+    }
+    let raw: ContactPayload | null = null;
+    try {
+      raw = JSON.parse(text) as ContactPayload;
+    } catch {
+      raw = null;
+    }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
       return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
     }
     const verdict = checkContact(raw);
@@ -50,6 +83,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: verdict.error }, { status: 400 });
     }
     const body = verdict.data;
+
+    // Une même adresse ne reçoit pas plus de 2 confirmations par jour (boîte d’une victime inondée, boucle d’agent).
+    if (isEmailRateLimited(body.email)) {
+      console.warn("[Contact] Dropped: same email too often", ip);
+      return NextResponse.json({ success: true });
+    }
+    // Rafale anormale sur tout le site : on coupe pendant quelques minutes.
+    if (isFlooding()) {
+      console.warn("[Contact] Rejected: flood", ip);
+      return NextResponse.json(
+        { error: "Le service est très sollicité. Merci de réessayer dans quelques minutes, ou écrivez-nous à contact@pulseoai.fr." },
+        { status: 429 }
+      );
+    }
+    // Le domaine de l’adresse doit pouvoir recevoir des e-mails (pas d’adresse inventée).
+    if ((await emailDomainAcceptsMail(body.email)) === false) {
+      console.warn("[Contact] Rejected: email domain without MX", ip);
+      return NextResponse.json(
+        { error: "Cette adresse e-mail ne peut pas recevoir de messages. Merci de vérifier l'adresse saisie." },
+        { status: 400 }
+      );
+    }
+    if (body.alerts.length) {
+      console.warn("[Contact] Flagged for review:", body.alerts.join(" | "), ip);
+    }
 
     const resendApiKey = process.env.RESEND_API_KEY;
     const contactToEmail = process.env.CONTACT_TO_EMAIL ?? "contact@pulseoai.fr";
@@ -97,6 +155,13 @@ export async function POST(request: Request) {
           <tr>
             <td style="padding:32px 40px;">
               <table width="100%" cellpadding="0" cellspacing="0">
+                ${body.alerts.length ? `
+                <tr>
+                  <td style="padding:16px;background:#FFF7E6;border:1px solid #F5C26B;border-radius:8px;">
+                    <span style="color:#8A5A00;font-size:13px;font-weight:700;display:block;margin-bottom:4px;">À vérifier avant toute réponse automatique</span>
+                    <span style="color:#8A5A00;font-size:13px;">${body.alerts.map(escapeHtml).join("<br />")}</span>
+                  </td>
+                </tr>` : ""}
                 <tr>
                   <td style="padding:12px 0;border-bottom:1px solid #eee;">
                     <span style="color:#6b7280;font-size:13px;display:block;">Nom</span>
@@ -236,7 +301,7 @@ ${isAgent ? `
       resend.emails.send({
         from: contactFromEmail,
         to: contactToEmail,
-        subject: isAgent ? `Nouvelle demande agent IA · ${body.hotel}` : `Nouvelle demande de contact · ${body.hotel}`,
+        subject: `${body.alerts.length ? "[À vérifier] " : ""}${isAgent ? `Nouvelle demande agent IA · ${body.hotel}` : `Nouvelle demande de contact · ${body.hotel}`}`,
         html: notificationHtml,
         replyTo: body.email,
       }),
