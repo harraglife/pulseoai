@@ -63,6 +63,12 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+  // Vérification du site pour la fiche ChatGPT Business Hub (OpenAI), ajoutée le 15/12/2026
+  verification: {
+    other: {
+      "business-profile-verification": "eiDzxUExUHmq4MB6YwSVKtbIY_1SZw3kD7QcBC1Ebjo",
+    },
+  },
   robots: {
     index: true,
     follow: true,
