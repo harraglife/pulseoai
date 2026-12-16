@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { waitMinFill } from "@/components/lion/min-fill";
 import { useKeepInView } from "@/components/lion/use-keep-in-view";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import "@/styles/lion/forms.css";
@@ -58,6 +59,7 @@ export function AgentContactForm() {
     }
 
     try {
+      await waitMinFill(openedAt.current);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -104,7 +106,7 @@ export function AgentContactForm() {
       {/* Piège à robots : invisible pour un humain, rempli par les robots */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="ag-company-website">Ne pas remplir</label>
-        <input id="ag-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="ag-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" readOnly />
       </div>
 
       <div className="lf__field">

@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { waitMinFill } from "@/components/lion/min-fill";
 import { useKeepInView } from "@/components/lion/use-keep-in-view";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import "@/styles/lion/forms.css";
@@ -95,6 +96,7 @@ export function HeroStepForm() {
       .join("\n");
 
     try {
+      await waitMinFill(openedAt.current);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -155,7 +157,7 @@ export function HeroStepForm() {
       {/* Piège à robots : invisible pour un humain, rempli par les robots */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="hf-company_website">Ne pas remplir</label>
-        <input ref={honeypot} id="hf-company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+        <input ref={honeypot} id="hf-company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" readOnly />
       </div>
 
       {step === 0 && (

@@ -60,8 +60,10 @@ const LIMITS = {
   message: 2000,
 };
 
-/** Délai minimal entre l’affichage du formulaire et l’envoi (un humain met plus de 3 s). */
-const MIN_FILL_MS = 3000;
+/** Délai minimal entre l’affichage du formulaire et l’envoi. Abaissé de 3 s à 2 s à la demande de Sofiane
+ * le 16/12/2026 : avec la saisie automatique du navigateur, un humain pressé envoyait le formulaire de contact
+ * en moins de 3 s et sa demande était ignorée. Les formulaires attendent en plus côté page (min-fill.ts). */
+const MIN_FILL_MS = 2000;
 /** Au-delà de 6 h, l’horodatage est considéré comme rejoué par un robot. */
 const MAX_FILL_MS = 6 * 60 * 60 * 1000;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { waitMinFill } from "@/components/lion/min-fill";
 import { track } from "@/lib/analytics";
 import "@/styles/lion/forms.css";
 
@@ -71,6 +72,7 @@ export function AuditForm() {
       ts: openedAt.current,
     };
     try {
+      await waitMinFill(openedAt.current);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -109,7 +111,7 @@ export function AuditForm() {
       {/* Piège à robots : invisible pour un humain, rempli par les robots */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="au-company-website">Ne pas remplir</label>
-        <input id="au-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="au-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" readOnly />
       </div>
 
       <div className="lf__field lf__full">

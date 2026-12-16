@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { waitMinFill } from "@/components/lion/min-fill";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -45,6 +46,7 @@ export function ContactForm() {
     }
 
     try {
+      await waitMinFill(openedAt.current);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -97,7 +99,7 @@ export function ContactForm() {
       {/* Piège à robots : invisible pour un humain, rempli par les robots */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="company_website">Ne pas remplir</label>
-        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" readOnly />
       </div>
 
       {/* Nom et prénom */}
