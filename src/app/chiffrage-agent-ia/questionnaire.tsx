@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
+import "@/styles/lion/forms.css";
 
 /**
  * Questionnaire de chiffrage (brief Semchat du 5 décembre 2026, choix du propriétaire) :
@@ -259,18 +260,25 @@ export function Questionnaire() {
   if (!done) {
     const value = answers[question.id];
     return (
-      <div className="pa-quiz">
-        <p className="pa-quiz-step">
-          Question {step + 1} sur {TOTAL}
-        </p>
-        <fieldset>
-          <legend ref={(el) => { headingRef.current = el; }} tabIndex={-1} className="pa-quiz-legend">
+      <div className="qf lf lf-card lf-quiz">
+        <div className="qf__head">
+          <p className="qf__step">
+            Question {step + 1} sur {TOTAL}
+          </p>
+          <div className="qf__dots" aria-hidden="true">
+            {QUESTIONS.map((q, i) => (
+              <span key={q.id} className={i <= step ? "is-on" : undefined} />
+            ))}
+          </div>
+        </div>
+        <fieldset className="qf__set">
+          <legend ref={(el) => { headingRef.current = el; }} tabIndex={-1} className="qf__legend">
             {question.legend}
           </legend>
-          {question.hint ? <p className="pa-quiz-hint">{question.hint}</p> : null}
-          <div className="pa-quiz-options">
+          {question.hint ? <p className="lf__hint">{question.hint}</p> : null}
+          <div className="chips chips--list">
             {question.options.map((o) => (
-              <label key={o.value} className="pa-quiz-option">
+              <label key={o.value} className="chip">
                 <input
                   type="radio"
                   name={question.id}
@@ -283,23 +291,23 @@ export function Questionnaire() {
             ))}
           </div>
         </fieldset>
-        <div className="pa-quiz-nav">
+        <div className="qf__foot">
           {step > 0 ? (
-            <button type="button" className="pa-quiz-back" onClick={() => go(step - 1)}>
+            <button type="button" className="btn btn--ghost no-arrow lf__back" onClick={() => go(step - 1)}>
               Retour
             </button>
           ) : (
-            <span />
+            <span className="qf__count" aria-hidden="true" />
           )}
-          <div className="pa-quiz-next">
+          <div className="lf__actions">
             {question.optional && !value ? (
-              <button type="button" className="pa-quiz-back" onClick={() => go(step + 1)}>
+              <button type="button" className="btn btn--ghost lf__skip" onClick={() => go(step + 1)}>
                 Passer cette question
               </button>
             ) : null}
             <button
               type="button"
-              className="pa-btn pa-btn-primary"
+              className="btn btn--acc"
               disabled={!value}
               onClick={() => go(step + 1)}
             >
@@ -324,13 +332,13 @@ export function Questionnaire() {
   ];
 
   return (
-    <div className="pa-quiz pa-quiz-result">
-      <h2 ref={(el) => { headingRef.current = el; }} tabIndex={-1} className="pa-article-h2">
+    <div className="qf lf lf-card lf-quiz lf-quiz--result">
+      <h2 ref={(el) => { headingRef.current = el; }} tabIndex={-1}>
         Votre résultat
       </h2>
 
-      <h3 className="pa-article-h3 pa-quiz-h3">Votre projet en bref</h3>
-      <ul className="pa-article-list">
+      <h3 className="lf-quiz__h3">Votre projet en bref</h3>
+      <ul className="lf-sum">
         {resume
           .filter(([, v]) => v)
           .map(([k, v]) => (
@@ -339,7 +347,7 @@ export function Questionnaire() {
             </li>
           ))}
       </ul>
-      <p className="pa-article-text">
+      <p className="lf-quiz__txt">
         {tache?.href ? (
           <>
             Pour voir ce que fait cet agent, consultez sa page : <Link href={tache.href}>{tache.label}</Link>.
@@ -349,8 +357,8 @@ export function Questionnaire() {
         )}
       </p>
 
-      <h3 className="pa-article-h3 pa-quiz-h3">Ce qui fera varier le coût de votre agent</h3>
-      <ul className="pa-article-list">
+      <h3 className="lf-quiz__h3">Ce qui fera varier le coût de votre agent</h3>
+      <ul className="bul lf-quiz__list">
         {facteurs(answers).map((t) => (
           <li key={t}>{t}</li>
         ))}
@@ -361,35 +369,36 @@ export function Questionnaire() {
         </li>
       </ul>
 
-      <h3 className="pa-article-h3 pa-quiz-h3">Comment se passe le chiffrage</h3>
-      <p className="pa-article-text">
+      <h3 className="lf-quiz__h3">Comment se passe le chiffrage</h3>
+      <p className="lf-quiz__txt">
         Il n’y a pas de prix catalogue : chaque agent est construit pour votre tâche. Le budget est fixé avec vous
         sur devis, avant le lancement, puis un abonnement mensuel couvre la maintenance, les mises à jour et les
         modifications. Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils.
       </p>
-      <p className="pa-article-text">
-        <button type="button" className="pa-quiz-back" onClick={() => go(0)}>
+      <p className="lf-quiz__txt lf-quiz__edit">
+        <button type="button" className="btn btn--ghost no-arrow lf__back" onClick={() => go(0)}>
           Modifier mes réponses
         </button>
       </p>
 
-      <h3 className="pa-article-h3 pa-quiz-h3">Recevoir mon chiffrage</h3>
+      <h3 className="lf-quiz__h3">Recevoir mon chiffrage</h3>
       {status === "success" ? (
-        <div className="pa-form-done" role="status">
-          <p className="pa-form-done-title">Demande envoyée.</p>
-          <p className="pa-form-done-text">
+        <div className="lf lf-done lf-done--inset" role="status">
+          <span className="lf-done__ico" aria-hidden="true" />
+          <p className="lf-done__title">Demande envoyée.</p>
+          <p className="lf-done__text">
             Merci. Nous vous répondons sous 48 h maximum, souvent plus vite, pour chiffrer votre agent.
           </p>
         </div>
       ) : (
         <>
-          <p className="pa-article-text">
+          <p className="lf-quiz__txt">
             Laissez vos coordonnées : vos réponses sont jointes à votre demande. Nous vous répondons sous 48 h
             maximum, souvent plus vite, pour chiffrer votre agent.
           </p>
-          <form onSubmit={onSubmit} onFocus={onFormFocus} className="pa-form pa-quiz-form" noValidate>
-            <div aria-live="assertive" className="pa-field-full">
-              {status === "error" && errorMessage ? <p className="pa-form-error">{errorMessage}</p> : null}
+          <form onSubmit={onSubmit} onFocus={onFormFocus} className="lf lf__grid lf-quiz__form" noValidate>
+            <div aria-live="assertive" className="lf__live lf__full">
+              {status === "error" && errorMessage ? <p className="lf__alert">{errorMessage}</p> : null}
             </div>
 
             {/* Piège à robots : invisible pour un humain, rempli par les robots */}
@@ -398,41 +407,41 @@ export function Questionnaire() {
               <input id="ch-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="pa-field">
-              <label htmlFor="ch-prenom">
-                Prénom <span aria-hidden>*</span>
+            <div className="lf__field">
+              <label htmlFor="ch-prenom" className="label">
+                Prénom <span className="lf__req" aria-hidden>*</span>
               </label>
-              <input id="ch-prenom" name="prenom" type="text" required autoComplete="given-name" />
+              <input id="ch-prenom" className="input" name="prenom" type="text" required autoComplete="given-name" />
             </div>
-            <div className="pa-field">
-              <label htmlFor="ch-nom">
-                Nom <span aria-hidden>*</span>
+            <div className="lf__field">
+              <label htmlFor="ch-nom" className="label">
+                Nom <span className="lf__req" aria-hidden>*</span>
               </label>
-              <input id="ch-nom" name="nom" type="text" required autoComplete="family-name" />
+              <input id="ch-nom" className="input" name="nom" type="text" required autoComplete="family-name" />
             </div>
-            <div className="pa-field">
-              <label htmlFor="ch-email">
-                E-mail <span aria-hidden>*</span>
+            <div className="lf__field">
+              <label htmlFor="ch-email" className="label">
+                E-mail <span className="lf__req" aria-hidden>*</span>
               </label>
-              <input id="ch-email" name="email" type="email" required autoComplete="email" />
+              <input id="ch-email" className="input" name="email" type="email" required autoComplete="email" />
             </div>
-            <div className="pa-field">
-              <label htmlFor="ch-phone">
-                Téléphone <span>(facultatif)</span>
+            <div className="lf__field">
+              <label htmlFor="ch-phone" className="label">
+                Téléphone <span className="lf__opt">(facultatif)</span>
               </label>
-              <input id="ch-phone" name="phone" type="tel" autoComplete="tel" />
+              <input id="ch-phone" className="input" name="phone" type="tel" autoComplete="tel" />
             </div>
-            <div className="pa-field">
-              <label htmlFor="ch-hotel">
-                Entreprise <span aria-hidden>*</span>
+            <div className="lf__field">
+              <label htmlFor="ch-hotel" className="label">
+                Entreprise <span className="lf__req" aria-hidden>*</span>
               </label>
-              <input id="ch-hotel" name="hotel" type="text" required autoComplete="organization" />
+              <input id="ch-hotel" className="input" name="hotel" type="text" required autoComplete="organization" />
             </div>
-            <div className="pa-field">
-              <label htmlFor="ch-taille">
-                Nombre de salariés <span aria-hidden>*</span>
+            <div className="lf__field">
+              <label htmlFor="ch-taille" className="label">
+                Nombre de salariés <span className="lf__req" aria-hidden>*</span>
               </label>
-              <select id="ch-taille" name="taille" required defaultValue="">
+              <select id="ch-taille" className="select" name="taille" required defaultValue="">
                 <option value="" disabled>
                   Choisir
                 </option>
@@ -443,16 +452,18 @@ export function Questionnaire() {
                 ))}
               </select>
             </div>
-            <div className="pa-field pa-field-full">
-              <label htmlFor="ch-message">
-                Ce que vous voulez automatiser, en une ou deux phrases <span>(facultatif)</span>
+            <div className="lf__field lf__full">
+              <label htmlFor="ch-message" className="label">
+                Ce que vous voulez automatiser, en une ou deux phrases <span className="lf__opt">(facultatif)</span>
               </label>
-              <textarea id="ch-message" name="message" rows={3} maxLength={1200} />
+              <textarea id="ch-message" className="textarea" name="message" rows={3} maxLength={1200} />
             </div>
 
-            <button type="submit" disabled={status === "submitting"} className="pa-btn pa-btn-primary pa-form-submit">
-              <span>{status === "submitting" ? "Envoi en cours…" : "Recevoir mon chiffrage"}</span>
-            </button>
+            <div className="lf__foot lf__full">
+              <button type="submit" disabled={status === "submitting"} className="btn btn--acc btn--lg lf__submit">
+                <span>{status === "submitting" ? "Envoi en cours…" : "Recevoir mon chiffrage"}</span>
+              </button>
+            </div>
           </form>
         </>
       )}

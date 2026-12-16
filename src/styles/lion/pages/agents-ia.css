@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Lion · pages agents IA
+   /agents-ia (hub et formulaire #cadrer), les fiches /agents-ia/<agent>, /agents-ia/outils-connectes.
+   S'appuie sur le socle (tokens.css, base.css, mode d'emploi KIT.md) et n'ajuste que ce qui est
+   propre à ces pages. Racine : .ag ; aucune règle sur une balise nue hors de .ag.
+   Fichier sans couche : il passe devant les classes du socle (@layer components).
+   ========================================================================== */
+
+/* ---------- Bandeau de tête ---------- */
+.ag .band .eyebrow + .h1 { margin-top: 20px }
+.ag-punch {
+  position: relative; max-width: var(--col); margin-top: 22px; padding-left: 22px;
+  font-family: var(--f-display); font-weight: 500; font-size: 21px; line-height: 1.35; letter-spacing: -.022em;
+  color: var(--ink-hi);
+}
+.ag-punch::before {
+  content: ""; position: absolute; left: 0; top: .52em; width: 8px; height: 8px;
+  background: var(--cyan); box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .14);
+}
+.band__inner .ag-punch + .txt { margin-top: 22px }
+
+/* ---------- Blocs communs ---------- */
+.ag-first { padding-top: calc(var(--sec-y) * .5) }
+.ag-solo { margin-bottom: 0 }
+.ag-after { margin-top: 44px }
+.ag-after > * + * { margin-top: 12px }
+.ag-after .more { font-size: 15px }
+/* lien « voir plus » sur plusieurs lignes : la flèche suit le dernier mot */
+.ag .more { display: inline; line-height: 1.5 }
+.ag .more::after { display: inline-block; margin-left: 8px; vertical-align: -1px }
+.ag .small .ul, .ag .txt .ul, .ag .lead .ul { overflow-wrap: anywhere }
+
+/* Liste de liens (guides, agents voisins) : une ligne par lien, flèche dessinée en CSS */
+.ag-links { border-top: 1px solid var(--line) }
+.ag-links > li { border-bottom: 1px solid var(--line) }
+.ag-links a {
+  position: relative; display: block; padding: 11px 30px 11px 0;
+  font-size: 16px; line-height: 1.5; color: var(--ink-2); transition: color .25s var(--ease);
+}
+.ag-links a::after {
+  content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 12px; margin-top: -6px; background: var(--cyan);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6h9M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6h9M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: transform .3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ag-links a:hover { color: var(--cyan) }
+  .ag-links a:hover::after { transform: translateX(3px) }
+}
+
+/* ---------- Hub : cartes d'exemples et de limites ---------- */
+.ag-ex .card__ico { color: var(--cyan) }
+.ag-limit .card__ico { color: var(--cyan) }
+
+/* ---------- Hub : cartes d'agents (le lien du nom couvre la carte) ---------- */
+.ag-agent { --mx: 44px; --my: 40px }
+.ag-agent h3 a { color: inherit; transition: color .3s var(--ease) }
+.ag-agent h3 a::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-card) }
+.ag-agent h3 a:focus-visible { outline: none }
+.ag-agent h3 a:focus-visible::before { outline: 2px solid var(--cyan); outline-offset: 3px }
+.ag-agent .bul { gap: 8px }
+.ag-agent .bul > li { padding-left: 18px; font-size: 15.5px; line-height: 1.6; color: var(--ink-3) }
+.ag-agent .bul > li::before { top: .62em; width: 6px; height: 6px; box-shadow: none }
+.ag-agent__guide { position: relative; z-index: 2; margin-top: auto; padding-top: 4px }
+.ag-agent__guide .more { font-size: 14px }
+@media (hover: hover) and (pointer: fine) {
+  .ag-agents:hover .ag-agent:not(:hover) { opacity: .7 }
+  .ag-agent:hover h3 a { color: var(--ink-hi) }
+  .ag-agent__guide .more:hover { color: var(--ink-hi) }
+}
+
+/* ---------- Hub : guides pour choisir ---------- */
+.ag-guides { margin-top: 80px; border-top: 1px solid var(--line-2) }
+.ag-guide { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 14px 32px; padding: 30px 0 32px; border-bottom: 1px solid var(--line) }
+.ag-guide__t { font-family: var(--f-display); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.022em; color: var(--ink-hi) }
+.ag-guide__items { margin-bottom: 18px; gap: 8px }
+.ag-guide__items > li { padding-left: 18px; font-size: 15.5px; line-height: 1.6; color: var(--ink-3) }
+.ag-guide__items > li::before { top: .62em; width: 6px; height: 6px; box-shadow: none }
+
+/* ---------- Hub : tableau des outils ---------- */
+.ag-tbl tbody th { width: 40% }
+
+/* ---------- Hub : méthode en quatre étapes ---------- */
+.ag-steps { border-top: 1px solid var(--pine-line) }
+.ag-step { padding: 34px 0 38px; border-bottom: 1px solid var(--pine-line) }
+.ag-step__n {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--f-pixel); font-size: 22px; line-height: 1; letter-spacing: .02em; color: var(--acc-light);
+}
+.ag-step__n::after { content: ""; width: 48px; height: 1px; background: currentColor; opacity: .5 }
+.ag-step h3 { margin-top: 18px; font-family: var(--f-display); font-weight: 500; font-size: clamp(1.55rem, .9vw + 1.2rem, 2.15rem); line-height: 1.1; letter-spacing: -.035em; color: var(--pine) }
+.ag-step p { margin-top: 14px; font-size: 17px; line-height: 1.74; color: var(--pine-2) }
+
+/* ---------- Hub : formulaire de cadrage (#cadrer) ---------- */
+.ag-cadrer .sec__head { margin-bottom: 0 }
+/* le formulaire dessine sa propre carte (.lf-card, forms.css) : l'enveloppe ne fait que l'espacer */
+.ag-form { margin-top: 40px }
+.ag-cadrer .ag-after { margin-top: 30px }
+
+/* ---------- FAQ : le « + » du HTML reste en place, la croix est dessinée par le socle ---------- */
+.ag .faq__q > :first-child { text-wrap: pretty }
+
+/* ---------- Fiches et page outils : le fil de lecture ---------- */
+.ag-body { padding-top: 0 }
+.ag-article { counter-reset: bloc }
+.ag-block { counter-increment: bloc }
+.ag-block + .ag-block { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line) }
+.ag-block::before {
+  content: counter(bloc, decimal-leading-zero); display: block; margin-bottom: 18px;
+  font-family: var(--f-mono); font-size: 12px; line-height: 1; letter-spacing: .12em; color: var(--cyan);
+}
+.ag-block > h2 {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: clamp(1.8rem, 1.2vw + 1.35rem, 2.5rem); line-height: 1.07; letter-spacing: -.038em; color: var(--ink-hi);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.ag-block > p, .ag-sub > p, .ag-tool > p { font-size: 17px; line-height: 1.75; color: var(--ink-2) }
+.ag-block > p { margin-top: 18px }
+.ag-block > .bul { margin-top: 22px }
+.ag-block .bul > li { font-size: 17px }
+.ag-block > .faq__list { margin-top: 30px }
+.ag-block > .btns { margin-top: 26px }
+.ag-sub { margin-top: 36px }
+.ag-sub > h3 { font-family: var(--f-display); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.024em; color: var(--ink) }
+.ag-sub > p { margin-top: 10px }
+
+/* Familles d'outils (page outils connectés) */
+.ag-tools { margin-top: 30px; counter-reset: outil; border-top: 1px solid var(--line) }
+.ag-tool { position: relative; counter-increment: outil; padding: 26px 0 28px 52px; border-bottom: 1px solid var(--line) }
+.ag-tool::before {
+  content: counter(outil, decimal-leading-zero); position: absolute; left: 0; top: 31px;
+  font-family: var(--f-mono); font-size: 12px; line-height: 1; letter-spacing: .08em; color: var(--ink-4);
+}
+.ag-tool:last-child { border-bottom: 0 }
+.ag-tool > h3 { font-family: var(--f-display); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.024em; color: var(--ink) }
+.ag-tool > p { margin-top: 10px }
+.ag-tool > .ag-tool__src { margin-top: 8px; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; letter-spacing: .01em; color: var(--cyan) }
+
+/* Liste « ce que l'agent ne fait pas seul » */
+.ag-block > .panel-list { margin-top: 26px }
+
+/* ---------- Fin des fiches : liens, puis appel ---------- */
+.ag-next .card__t { font-size: 23px }
+.ag-next .ag-links { margin-top: 6px }
+.ag-back { margin-top: 10px }
+.ag-back .more { font-size: 14px }
+.ag-cta { margin-top: 72px; text-align: center }
+.ag-cta .lead { max-width: 34em; margin-inline: auto }
+.ag-cta .btns { justify-content: center }
+.ag-cta .lead + .btns { margin-top: 26px }
+.ag-cta .small { margin-top: 22px }
+.ag-cta > :first-child { margin-top: 0 }
+
+/* Fin de la page outils : les deux boutons existants, centrés */
+.ag-end { padding: calc(var(--sec-y) * .5) 0 }
+.ag .ag-end__btns { justify-content: center; margin-top: 0 }
+
+/* ==========================================================================
+   Réactif
+   ========================================================================== */
+@media (max-width: 767px) {
+  .ag-punch { font-size: 19.5px }
+  .ag-guides { margin-top: 56px }
+  .ag-guide { grid-template-columns: minmax(0, 1fr); padding: 26px 0 28px }
+  .ag-guide__t { font-size: 21px }
+  .ag-form { margin-top: 32px }
+  .ag-block + .ag-block { margin-top: 48px; padding-top: 44px }
+  .ag-tool { padding-left: 36px }
+  .ag-cta { margin-top: 56px }
+}
+
+/* Ordinateur et tablette : le fil de la maquette v5 (titres grands, textes et cartes compacts) */
+@media (min-width: 768px) {
+  .ag-punch { font-size: 19px }
+  .ag-after .more { font-size: 14px }
+  .ag-links a { padding: 10px 28px 10px 0; font-size: 14px }
+  .ag-agent .bul > li { font-size: 13.5px; line-height: 1.55 }
+  .ag-agent__guide .more { font-size: 13px }
+  .ag-guides { margin-top: 64px }
+  .ag-guide { grid-template-columns: minmax(0, 168px) minmax(0, 1fr); gap: 10px 28px; padding: 24px 0 26px }
+  .ag-guide__t { font-size: 19px }
+  .ag-guide__items > li { font-size: 14px }
+  .ag-tbl { font-size: 14px }
+  .ag-tbl th, .ag-tbl td { padding: 11px 16px }
+  .ag-step { padding: 26px 0 30px }
+  .ag-step__n { font-size: 18px }
+  .ag-step h3 { margin-top: 14px; font-size: clamp(1.45rem, .7vw + 1.1rem, 1.9rem) }
+  .ag-step p { margin-top: 12px; font-size: 15px; line-height: 1.72 }
+  .ag-block + .ag-block { margin-top: 56px; padding-top: 48px }
+  .ag-block > p, .ag-sub > p, .ag-tool > p, .ag-block .bul > li { font-size: 15.5px; line-height: 1.72 }
+  .ag-sub { margin-top: 30px }
+  .ag-sub > h3, .ag-tool > h3 { font-size: 19.5px }
+  .ag-tool { padding: 22px 0 24px 52px }
+  .ag-tool::before { top: 27px }
+  .ag-tool > .ag-tool__src { font-size: 12.5px }
+  .ag-next .card__t { font-size: 19px }
+  .ag-cta { margin-top: 64px }
+}
+
+/* Mouvement réduit : rien ne bouge (le socle coupe déjà transitions et révélations) */
+@media (prefers-reduced-motion: reduce) {
+  .ag-agents:hover .ag-agent:not(:hover) { opacity: 1 }
+}

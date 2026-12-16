@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Mail, MapPin, ExternalLink, Phone, Clock } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/contact.css";
 
 const TITLE = "Parler de votre projet d'agent IA à Nantes · PulseoAI";
 const DESCRIPTION =
@@ -71,7 +73,7 @@ const jsonLd = {
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="pg-ct">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -81,169 +83,167 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageJsonLd) }}
       />
 
-      <section className="bg-[#F8F9FA] py-16 sm:py-20 lg:py-28">
-        <div className="mx-auto max-w-[1100px] px-6">
-          {/* Breadcrumb */}
-          <nav aria-label="Fil d'Ariane" className="mb-6 sm:mb-8">
-            <ol className="flex items-center gap-2 text-sm text-navy/60">
+      {/* Bandeau : fil d'Ariane, titre, intro */}
+      <section className="band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
               <li>
-                <Link href="/" className="hover:text-cyan transition-colors">
-                  Accueil
-                </Link>
+                <Link href="/">Accueil</Link>
               </li>
-              <li>
-                <ChevronRight className="h-4 w-4" />
+              <li aria-hidden>
+                <ChevronRight />
               </li>
-              <li className="font-medium text-navy">Contact</li>
+              <li>Contact</li>
             </ol>
           </nav>
 
-          {/* Header */}
-          <div className="mb-10 max-w-[680px] sm:mb-12">
-            <h1 className="text-[24px] font-bold tracking-tight text-navy sm:text-[36px] lg:text-[44px]">
-              Confiez une tâche répétitive à un{" "}
-              <span className="text-cyan">agent IA</span> sur mesure
-            </h1>
-            <p className="mt-6 text-[15px] text-[#5E5E5C] leading-relaxed">
-              Vous êtes dirigeant ou responsable d’une PME et une tâche vous
-              prend du temps chaque semaine ? Relances, e-mails, appels, tri de
-              candidatures, saisie administrative : décrivez-la-nous. Cette page
-              s’adresse aux dirigeants et responsables de PME de Nantes, de
-              Loire-Atlantique, de France et de Suisse qui veulent confier ces
-              tâches à un agent IA.
-            </p>
-            <p className="mt-4 text-[15px] text-[#5E5E5C] leading-relaxed">
-              Pour aller vite, indiquez la tâche, à quelle fréquence elle
-              revient, les outils où elle se fait et la personne qui la fait
-              aujourd’hui.
-            </p>
+          <h1 className="h1">
+            Confiez une tâche répétitive à un{" "}
+            <span className="kw">agent IA</span> sur mesure
+          </h1>
+          <p className="lead">
+            Vous êtes dirigeant ou responsable d’une PME et une tâche vous
+            prend du temps chaque semaine ? Relances, e-mails, appels, tri de
+            candidatures, saisie administrative : décrivez-la-nous. Cette page
+            s’adresse aux dirigeants et responsables de PME de Nantes, de
+            Loire-Atlantique, de France et de Suisse qui veulent confier ces
+            tâches à un agent IA.
+          </p>
+          <p className="txt">
+            Pour aller vite, indiquez la tâche, à quelle fréquence elle
+            revient, les outils où elle se fait et la personne qui la fait
+            aujourd’hui.
+          </p>
+        </div>
+      </section>
+
+      <section className="sec sec--flush pg-ct__main">
+        <div className="wrap is-wide">
+          {/* Formulaire */}
+          <div className="pg-ct__form">
+            <ContactForm />
           </div>
 
-          {/* Two columns */}
-          <div className="grid items-start gap-8 lg:grid-cols-5 lg:gap-12">
-            {/* Left: form (3 cols) */}
-            <div className="lg:col-span-3">
-              <ContactForm />
-            </div>
+          {/* Nos coordonnées */}
+          <div className="pg-ct__coords" data-reveal>
+            <h2 className="pg-ct__h">
+              Nos coordonnées
+            </h2>
 
-            {/* Right: contact info (2 cols) */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Nos coordonnées */}
-              <div className="space-y-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:space-y-6 sm:p-8">
-                <h2 className="text-lg font-bold text-navy">
-                  Nos coordonnées
-                </h2>
-
-                <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-cyan/10 p-2.5">
-                    <Mail className="h-5 w-5 text-cyan" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-navy/60">E-mail</p>
-                    <a href="mailto:contact@pulseoai.fr" className="text-navy font-medium hover:text-cyan transition-colors">
-                      contact@pulseoai.fr
-                    </a>
-                  </div>
+            <div className="pg-ct__cells">
+              <div className="pg-ct__row">
+                <div className="pg-ct__ico">
+                  <Mail />
                 </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-cyan/10 p-2.5">
-                    <Phone className="h-5 w-5 text-cyan" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-navy/60">Téléphone</p>
-                    <a href="tel:+33695771783" className="text-navy font-medium hover:text-cyan transition-colors">
-                      06 95 77 17 83
-                    </a>
-                  </div>
+                <div>
+                  <p className="pg-ct__k">E-mail</p>
+                  <a href="mailto:contact@pulseoai.fr" className="pg-ct__v ul">
+                    contact@pulseoai.fr
+                  </a>
                 </div>
+              </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-cyan/10 p-2.5">
-                    <MapPin className="h-5 w-5 text-cyan" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-navy/60">Adresse</p>
-                    <p className="text-navy font-medium">17 rue Océane, 44800 Saint-Herblain, France</p>
-                  </div>
+              <div className="pg-ct__row">
+                <div className="pg-ct__ico">
+                  <Phone />
                 </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-cyan/10 p-2.5">
-                    <ExternalLink className="h-5 w-5 text-cyan" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-navy/60">LinkedIn</p>
-                    <a
-                      href="https://www.linkedin.com/company/pulseoai-fr"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-navy font-medium hover:text-cyan transition-colors"
-                    >
-                      PulseoAI
-                    </a>
-                  </div>
+                <div>
+                  <p className="pg-ct__k">Téléphone</p>
+                  <a href="tel:+33695771783" className="pg-ct__v ul">
+                    06 95 77 17 83
+                  </a>
                 </div>
+              </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-cyan/10 p-2.5">
-                    <Clock className="h-5 w-5 text-cyan" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-navy/60">Horaires</p>
-                    <p className="text-navy font-medium">Du lundi au vendredi, de 9 h à 18 h</p>
-                  </div>
+              <div className="pg-ct__row">
+                <div className="pg-ct__ico">
+                  <MapPin />
+                </div>
+                <div>
+                  <p className="pg-ct__k">Adresse</p>
+                  <p className="pg-ct__v">17 rue Océane, 44800 Saint-Herblain, France</p>
+                </div>
+              </div>
+
+              <div className="pg-ct__row">
+                <div className="pg-ct__ico">
+                  <ExternalLink />
+                </div>
+                <div>
+                  <p className="pg-ct__k">LinkedIn</p>
+                  <a
+                    href="https://www.linkedin.com/company/pulseoai-fr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pg-ct__v ul"
+                  >
+                    PulseoAI
+                  </a>
+                </div>
+              </div>
+
+              <div className="pg-ct__row">
+                <div className="pg-ct__ico">
+                  <Clock />
+                </div>
+                <div>
+                  <p className="pg-ct__k">Horaires</p>
+                  <p className="pg-ct__v">Du lundi au vendredi, de 9 h à 18 h</p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Tâches, étapes et zones, texte de Semchat */}
-          <div className="mt-10 grid gap-6 sm:mt-12">
-            <div className="rounded-[24px] border border-[#DEE6F3] bg-white px-5 py-5 shadow-[0_12px_28px_rgba(15,23,42,0.04)] sm:px-6">
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-navy">
-                Quelles tâches pouvons-nous confier ?
-              </h2>
-              <p className="mt-3 text-[15px] text-[#5E5E5C] leading-relaxed">
-                Nous concevons des agents IA sur mesure pour les PME :
-                prospection et qualification de leads, agent commercial, service
-                client, agent vocal, gestion des e-mails, administratif,
-                recrutement et assistant IA du dirigeant. Chaque agent est adapté
-                à vos outils et à vos règles, pas à un modèle standard.
-              </p>
-            </div>
+      {/* Tâches, étapes et zones, texte de Semchat */}
+      <section className="sec sec--tight pg-ct__more">
+        <div className="wrap is-col">
+          <div className="pg-ct__block" data-reveal>
+            <h2 className="pg-ct__h2">
+              Quelles tâches pouvons-nous confier ?
+            </h2>
+            <p className="txt">
+              Nous concevons des agents IA sur mesure pour les PME :
+              prospection et qualification de leads, agent commercial, service
+              client, agent vocal, gestion des e-mails, administratif,
+              recrutement et assistant IA du dirigeant. Chaque agent est adapté
+              à vos outils et à vos règles, pas à un modèle standard.
+            </p>
+          </div>
 
-            <div className="rounded-[24px] border border-[#DEE6F3] bg-white px-5 py-5 shadow-[0_12px_28px_rgba(15,23,42,0.04)] sm:px-6">
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-navy">
-                Ce qui se passe après l’envoi
-              </h2>
-              <ol className="mt-4 grid gap-3 sm:grid-cols-2">
-                {ETAPES.map((etape, i) => (
-                  <li key={etape} className="flex items-start gap-3 text-[14px] text-navy/72">
-                    <span className="shrink-0 font-semibold text-navy">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span>{etape}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 text-[15px] text-[#5E5E5C] leading-relaxed">
-                Nous vous répondons sous 48 h maximum, souvent plus vite.
-              </p>
-            </div>
+          <div className="pg-ct__block" data-reveal>
+            <h2 className="pg-ct__h2">
+              Ce qui se passe après l’envoi
+            </h2>
+            <ol className="pg-ct__steps">
+              {ETAPES.map((etape, i) => (
+                <li key={etape}>
+                  <span className="pg-ct__n">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{etape}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="txt">
+              Nous vous répondons sous 48 h maximum, souvent plus vite.
+            </p>
+          </div>
 
-            <div className="rounded-[24px] border border-[#DEE6F3] bg-white px-5 py-5 shadow-[0_12px_28px_rgba(15,23,42,0.04)] sm:px-6">
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-navy">
-                Où nous intervenons
-              </h2>
-              <p className="mt-3 text-[15px] text-[#5E5E5C] leading-relaxed">
-                Nantes et la Loire-Atlantique, partout en France et en Suisse.
-                Notre agence est basée à Saint-Herblain, près de Nantes.
-              </p>
-            </div>
+          <div className="pg-ct__block" data-reveal>
+            <h2 className="pg-ct__h2">
+              Où nous intervenons
+            </h2>
+            <p className="txt">
+              Nantes et la Loire-Atlantique, partout en France et en Suisse.
+              Notre agence est basée à Saint-Herblain, près de Nantes.
+            </p>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

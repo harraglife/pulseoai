@@ -1,7 +1,9 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { useKeepInView } from "@/components/lion/use-keep-in-view";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import "@/styles/lion/forms.css";
 
 /**
  * Variante COURTE du formulaire de contact, pour la page /agents-ia.
@@ -18,6 +20,8 @@ export function AgentContactForm() {
   const [errorMessage, setErrorMessage] = useState("");
   // Anti-spam : horodatage posé à l’affichage (un robot soumet en moins de 3 s ou sans ce champ).
   const openedAt = useRef<number>(0);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useKeepInView(doneRef, status === "success");
   useEffect(() => {
     openedAt.current = Date.now();
   }, []);
@@ -79,9 +83,10 @@ export function AgentContactForm() {
 
   if (status === "success") {
     return (
-      <div className="pa-form-done">
-        <p className="pa-form-done-title">Demande envoyée.</p>
-        <p className="pa-form-done-text">
+      <div ref={doneRef} className="lf lf-card lf-done">
+        <span className="lf-done__ico" aria-hidden="true" />
+        <p className="lf-done__title">Demande envoyée.</p>
+        <p className="lf-done__text">
           Merci. Nous revenons vers vous sous 48 h maximum, souvent plus vite, pour cadrer votre premier agent.
         </p>
       </div>
@@ -89,9 +94,9 @@ export function AgentContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="pa-form" noValidate>
+    <form onSubmit={handleSubmit} className="lf lf-card lf__grid" noValidate>
       {status === "error" && errorMessage && (
-        <p className="pa-form-error" role="alert">
+        <p className="lf__alert lf__full" role="alert">
           {errorMessage}
         </p>
       )}
@@ -102,47 +107,50 @@ export function AgentContactForm() {
         <input id="ag-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="pa-field">
-        <label htmlFor="ag-name">
-          Nom et prénom <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="ag-name" className="label">
+          Nom et prénom <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="ag-name" name="name" type="text" required autoComplete="name" placeholder="Jean Dupont" />
+        <input id="ag-name" className="input" name="name" type="text" required autoComplete="name" placeholder="Jean Dupont" />
       </div>
 
-      <div className="pa-field">
-        <label htmlFor="ag-email">
-          Email <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="ag-email" className="label">
+          Email <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="ag-email" name="email" type="email" required autoComplete="email" placeholder="jean@monentreprise.fr" />
+        <input id="ag-email" className="input" name="email" type="email" required autoComplete="email" placeholder="jean@monentreprise.fr" />
       </div>
 
-      <div className="pa-field">
-        <label htmlFor="ag-phone">Téléphone</label>
-        <input id="ag-phone" name="phone" type="tel" autoComplete="tel" placeholder="06 12 34 56 78" />
+      <div className="lf__field">
+        <label htmlFor="ag-phone" className="label">Téléphone</label>
+        <input id="ag-phone" className="input" name="phone" type="tel" autoComplete="tel" placeholder="06 12 34 56 78" />
       </div>
 
-      <div className="pa-field">
-        <label htmlFor="ag-hotel">
-          Entreprise <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="ag-hotel" className="label">
+          Entreprise <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="ag-hotel" name="hotel" type="text" required autoComplete="organization" placeholder="Mon entreprise" />
+        <input id="ag-hotel" className="input" name="hotel" type="text" required autoComplete="organization" placeholder="Mon entreprise" />
       </div>
 
-      <div className="pa-field pa-field-full">
-        <label htmlFor="ag-message">
+      <div className="lf__field lf__full">
+        <label htmlFor="ag-message" className="label">
           Quelle tâche vous fait perdre le plus de temps aujourd&apos;hui ?
         </label>
         <textarea
           id="ag-message"
+          className="textarea"
           name="message"
           rows={4}
           placeholder="Les relances de devis, le tri des mails, la préparation des dossiers…"
         />
       </div>
 
-      <button type="submit" disabled={status === "submitting"} className="pa-btn pa-btn-primary pa-form-submit">
-        <span>{status === "submitting" ? "Envoi en cours…" : "Cadrer mon agent"}</span>
-      </button>
+      <div className="lf__foot lf__full">
+        <button type="submit" disabled={status === "submitting"} className="btn btn--acc btn--lg lf__submit">
+          <span>{status === "submitting" ? "Envoi en cours…" : "Cadrer mon agent"}</span>
+        </button>
+      </div>
     </form>
   );
 }

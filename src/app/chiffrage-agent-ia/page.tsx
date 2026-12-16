@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { LionField } from "@/components/lion/lion-field";
 import { Questionnaire } from "./questionnaire";
-import "@/styles/pages/agents-ia.css";
+import "@/styles/lion/pages/offres.css";
 
 /**
  * Page « Chiffrage d'un agent IA sur mesure en 7 questions » : brief Semchat du 5 décembre 2026
@@ -137,83 +138,84 @@ const jsonLd = {
 
 export default function ChiffrageAgentIaPage() {
   return (
-    <>
+    <div className="pg-of">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pa">
-        <section className="pa-section pa-agent-hero">
-          <div className="pa-inner">
-            <nav aria-label="Fil d'Ariane">
-              <ol className="pa-crumb">
-                <li>
-                  <Link href="/">Accueil</Link>
-                </li>
-                <li aria-hidden>
-                  <ChevronRight className="size-3.5" />
-                </li>
-                <li className="pa-crumb-now">Chiffrage d’un agent IA</li>
-              </ol>
-            </nav>
+      <section className="band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
+              <li>
+                <Link href="/">Accueil</Link>
+              </li>
+              <li aria-hidden>
+                <ChevronRight />
+              </li>
+              <li>Chiffrage d’un agent IA</li>
+            </ol>
+          </nav>
 
-            <h1 className="pa-h1 pa-h1-agent">{H1}</h1>
-            <p className="pa-lead">
-              Agence IA Nantes sur mesure, spécialisée pour les PME. Répondez à 7 questions sur la tâche à confier
-              à un agent IA : vous voyez ce qui fera varier son coût, puis vous recevez notre réponse sous 48 h
-              maximum, souvent plus vite. Il n’y a pas de prix catalogue : chaque agent est construit pour votre
-              tâche, et son budget est fixé avec vous sur devis.
+          <h1 className="h1">{H1}</h1>
+          <p className="lead">
+            Agence IA Nantes sur mesure, spécialisée pour les PME. Répondez à 7 questions sur la tâche à confier
+            à un agent IA : vous voyez ce qui fera varier son coût, puis vous recevez notre réponse sous 48 h
+            maximum, souvent plus vite. Il n’y a pas de prix catalogue : chaque agent est construit pour votre
+            tâche, et son budget est fixé avec vous sur devis.
+          </p>
+        </div>
+      </section>
+
+      <section className="pg-of__quiz" aria-label="Questionnaire de chiffrage">
+        <div className="wrap is-wide">
+          <Questionnaire />
+        </div>
+      </section>
+
+      <section className="pg-of__body">
+        <div className="wrap is-col">
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Ce qui compose le coût d’un agent IA sur mesure</h2>
+            <p className="txt">
+              Un agent IA coûte ce que coûte le processus qu’il prend en charge. Son coût se lit en quatre postes :
+            </p>
+            {POSTES.map((p) => (
+              <div key={p.titre} className="pg-of__sub">
+                <h3 className="pg-of__h3">{p.titre}</h3>
+                <p className="txt">{p.texte}</p>
+              </div>
+            ))}
+            <p className="txt">
+              Le détail de ces postes est dans notre guide{" "}
+              <Link href="/blog/combien-coute-agent-ia-pme">combien coûte un agent IA pour une PME</Link>.
             </p>
           </div>
-        </section>
 
-        <section className="pa-section pa-agent-body" aria-label="Questionnaire de chiffrage">
-          <Questionnaire />
-        </section>
-
-        <section className="pa-section pa-agent-body">
-          <div className="pa-article">
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Ce qui compose le coût d’un agent IA sur mesure</h2>
-              <p className="pa-article-text">
-                Un agent IA coûte ce que coûte le processus qu’il prend en charge. Son coût se lit en quatre postes :
-              </p>
-              {POSTES.map((p) => (
-                <div key={p.titre} className="pa-article-sub">
-                  <h3 className="pa-article-h3">{p.titre}</h3>
-                  <p className="pa-article-text">{p.texte}</p>
-                </div>
+          <div className="pg-of__block pg-of__faq" data-surface="light">
+            <h2 className="h2" data-reveal>Questions fréquentes</h2>
+            <div className="faq__list">
+              {FAQ.map((item) => (
+                <details key={item.q} className="faq__item">
+                  <summary className="faq__q">
+                    <span>{item.q}</span>
+                    <span className="faq__ic" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <p className="faq__a">{withLinks(item.a)}</p>
+                </details>
               ))}
-              <p className="pa-article-text">
-                Le détail de ces postes est dans notre guide{" "}
-                <Link href="/blog/combien-coute-agent-ia-pme">combien coûte un agent IA pour une PME</Link>.
-              </p>
-            </div>
-
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Questions fréquentes</h2>
-              <div className="pa-faq">
-                {FAQ.map((item) => (
-                  <details key={item.q} className="pa-faq-item">
-                    <summary>
-                      <span>{item.q}</span>
-                      <span className="pa-faq-sign" aria-hidden>
-                        +
-                      </span>
-                    </summary>
-                    <p className="pa-faq-answer">{withLinks(item.a)}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-
-            <div className="pa-article-block">
-              <p className="pa-article-text">
-                Vous préférez nous écrire directement ? Passez par notre <Link href="/contact">page contact</Link>.
-                Toute notre offre est sur la page <Link href="/agents-ia">nos agents IA pour PME</Link>.
-              </p>
             </div>
           </div>
-        </section>
-      </div>
-    </>
+
+          <div className="pg-of__block pg-of__last">
+            <p className="txt">
+              Vous préférez nous écrire directement ? Passez par notre <Link href="/contact">page contact</Link>.
+              Toute notre offre est sur la page <Link href="/agents-ia">nos agents IA pour PME</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

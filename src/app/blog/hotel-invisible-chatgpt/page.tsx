@@ -7,7 +7,7 @@ import { getArticleSchemaEnhancements } from "@/lib/article-metadata";
 import { QuickAnswer } from "@/components/quick-answer";
 import { ContactForm } from "@/components/contact-form";
 import { RelatedPosts } from "@/components/related-posts";
-import "@/styles/article.css";
+import "@/styles/lion/pages/article.css";
 
 export const metadata: Metadata = {
   // Article sorti de l'index (recommandation Semchat du 5 décembre 2026).

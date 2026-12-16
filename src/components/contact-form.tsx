@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import "@/styles/lion/forms.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -67,12 +68,12 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm sm:p-10">
-        <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-green-50 flex items-center justify-center">
-          <CheckCircle2 className="h-8 w-8 text-green-500" />
+      <div className="lf lf-card lf-done">
+        <div className="lf-done__ico">
+          <CheckCircle2 />
         </div>
-        <h3 className="text-xl font-bold text-navy">Demande envoy&eacute;e !</h3>
-        <p className="mt-3 text-navy/70 leading-relaxed">
+        <h3 className="lf-done__title">Demande envoy&eacute;e !</h3>
+        <p className="lf-done__text">
           Merci. Nous vous répondons sous 48&nbsp;h maximum, souvent plus
           vite.
         </p>
@@ -83,13 +84,13 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:grid-cols-2 sm:gap-6 sm:p-10"
+      className="lf lf-card lf__grid"
     >
       {/* Error banner */}
       {status === "error" && errorMessage && (
-        <div className="flex items-start gap-3 rounded-lg bg-red-50 border border-red-200 p-4 sm:col-span-2">
-          <AlertCircle className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
-          <p className="text-sm text-red-700">{errorMessage}</p>
+        <div className="lf__alert lf__full">
+          <AlertCircle />
+          <p>{errorMessage}</p>
         </div>
       )}
 
@@ -100,9 +101,9 @@ export function ContactForm() {
       </div>
 
       {/* Nom et prénom */}
-      <div className="space-y-2">
-        <Label htmlFor="name" className="text-navy">
-          Nom et prénom <span className="text-red-500">*</span>
+      <div className="lf__field">
+        <Label htmlFor="name">
+          Nom et prénom <span className="lf__req">*</span>
         </Label>
         <Input
           id="name"
@@ -110,14 +111,13 @@ export function ContactForm() {
           required
           autoComplete="name"
           placeholder="Jean Dupont"
-          className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
       {/* Email */}
-      <div className="space-y-2">
-        <Label htmlFor="email" className="text-navy">
-          Email <span className="text-red-500">*</span>
+      <div className="lf__field">
+        <Label htmlFor="email">
+          Email <span className="lf__req">*</span>
         </Label>
         <Input
           id="email"
@@ -126,13 +126,12 @@ export function ContactForm() {
           required
           autoComplete="email"
           placeholder="jean@monentreprise.fr"
-          className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
       {/* Téléphone */}
-      <div className="space-y-2">
-        <Label htmlFor="phone" className="text-navy">
+      <div className="lf__field">
+        <Label htmlFor="phone">
           Téléphone
         </Label>
         <Input
@@ -141,14 +140,13 @@ export function ContactForm() {
           type="tel"
           autoComplete="tel"
           placeholder="06 12 34 56 78"
-          className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
       {/* Entreprise */}
-      <div className="space-y-2">
-        <Label htmlFor="hotel" className="text-navy">
-          Entreprise <span className="text-red-500">*</span>
+      <div className="lf__field">
+        <Label htmlFor="hotel">
+          Entreprise <span className="lf__req">*</span>
         </Label>
         <Input
           id="hotel"
@@ -156,13 +154,12 @@ export function ContactForm() {
           required
           autoComplete="organization"
           placeholder="Mon entreprise"
-          className="h-12 rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
       {/* Tâche à confier */}
-      <div className="space-y-2 sm:col-span-2">
-        <Label htmlFor="message" className="text-navy">
+      <div className="lf__field lf__full">
+        <Label htmlFor="message">
           Quelle tâche vous fait perdre le plus de temps aujourd’hui ?
         </Label>
         <Textarea
@@ -170,28 +167,29 @@ export function ContactForm() {
           name="message"
           rows={4}
           placeholder="Les relances de devis, le tri des mails, la préparation des dossiers…"
-          className="rounded-lg border-gray-200 text-base focus-visible:border-cyan focus-visible:ring-cyan/30"
         />
       </div>
 
       {/* Submit */}
-      <Button
-        type="submit"
-        disabled={status === "submitting"}
-        className="w-full bg-cyan hover:bg-cyan-dark text-white font-semibold h-14 sm:h-12 rounded-full text-base sm:col-span-2"
-      >
-        {status === "submitting" ? (
-          <>
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-            Envoi en cours...
-          </>
-        ) : (
-          <>
-            Envoyer ma demande
-            <Send className="ml-2 h-5 w-5" />
-          </>
-        )}
-      </Button>
+      <div className="lf__foot lf__full">
+        <Button
+          type="submit"
+          disabled={status === "submitting"}
+          className="btn--acc btn--lg lf__submit no-arrow"
+        >
+          {status === "submitting" ? (
+            <>
+              <Loader2 className="lf__spin" />
+              Envoi en cours...
+            </>
+          ) : (
+            <>
+              Envoyer ma demande
+              <Send />
+            </>
+          )}
+        </Button>
+      </div>
     </form>
   );
 }

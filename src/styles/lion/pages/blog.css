@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Lion · page /blog (liste des articles)
+   Hors couche : passe devant les classes du socle (@layer components) et Tailwind.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- bandeau */
+.bl-band .band__inner > .crumb + .bl-eyebrow { display: block; margin-top: 30px }
+.bl-band .h1 { margin-top: 16px; max-width: 15em }
+
+/* sujets en liens, sous l'intro */
+.bl-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px }
+.bl-tags a {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 34px; padding: 4px 12px; border-radius: var(--r);
+  font-size: 14px; line-height: 1.3; color: var(--ink-2);
+  background: rgba(255, 255, 255, .34); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .14);
+  transition: background-color .2s var(--ease), box-shadow .25s var(--ease), color .2s var(--ease);
+}
+.bl-tags a::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--cyan); transition: transform .3s var(--ease) }
+@media (hover: hover) and (pointer: fine) {
+  .bl-tags a:hover { color: var(--ink-hi); background: rgba(var(--acc-rgb), .07); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .45) }
+  .bl-tags a:hover::before { transform: rotate(45deg) }
+}
+
+/* ------------------------------------------- navigation entre les blocs */
+/* sommaire des blocs : liste à filets alignée sur la grille de cartes, deux colonnes dès 768 px */
+.bl-nav { position: relative; padding: 0 }
+.bl-filters {
+  display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px;
+  width: min(100% - 2 * var(--gut), var(--wide)); margin-inline: auto; border-top: 1px solid var(--line);
+}
+.bl-filters a {
+  position: relative; display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 12px 2px;
+  border-bottom: 1px solid var(--line); border-radius: 0;
+  font-size: 15.5px; line-height: 1.3; color: var(--ink-2);
+  transition: color .25s var(--ease), background-color .3s var(--ease);
+}
+/* numéro de bloc décoratif, texte en CSS */
+.bl-filters a::before {
+  content: attr(data-n);
+  content: attr(data-n) / "";
+  flex: none; width: 22px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; color: var(--cyan);
+}
+/* flèche vers le bas (ancre de la page), dessinée en CSS */
+.bl-filters a::after {
+  content: ""; flex: none; width: 12px; height: 12px; margin-left: auto; background: var(--ink-4);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1v9M2.5 6.5 6 10l3.5-3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1v9M2.5 6.5 6 10l3.5-3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: transform .35s var(--ease), background-color .25s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-filters a:hover { color: var(--ink-hi); background: linear-gradient(90deg, rgba(var(--acc-rgb), .06), rgba(var(--acc-rgb), 0) 70%) }
+  .bl-filters a:hover::after { transform: translateY(3px); background: var(--cyan) }
+}
+@media (min-width: 768px) {
+  .bl-filters { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .bl-filters a { font-size: 14.5px; min-height: 50px }
+}
+
+/* ---------------------------------------------------------- blocs d'articles */
+.bl-sec { position: relative; padding: clamp(72px, 8vw, 120px) 0 0; scroll-margin-top: var(--nav-h) }
+/* titre de bloc aligné sur la grille de cartes */
+.bl-sec .sec__head { width: min(100% - 2 * var(--gut), var(--wide)); margin-bottom: 44px }
+.bl-sec .sec__head .lead { max-width: var(--col); margin-top: 22px }
+
+.bl-grid { align-items: stretch }
+.bl-card { gap: 12px }
+.bl-cat { font-family: var(--f-mono); font-size: 12px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4) }
+.bl-card h3 { font-size: 21px; line-height: 1.2; text-wrap: balance }
+.bl-card p { font-size: 15px; line-height: 1.62; color: var(--ink-3) }
+.bl-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(var(--ink-rgb), .08);
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-4);
+}
+.bl-meta .more { font-family: var(--f-body); font-size: 14px; letter-spacing: 0 }
+@media (hover: hover) and (pointer: fine) {
+  .bl-card:hover .bl-cat { color: var(--ink-3) }
+}
+
+/* ------------------------------------------------------------- bloc final */
+.bl-end { margin-top: clamp(96px, 10vw, 150px); padding: calc(var(--sec-y) * .6) 0 calc(var(--sec-y) * .66) }
+.bl-end__in { text-align: center }
+.bl-end .h2 { margin-top: 18px }
+.bl-end .lead { margin-top: 22px; color: var(--pine-2) }
+.bl-end .btns { justify-content: center }
+
+/* ---------------------------------------------------------------- réactif */
+@media (min-width: 768px) {
+  .bl-card { padding: 22px 24px 20px }
+  .bl-card h3 { font-size: 19.5px }
+  .bl-card p { font-size: 14px; line-height: 1.6 }
+  .bl-meta { font-size: 12px }
+  .bl-meta .more { font-size: 13.5px }
+}
+@media (max-width: 767px) {
+  .bl-band .h1 { margin-top: 14px }
+  .bl-tags { margin-top: 24px }
+  .bl-tags a { font-size: 14.5px; min-height: 38px }
+  .bl-sec { padding-top: 72px }
+  .bl-sec .sec__head { margin-bottom: 32px }
+  .bl-card h3 { font-size: 20px }
+}

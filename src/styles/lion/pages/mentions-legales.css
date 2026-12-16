@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Lion · page Mentions légales (/mentions-legales)
+   Bandeau, puis le texte en .prose (colonne de lecture du socle),
+   rubriques séparées par un filet et numérotées en CSS.
+   ========================================================================== */
+
+.pg-ml__eyebrow { display: block }
+.pg-ml .band__inner > .crumb + .pg-ml__eyebrow { margin-top: 30px }
+.pg-ml .band__inner .pg-ml__eyebrow + .h1 { margin-top: 16px }
+
+.pg-ml__body { padding-bottom: calc(var(--sec-y) * .8) }
+.pg-ml__prose { counter-reset: ml }
+.pg-ml__sec { counter-increment: ml; padding-top: 30px; border-top: 1px solid var(--line) }
+.pg-ml__prose > .pg-ml__sec + .pg-ml__sec { margin-top: 48px }
+.pg-ml__prose h2 {
+  display: flex; align-items: baseline; gap: 14px; margin-top: 0;
+  font-size: clamp(1.45rem, .6vw + 1.2rem, 1.8rem);
+}
+.pg-ml__prose h2::before {
+  content: counter(ml, decimal-leading-zero); flex: none;
+  font-family: var(--f-mono); font-size: 12px; font-weight: 400; letter-spacing: .08em; color: var(--cyan);
+  transform: translateY(-.25em);
+}
+.pg-ml__text { margin-top: .8em }
+.pg-ml__text > * + * { margin-top: .85em }
+.pg-ml__prose ul { gap: .35em }
+
+@media (min-width: 768px) {
+  .pg-ml__sec { padding-top: 26px }
+  .pg-ml__prose > .pg-ml__sec + .pg-ml__sec { margin-top: 40px }
+}

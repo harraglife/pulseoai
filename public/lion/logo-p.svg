@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="299 313 451 392">
+  <defs>
+    <linearGradient id="pBase" x1="0" y1="314" x2="0" y2="705" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#35B5FE"/>
+      <stop offset="0.2" stop-color="#3B98FE"/>
+      <stop offset="0.42" stop-color="#4E60FA"/>
+      <stop offset="0.6" stop-color="#5A45F2"/>
+      <stop offset="0.8" stop-color="#5C3DDE"/>
+      <stop offset="1" stop-color="#5630C6"/>
+    </linearGradient>
+    <radialGradient id="pCyan" cx="690" cy="318" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#46F0FD" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#4FD8FE" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#7DB8FE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pViolet" cx="640" cy="545" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7438FA" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#7438FA" stop-opacity="0"/>
+    </radialGradient>
+    <path id="pShape" d="M360 314 L628 314 C700 314 748 360 748 430 C748 495 700 549 628 549 L413 549 L397 660 L300 705 L336 471 L630 471 C650 471 666 454 666 430 C666 406 650 390 630 390 L348 390 Z"/>
+    <linearGradient id="pRim" x1="0" y1="318" x2="0" y2="548" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8CF0FF" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#8CF0FF" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#9DB4FF" stop-opacity="1"/>
+      <stop offset="0.82" stop-color="#A48CFF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#A48CFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pClip"><use href="#pShape"/></clipPath>
+  </defs>
+  <use href="#pShape" fill="url(#pBase)"/>
+  <use href="#pShape" fill="url(#pCyan)"/>
+  <use href="#pShape" fill="url(#pViolet)"/>
+  <path clip-path="url(#pClip)" d="M650 316 C712 320 744 364 744 430 C744 494 702 543 636 546" fill="none" stroke="url(#pRim)" stroke-width="6" stroke-linecap="butt" opacity="0.75"/>
+</svg>

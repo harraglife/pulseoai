@@ -1,0 +1,646 @@
+/* ==========================================================================
+   Accueil (refonte « lion », maquette 8-lion v5, teinte papier)
+   Tout est préfixé par .home : la feuille reste chargée après une navigation Next,
+   elle ne doit rien toucher sur les autres pages. Les classes génériques (.wrap, .sec, .h2,
+   .lead, .txt, .ul, .btn, .kw, .sec__label, .res__*, .faq__*, .stat*, .px…) viennent du socle (base.css).
+   ========================================================================== */
+
+/* Glisser des lunettes : pas de sélection de texte, curseur « saisie » partout */
+html[data-drag] { -webkit-user-select: none; user-select: none; cursor: grabbing }
+html[data-drag] * { cursor: grabbing !important }
+
+/* Colonnes : texte de la colonne de lecture, cartes et grilles dans la largeur « wide » */
+.home .pain__text, .home .local__text, .home .limits__grid, .home .stats__head { width: min(100%, var(--col)); margin-inline: auto }
+.home .wrap.limits__grid { width: min(100% - 2 * var(--gut), var(--col)) }
+.home .pain__grid, .home .local__grid, .home .agents > .wrap, .home .why > .wrap, .home .stats > .wrap,
+.home .hero__below, .home .step__grid { width: min(100% - 2 * var(--gut), var(--wide)) }
+.home .team__grid, .home .res__grid, .home .faq__grid { width: min(100% - 2 * var(--gut), 760px) }
+
+/* ==========================================================================
+   Hero : scène du lion
+   ========================================================================== */
+.home .hero { position: relative; margin-top: calc(-1 * var(--nav-h)); background: var(--deep) }
+.home .stage {
+  /* --b : côté du carré de la gravure */
+  --b: min(80svh, 58vw, 860px);
+  position: relative; min-height: max(700px, min(100svh, 1200px)); isolation: isolate; overflow-x: clip;
+  background:
+    radial-gradient(ellipse 42% 50% at 50% 28%, rgba(var(--tint-rgb), .5), transparent 72%),
+    linear-gradient(180deg, var(--deep) 0%, var(--base) 100%);
+}
+@media (min-height: 1000px) and (min-width: 768px) { .home .stage { --b: min(72svh, 62vw, 940px) } }
+.home .lion-box {
+  /* carré de la gravure (1254 x 1254) ; le WebGL lit ce cadre pour poser la plaque au pixel près */
+  --bw: min(var(--b), 100%);
+  position: absolute; z-index: 1; pointer-events: none; overflow: hidden;
+  width: var(--bw); height: var(--b);
+  left: calc(50% - var(--bw) / 2);
+  top: calc(var(--nav-h) - var(--b) * .045);
+}
+.home .lion-static { position: absolute; inset: 0 }
+.home .lion-static img, .home .lion-static .gsvg { position: absolute; left: 0; top: 0; width: 100%; height: 100% }
+.home .lion-static img { filter: var(--lion-filter); object-fit: cover; object-position: 50% 0 }
+/* fondu en médaillon : la tête et la crinière, rien sous la poitrine */
+.home .lion-static .lion-static__plate {
+  -webkit-mask-image: radial-gradient(ellipse calc(var(--b) * .41) calc(var(--b) * .35) at calc(50% + var(--b) * .01) calc(var(--b) * .34), #000 68%, transparent 100%);
+          mask-image: radial-gradient(ellipse calc(var(--b) * .41) calc(var(--b) * .35) at calc(50% + var(--b) * .01) calc(var(--b) * .34), #000 68%, transparent 100%);
+}
+/* visage grognon recadré (432, 170, 420 x 420 dans la gravure), fondu sur l'ellipse du visage */
+.home .lion-static .lion-static__gro {
+  left: calc(50% - var(--b) * .1555); top: calc(var(--b) * .1356); width: calc(var(--b) * .3349); height: calc(var(--b) * .3349);
+  -webkit-mask-image: radial-gradient(ellipse 31.6% 34% at 50% 59.2%, #000 72%, transparent 100%);
+          mask-image: radial-gradient(ellipse 31.6% 34% at 50% 59.2%, #000 72%, transparent 100%);
+  opacity: 1; transition: opacity .22s var(--ease) .32s;
+}
+.home .lion-static.is-on .lion-static__gro { opacity: 0 }
+.home .lion-static.is-off-fast .lion-static__gro { transition-delay: 0s }
+.home .lion-static .gsvg { overflow: visible }
+/* lunettes SVG : relevées sur le front, ou claquées sur les yeux */
+.home .lion-static .gsvg__g { transform-box: view-box; transform-origin: 642px 339px; transform: translateY(-118px) scale(.96, .8); transition: transform .5s cubic-bezier(.34, 1.56, .5, 1) }
+.home .lion-static.is-on .gsvg__g { transform: none; transition: transform .38s cubic-bezier(.5, 0, .75, 0) }
+.home .lion-static.is-on.is-landed .gsvg__g { animation: lionGogLand .42s var(--ease) }
+@keyframes lionGogLand { 0% { transform: scale(1.07, .9) } 45% { transform: scale(.98, 1.03) } 100% { transform: none } }
+/* le lion fixe (même gravure, lunettes SVG) est là dès le premier affichage, sans JavaScript comme avec ;
+   le WebGL, lancé après le chargement, prend le relais en fondu (même état, mêmes positions) */
+.home .lion-gl .lion-static { opacity: 0; visibility: hidden; transition: opacity .5s linear, visibility 0s linear .5s }
+.home .stage__gl { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s linear }
+.home .stage.is-gl .stage__gl { opacity: 1 }
+.home .lion-fixe .stage__gl, .home .lion-repli .stage__gl { display: none }
+/* voiles de lumière : invisibles en papier (fusion multiply), gardés pour l'identité de la scène */
+.home .stage__veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: multiply; opacity: 0 !important }
+.home .stage__sweep { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden }
+.home .stage__sweep::before { content: ""; position: absolute; top: 0; bottom: 0; left: -130%; width: 260%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .7) 50%, transparent 60%); transform: translateX(-60%); opacity: 0 }
+.home .stage.is-sweep .stage__sweep::before { animation: lionSweep 1.3s cubic-bezier(.5, 0, .3, 1) both }
+@keyframes lionSweep { 0% { transform: translateX(-50%); opacity: 1 } 70% { opacity: 1 } 100% { transform: translateX(50%); opacity: 0 } }
+.home .stage__vignette { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 85% 85% at 50% 40%, transparent 52%, rgba(var(--deep-rgb), .55) 100%) }
+.home .stage__flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: var(--flash); opacity: 0 }
+.home .stage__copy { position: relative; z-index: 5; padding-top: calc(var(--nav-h) + var(--b) * .64); padding-bottom: 96px; pointer-events: none; text-align: center }
+.home .stage__copy > * { pointer-events: auto }
+.home .stage__copy .h1 { max-width: 13.6em; margin-inline: auto }
+.home .hero__lead { margin: 28px auto 0; max-width: 33em; font-size: 18.5px; line-height: 1.7; color: var(--ink-2) }
+.home .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 38px }
+.home .hero__aside {
+  width: fit-content; margin: 52px auto 0; padding: 0 64px; color: var(--ink-4);
+  background: linear-gradient(270deg, rgba(var(--ink-rgb), .3), transparent) left 50% / 48px 1px no-repeat, linear-gradient(90deg, rgba(var(--ink-rgb), .3), transparent) right 50% / 48px 1px no-repeat;
+}
+.home .hero__aside::before { content: "Saint-Herblain · Nantes"; display: block; font-family: var(--f-mono); font-size: 11px; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase }
+
+/* Entrée du hero : animations CSS lancées dès le premier affichage (spans des mots posés par le script
+   d'entrée, texte inchangé). Flou et léger glissement seulement, jamais d'opacité 0 : le texte est lisible
+   et compté comme affiché tout de suite, sans attendre les polices ni le JavaScript de la page. */
+.home .is-split .w { display: inline-block; animation: heroWord .8s var(--ease-out) var(--wd, 0ms) both }
+.home .is-split .kw .w { transform-origin: 0 60%; animation-name: heroWordKw }
+@keyframes heroWord { from { transform: translateY(.5em); filter: blur(12px) } to { transform: none; filter: blur(0) } }
+@keyframes heroWordKw { from { transform: scale(1.22); filter: blur(16px) } to { transform: none; filter: blur(0) } }
+.js .home .hero-in { animation: heroIn .7s var(--ease) var(--hd, 0ms) both }
+@keyframes heroIn { from { transform: translateY(12px); filter: blur(8px) } to { transform: none; filter: blur(0) } }
+
+/* Poignée invisible des lunettes, et indice */
+.home .grab {
+  position: absolute; z-index: 7; left: 0; top: 0; width: 10px; height: 10px; touch-action: none; cursor: grab; border-radius: 40%; display: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.home .stage.is-gl .grab, .home .stage.is-tap .grab { display: block }
+.home .stage.is-tap .grab { cursor: pointer }
+.home .grab:active { cursor: grabbing }
+.home .hint { position: absolute; z-index: 7; left: 0; top: 0; pointer-events: none; width: 210px; height: 70px; opacity: 0; transition: opacity .4s var(--ease) }
+/* poignée et indice suivent les lunettes à chaque image : calques à part, déplacés sans repeindre la scène */
+.home .grab, .home .hint { will-change: transform }
+.home .hint.is-on { opacity: 1 }
+.home .hint svg { position: absolute; right: 0; top: 22px; width: 46px; height: 46px; overflow: visible }
+.home .hint path { fill: none; stroke: rgba(var(--ink-rgb), .75); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.home .hint .h-line { stroke-dasharray: 3 4; stroke-dashoffset: 0 }
+/* pointillés qui avancent : par pas d'un demi-pixel (23 par seconde au lieu d'une image par trame, même allure) ;
+   figés quand la scène est hors écran */
+.home .hint.is-on .h-line { animation: lionDash 1.2s steps(28) infinite }
+.home .stage.is-loin .hint .h-line { animation-play-state: paused }
+.home .hint .h-tip { stroke-dasharray: 14; stroke-dashoffset: 14 }
+.home .hint.is-on .h-tip { animation: lionTip .3s var(--ease) .6s forwards }
+@keyframes lionDash { to { stroke-dashoffset: -14 } }
+@keyframes lionTip { to { stroke-dashoffset: 0 } }
+.home .hint::before { content: "tirez les lunettes"; position: absolute; right: 46px; top: 0; font-family: var(--f-display); font-size: 21px; letter-spacing: -.03em; color: rgba(var(--ink-rgb), .82); white-space: nowrap; transform: translateY(4px); transition: transform .9s var(--ease-out) }
+.home .hint::after { content: "ou faites défiler"; position: absolute; right: 48px; top: 30px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; color: rgba(var(--ink-rgb), .5); white-space: nowrap }
+.home .hint.is-on::before { transform: none }
+/* à droite des lunettes quand la place manque à gauche (mobile) */
+.home .hint.hint--r { width: 124px }
+.home .hint--r svg { right: auto; left: 0; transform: scaleX(-1) }
+.home .hint--r::before { right: auto; left: 46px; white-space: pre; line-height: 1.05; content: "tirez les\A lunettes" }
+.home .hint--r::after { right: auto; left: 48px; top: 44px; white-space: pre; line-height: 1.35; content: "ou faites\A défiler" }
+.home .hint.is-again::after { content: "pour les remettre" }
+.home .hint.is-again::before { content: "cliquez ou tirez" }
+.home .hint--r.is-again::after { content: "pour les\A remettre" }
+.home .hint--r.is-again::before { content: "cliquez\A ou tirez" }
+/* au doigt : un simple toucher suffit */
+@media (pointer: coarse) {
+  .home .hint::before { content: "touchez les lunettes" }
+  .home .hint--r::before { content: "touchez les\A lunettes" }
+  .home .hint.is-again::before { content: "touchez les lunettes" }
+  .home .hint--r.is-again::before { content: "touchez les\A lunettes" }
+}
+
+/* Sous la scène : formulaire, garanties, en bref */
+.home .hero__below { position: relative; z-index: 8; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 40px 0 calc(var(--sec-y) * .45); margin-inline: auto }
+.home .qcard, .home .brief { width: min(100%, var(--col)); margin-inline: auto }
+.home .qcard {
+  position: relative; border-radius: var(--r-card); padding: 28px;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .055), rgba(var(--ink-rgb), .025));
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .1), 0 40px 80px -40px rgba(0, 0, 0, .7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.home .qcard::before { content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--acc-rgb), .6), transparent) }
+.home .guar {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--r-card);
+  background: rgba(var(--ink-rgb), .02); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .09);
+}
+.home .guar li { position: relative; display: flex; gap: 16px; align-items: flex-start; padding: 24px 28px 26px; font-size: 16px; line-height: 1.55; color: var(--ink-2) }
+.home .guar li:nth-child(2n) { box-shadow: inset 1px 0 0 rgba(var(--ink-rgb), .08) }
+.home .guar li:nth-child(n+3) { border-top: 1px solid rgba(var(--ink-rgb), .08) }
+.home .guar li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 8px; background: var(--cyan); box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .14) }
+.home .guar .px-n { font-family: var(--f-pixel); color: var(--cyan); font-size: 1.32em; letter-spacing: -.02em; line-height: 1 }
+.home .brief { font-size: 17px; line-height: 1.75; color: var(--ink-3) }
+.home .brief strong { display: block; margin-bottom: 10px; font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan) }
+
+/* ==========================================================================
+   Rail, pastille, barre d'étapes (bloc .flow)
+   ========================================================================== */
+.home .flow { position: relative }
+.home .rail { position: absolute; z-index: 4; left: var(--rail-x); width: 1px; top: 0; height: 0; pointer-events: none; background: rgba(var(--acc-rgb), .18) }
+.home .rail__fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--glow), var(--cyan) 30%, var(--indigo)); transform-origin: 0 0; transform: scaleY(0) }
+.home .rail__fill::after { content: ""; position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; background: var(--glow); box-shadow: 0 0 14px var(--glow) }
+.home .rail::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--cyan); background: var(--base) }
+.home .pastille {
+  position: fixed; z-index: 60; left: var(--rail-x); top: 50%; width: 58px; margin: -29px 0 0 -29px; padding: 8px 0 7px; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: rgba(var(--nav-rgb), .92); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .32), 0 10px 30px -10px rgba(var(--ink-rgb), .35);
+  color: var(--cyan); opacity: 0; transform: scale(.9); transition: opacity .35s var(--ease), transform .45s var(--ease); pointer-events: none;
+}
+.home .pastille.is-on { opacity: 1; transform: none }
+.home .pastille .px { width: 21px; height: 21px; color: var(--ink) }
+.home .pastille svg[data-i] { display: none }
+.home .pastille[data-s="1"] svg[data-i="1"], .home .pastille[data-s="2"] svg[data-i="2"], .home .pastille[data-s="3"] svg[data-i="3"],
+.home .pastille[data-s="4"] svg[data-i="4"], .home .pastille[data-s="0"] svg[data-i="0"] { display: block }
+.home .pastille::after { content: attr(data-n); font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; color: var(--cyan) }
+.home .pastille.is-flip { animation: lionFlip .5s var(--ease) }
+@keyframes lionFlip { 0% { transform: scale(1) } 35% { transform: scale(1.12) } 100% { transform: scale(1) } }
+.home .stepbar {
+  position: fixed; z-index: 70; left: 0; right: 0; top: var(--nav-h); height: 48px; background: rgba(var(--base-rgb), .95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 -1px 0 rgba(var(--acc-rgb), .16); transform: translateY(-100%); opacity: 0; transition: transform .38s cubic-bezier(.23, 1, .32, 1), opacity .25s linear; pointer-events: none;
+}
+.home .stepbar.is-on { transform: none; opacity: 1; pointer-events: auto }
+.home .stepbar__in { position: relative; height: 100%; display: grid; grid-template-columns: repeat(4, 1fr) }
+.home .stepbar span { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; color: rgba(var(--ink-rgb), .55); cursor: pointer; transition: color .3s var(--ease); white-space: nowrap }
+.home .stepbar span::before { content: attr(data-n); font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; color: rgba(var(--ink-rgb), .4) }
+.home .stepbar span::after { content: attr(data-label); overflow: hidden; text-overflow: ellipsis }
+.home .stepbar span.is-on { color: var(--ink) }
+.home .stepbar span.is-on::before { color: var(--cyan) }
+.home .stepbar i { position: absolute; left: 0; bottom: -1px; height: 2px; width: 25%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); transform-origin: 0 0 }
+
+/* ==========================================================================
+   2. Tâches répétitives : mur « bruit vers ordonné »
+   ========================================================================== */
+.home .pain { background: var(--base) }
+.home .pain__grid { display: block; margin-inline: auto }
+.home .pain__text .lead { margin-top: 32px }
+.home .pain__text .txt { margin-top: 24px }
+.home .wall {
+  position: relative; aspect-ratio: 16 / 9; margin-top: 96px; border-radius: var(--r-card); overflow: hidden;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .035), rgba(var(--ink-rgb), .01)); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .09);
+}
+.home .wall canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.home .wall::before { content: "bruit"; position: absolute; left: 16px; top: 14px; z-index: 2; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-4); transition: color .4s }
+.home .wall.is-ordered::before { content: "ordonné"; color: var(--cyan) }
+.home .wall::after { content: ""; position: absolute; inset: auto 16px 16px 16px; z-index: 2; height: 2px; background: linear-gradient(90deg, var(--cyan) var(--p, 0%), rgba(var(--ink-rgb), .1) var(--p, 0%)) }
+
+/* ==========================================================================
+   3. Comment ça marche : en-tête clair, schéma, étapes
+   ========================================================================== */
+.home .how__head { padding: var(--sec-y) 0 64px }
+.home .chain { position: relative; padding: 24px 0 calc(var(--sec-y) * .8); container-type: inline-size }
+/* place du schéma gardée avant sa construction (à l'approche de la section, chain.ts) : la page ne bouge pas.
+   Même règle que chain.ts : horizontal (1120 x 300) dès 700 px de large, rembourrage compris, sinon vertical (340 x 700) */
+.home .chain:empty::before { content: ""; display: block; aspect-ratio: 340 / 700 }
+@container (min-width: 686px) { .home .chain:empty::before { aspect-ratio: 1120 / 300 } }
+.home .wrap.chain { width: min(100% - 2 * var(--gut), 1040px) }
+.home .chain svg { width: 100%; height: auto; overflow: visible }
+.home .chain .c-line { fill: none; stroke: var(--acc-light); stroke-width: 1.5; opacity: .75 }
+.home .chain .c-soft { fill: none; stroke: rgba(var(--pine-rgb), .22); stroke-width: 1.2 }
+.home .chain .c-dash { fill: none; stroke: rgba(var(--accl-rgb), .5); stroke-width: 1.2; stroke-dasharray: 3 5 }
+.home .chain .tile rect.bg { fill: var(--pine); transition: fill .3s var(--ease), transform .3s var(--ease) }
+.home .chain .tile { transition: transform .3s var(--ease), opacity .3s var(--ease); transform-box: fill-box; transform-origin: center; cursor: default }
+.home .chain .tile .ring { fill: none; stroke: var(--acc-light); stroke-width: 6; opacity: 0; transition: opacity .3s var(--ease) }
+.home .chain .tile.is-on rect.bg { fill: var(--acc-light) }
+.home .chain .tile.is-on { transform: scale(1.08) }
+.home .chain .tile.is-on .ring { opacity: .16 }
+.home .chain .tile .ico rect { fill: var(--sheet) }
+.home .chain__box { position: relative }
+.home .chain__n { position: absolute; transform: translate(-50%, -50%); pointer-events: none }
+.home .chain__n--v { transform: translate(0, -50%) }
+.home .chain__n::before { content: attr(data-n); font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; color: var(--acc-light) }
+.home .chain .med circle { fill: var(--sheet-2); stroke: rgba(var(--pine-rgb), .35); stroke-width: 1.2; transition: fill .3s, stroke .3s }
+.home .chain .med .ico rect { fill: var(--pine) }
+.home .chain .med.is-on circle { fill: var(--acc-light); stroke: var(--acc-light) }
+.home .chain .med.is-on .ico rect { fill: var(--sheet) }
+.home .chain .src rect.b { fill: var(--sheet-2); stroke: rgba(var(--pine-rgb), .16) }
+.home .chain .src .ico rect { fill: var(--pine) }
+.home .chain .src.is-on rect.b { stroke: var(--acc-light) }
+.home .chain .token rect { fill: var(--acc-light) }
+.home .chain .token .tk-head { fill: var(--acc-light) }
+.home .chain .token .tk-check { fill: none; stroke: var(--sheet); stroke-width: 1.6 }
+.home .chain .chain-dim .tile:not(:hover) { opacity: .45 }
+.home .chain .tile:hover { transform: translateY(-2px) }
+
+.home .step { position: relative; padding: calc(var(--sec-y) * .82) 0 }
+.home .step.surface-dark { background: var(--base) }
+.home .step__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; margin-inline: auto }
+.home .step__copy { width: min(100%, var(--col)); margin-inline: auto }
+.home .step__n { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-pixel); font-size: 22px; color: var(--cyan); letter-spacing: .02em; position: relative; padding: 4px 0 }
+.home .step.surface-light .step__n { color: var(--acc-light) }
+.home .step__n::after { content: ""; width: 48px; height: 1px; background: currentColor; opacity: .5 }
+.home .step__n.is-flash { animation: lionNumFlash .9s var(--ease) }
+@keyframes lionNumFlash { 0% { text-shadow: 0 0 0 rgba(var(--acc-rgb), 0) } 25% { text-shadow: 0 0 18px currentColor } 100% { text-shadow: 0 0 0 rgba(var(--acc-rgb), 0) } }
+.home .step h3 { margin-top: 22px; font-family: var(--f-display); font-size: clamp(1.9rem, 1.4vw + 1.3rem, 2.75rem); line-height: 1.06; letter-spacing: -.04em }
+.home .step__copy p { margin-top: 24px; font-size: 17.5px; line-height: 1.75; color: var(--ink-3) }
+.home .step__copy p:first-of-type { color: var(--ink-2) }
+.home .step.surface-light .step__copy p { color: var(--pine-3) }
+.home .step.surface-light .step__copy p:first-of-type { color: var(--pine-2) }
+.home .step__copy p.step__note { margin-top: 30px; padding-top: 22px; box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .1); font-size: 16px }
+.home .step.surface-light .step__copy p.step__note { box-shadow: inset 0 1px 0 rgba(var(--pine-rgb), .12) }
+.home .step__link { position: absolute; z-index: 3; left: var(--rail-x); height: 1px; width: 0; background: linear-gradient(90deg, var(--cyan), rgba(var(--acc-rgb), .4)); transform-origin: 0 0; transform: scaleX(0); transition: transform .6s var(--ease); pointer-events: none }
+.home .step__link.is-on { transform: scaleX(1) }
+.home .step.surface-light .step__link { background: linear-gradient(90deg, var(--acc-light), rgba(var(--accl-rgb), .35)) }
+
+/* Visuels des étapes : cartes d'interface abstraites (aucune donnée) */
+.home .viz { position: relative; width: 100%; border-radius: 14px; padding: 32px 36px; overflow: hidden }
+.home .surface-dark .viz { background: rgba(var(--ink-rgb), .03); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .09) }
+.home .surface-light .viz { background: var(--sheet-2); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 30px 60px -36px rgba(var(--pine-rgb), .35), 0 0 0 1px rgba(var(--pine-rgb), .07) }
+.home .viz svg { width: 100%; height: auto; overflow: visible }
+.home .viz .v-ink { fill: var(--pine) }
+.home .surface-dark .viz .v-ink { fill: var(--ink) }
+.home .viz .v-line { fill: none; stroke: rgba(var(--pine-rgb), .22); stroke-width: 1.2 }
+.home .surface-dark .viz .v-line { stroke: rgba(var(--ink-rgb), .18) }
+.home .viz .v-acc { fill: none; stroke: var(--acc-light); stroke-width: 1.5 }
+.home .surface-dark .viz .v-acc { stroke: var(--cyan) }
+.home .viz .v-flow { stroke-dasharray: 4 6; animation: lionFlow 1.6s linear infinite paused }
+.home .viz.is-in .v-flow, .home .viz[data-in] .v-flow { animation-play-state: running }
+/* hors écran : trait figé (aucune image recalculée pour rien) */
+.home .viz.is-loin .v-flow { animation-play-state: paused }
+@keyframes lionFlow { to { stroke-dashoffset: -20 } }
+.home .viz .v-bar { fill: rgba(var(--pine-rgb), .1) }
+.home .surface-dark .viz .v-bar { fill: rgba(var(--ink-rgb), .1) }
+.home .viz .v-fill { fill: var(--acc-light) }
+.home .surface-dark .viz .v-fill { fill: var(--cyan) }
+.home .viz .v-card { fill: var(--sheet-2); stroke: rgba(var(--pine-rgb), .1) }
+.home .surface-dark .viz .v-card { fill: rgba(var(--ink-rgb), .04); stroke: rgba(var(--ink-rgb), .12) }
+.home .viz .v-dot { fill: var(--acc-light); animation: lionDot 1.6s linear infinite paused }
+.home .viz.is-in .v-dot, .home .viz[data-in] .v-dot { animation-play-state: running }
+.home .viz.is-loin .v-dot { animation-play-state: paused }
+@keyframes lionDot { 0%, 100% { opacity: 1 } 50% { opacity: .2 } }
+.home .surface-dark .viz .v-dot { fill: var(--cyan) }
+.home .viz .px rect { fill: currentColor }
+.home .viz-tests rect.t { fill: rgba(var(--ink-rgb), .08); transition: fill .3s var(--ease) }
+.home .viz-tests rect.t.ok { fill: var(--acc-light) }
+.home .surface-dark .viz-tests rect.t.ok { fill: var(--cyan) }
+.home .viz .sw-k { transition: transform .5s var(--ease) }
+.home .viz .sw-bg { transition: fill .4s var(--ease) }
+.home .viz.sw-off .sw-k { transform: translateX(-22px) }
+.home .viz.sw-off .sw-bg { fill: rgba(var(--pine-rgb), .2) }
+.home .surface-dark .viz.sw-off .sw-bg { fill: rgba(var(--ink-rgb), .18) }
+.home .viz .gate { transition: transform .6s var(--ease) }
+.home .viz.is-auto .gate { transform: translateY(-34px) }
+.home .viz .pxs rect { fill: var(--pine) }
+.home .surface-dark .viz .pxs rect { fill: var(--ink) }
+.home .viz .pxs--ivory rect { fill: var(--ink) }
+
+/* Boucle finale en signe infini */
+.home .loop { position: relative; display: grid; justify-items: center; padding: 56px 0 0; margin-top: 88px }
+.home .loop svg { width: 220px; height: 120px; overflow: visible }
+.home .loop path { fill: none; stroke: var(--cyan); stroke-width: 1.6; filter: drop-shadow(0 0 6px rgba(var(--acc-rgb), .5)) }
+.home .loop p.step__end { margin-top: 18px; font-family: var(--f-display); font-size: clamp(1.5rem, 1vw + 1.1rem, 2.1rem); line-height: 1.15; letter-spacing: -.03em; color: var(--ink); text-align: center; max-width: 24ch }
+
+/* ==========================================================================
+   4. Agents
+   ========================================================================== */
+.home .agents { background: var(--base) }
+.home .agents > .wrap { margin-inline: auto }
+.home .agents__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.home .agent {
+  position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px 30px 26px; border-radius: var(--r-card); min-height: 276px;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .04), rgba(var(--ink-rgb), .015));
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .08);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .35s var(--ease), background-color .35s var(--ease);
+}
+.home .agent__ico { display: flex; align-items: center; justify-content: space-between; color: var(--ink); margin-bottom: 10px }
+.home .agent__ico .px { width: 30px; height: 30px }
+.home .agent__ico::after { content: attr(data-n); font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-4) }
+.home .agent h3 { font-family: var(--f-display); font-size: 23px; line-height: 1.16; letter-spacing: -.025em }
+.home .agent p { font-size: 15.5px; line-height: 1.65; color: var(--ink-3) }
+.home .agent .more, .home .res__item .more { gap: 6px; font-size: 14px; font-weight: 500; color: var(--cyan) }
+.home .agent .more { margin-top: auto; padding-top: 8px }
+.home .agent .more::after, .home .res__item .more::after { display: none }
+.home .agent .more .ar, .home .res__item .more .ar { display: inline-block; transition: transform .3s var(--ease) }
+.home .agent::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--acc-rgb), .12), transparent 60%); opacity: 0; transition: opacity .4s var(--ease) }
+@media (hover: hover) and (pointer: fine) {
+  .home .agents__grid:hover .agent:not(:hover) { opacity: .68 }
+  .home .agent:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .55), 0 30px 60px -30px rgba(var(--ink-rgb), .35) }
+  .home .agent:hover::after { opacity: 1 }
+  .home .agent:hover .more .ar, .home .res__item:hover .more .ar { transform: translateX(4px) }
+}
+.home .agents__foot { display: flex; justify-content: center; margin-top: 64px }
+
+/* ==========================================================================
+   5. Agence locale : carte Google
+   ========================================================================== */
+.home .local { background: var(--deep) }
+.home .local__grid { display: block; margin-inline: auto }
+.home .local__grid .lead { margin-top: 32px }
+.home .local__grid .txt { margin-top: 24px }
+.home .map {
+  position: relative; margin-top: 96px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; isolation: isolate;
+  /* repli propre si la carte ne charge pas : fond neutre, trame de points, repère au centre */
+  background:
+    radial-gradient(circle at 50% 50%, rgba(var(--acc-rgb), .9) 0 4px, rgba(var(--acc-rgb), .18) 5px 9px, transparent 10px),
+    radial-gradient(rgba(var(--ink-rgb), .1) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    var(--map-bg);
+  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .14), 0 40px 90px -50px rgba(var(--ink-rgb), .45);
+}
+.home .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; filter: var(--map-filter); background: var(--map-bg); transition: opacity .8s var(--ease) }
+.home .map.is-wait iframe { opacity: 0 }
+.home .map.is-ok iframe { opacity: 1 }
+.home .map::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .12) }
+.home .map::after { content: "47.23° N · 1.64° O"; position: absolute; z-index: 3; right: 14px; top: 12px; padding: 5px 9px; border-radius: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-2); background: rgba(var(--deep-rgb), .82); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .12); pointer-events: none }
+
+/* ==========================================================================
+   6. Pourquoi (clair, grille lignée)
+   ========================================================================== */
+.home .why > .wrap { margin-inline: auto }
+.home .why__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--pine-line) }
+.home .why__item { padding: 40px 36px 44px 0 }
+.home .why__item:nth-child(2n) { padding-left: 36px; padding-right: 0; box-shadow: inset 1px 0 0 var(--pine-line) }
+.home .why__item:nth-child(n+3) { border-top: 1px solid var(--pine-line) }
+.home .why__item .px { color: var(--acc-light); width: 26px; height: 26px }
+.home .why__item h3 { margin-top: 28px; font-family: var(--f-display); font-size: 24px; line-height: 1.16; letter-spacing: -.025em }
+.home .why__item p { margin-top: 16px; font-size: 16.5px; line-height: 1.72; color: var(--pine-2) }
+.home .why__item .chipl { display: inline; padding: 1px 6px; border-radius: 5px; font-family: var(--f-mono); font-size: .86em; letter-spacing: -.01em; background: rgba(var(--pine-rgb), .06); box-shadow: inset 0 0 0 1px rgba(var(--pine-rgb), .08); color: var(--pine); transition: background-color .2s var(--ease), color .2s var(--ease); -webkit-box-decoration-break: clone; box-decoration-break: clone }
+@media (hover: hover) and (pointer: fine) { .home .why__item .chipl:hover { background: var(--acc-light); color: var(--sheet-2) } }
+
+/* ==========================================================================
+   7. Limites
+   ========================================================================== */
+.home .limits { background: var(--base) }
+.home .limits__grid { display: block }
+.home .limits__grid .lead { margin-top: 30px }
+/* l'en-tête « Limites · 05 » est du vrai texte HTML (lu par Google), demandé par Sofiane le 16/12/2026 */
+.home .limits__box { margin-top: 64px; border-radius: var(--r-card); background: rgba(var(--ink-rgb), .03); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .09); overflow: hidden }
+.home .limits__head { margin: 0; display: block; padding: 14px 22px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-4); box-shadow: inset 0 -1px 0 rgba(var(--ink-rgb), .08) }
+.home .limits__list { margin: 0; padding: 0; list-style: none }
+.home .limits__list li { position: relative; display: flex; gap: 18px; padding: 24px 26px; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); transition: background-color .3s var(--ease) }
+.home .limits__list li + li { box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08) }
+.home .limits__list li .px { flex: none; width: 16px; height: 16px; margin-top: 4px; color: var(--cyan) }
+@media (hover: hover) and (pointer: fine) { .home .limits__list li:hover { background: rgba(var(--acc-rgb), .06) } }
+
+/* ==========================================================================
+   8. Équipe
+   ========================================================================== */
+.home .team { background: var(--base); padding-top: calc(var(--sec-y) * .35) }
+.home .team__grid { display: block; margin-inline: auto }
+.home .team__grid > div:first-child, .home .res__grid > div:first-child, .home .faq__grid > div:first-child { width: min(100%, var(--col)); margin: 0 auto 64px }
+.home .person { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 36px; padding: 32px; border-radius: 14px; background: linear-gradient(180deg, rgba(var(--ink-rgb), .05), rgba(var(--ink-rgb), .02)); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .1) }
+.home .person__photo { position: relative; width: 180px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--base-2); isolation: isolate }
+.home .person__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(1.02); mix-blend-mode: luminosity }
+.home .person__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--acc-rgb), .12), rgba(var(--base-rgb), .35)); mix-blend-mode: color; pointer-events: none }
+.home .person__photo::before { content: ""; position: absolute; inset: 0; z-index: 2; box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .14); border-radius: inherit; pointer-events: none }
+.home .person__name { font-family: var(--f-display); font-size: 28px; letter-spacing: -.03em; line-height: 1.1 }
+.home .person__role { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; color: var(--cyan) }
+.home .person__role::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan) }
+.home .person__bio { margin-top: 20px; font-size: 16.5px; line-height: 1.72; color: var(--ink-3) }
+.home .person__links { margin-top: 20px; font-size: 15px; color: var(--ink-3) }
+
+/* ==========================================================================
+   9. Appel final : dégradé fluide en shader, lion satisfait aux lunettes posées
+   ========================================================================== */
+.home .cta { --lb: min(540px, 88vw); position: relative; padding: 56px 0 var(--sec-y); overflow: hidden; background: var(--deep); isolation: isolate; text-align: center }
+.home .cta__fx { position: absolute; inset: 0; z-index: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 76%, transparent 100%) }
+.home .cta__fx canvas { width: 100%; height: 100% }
+.home .cta__fx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 46% 40% at 50% 70%, rgba(var(--deep-rgb), .66), rgba(var(--deep-rgb), .2) 70%, transparent 100%) }
+.home .cta__fx.is-poster { background: radial-gradient(ellipse 50% 60% at 68% 40%, rgba(var(--acc-rgb), .16), transparent 70%), radial-gradient(ellipse 50% 60% at 32% 60%, rgba(var(--vio-rgb), .14), transparent 70%) }
+.home .cta__lion { position: relative; z-index: 1; width: var(--lb); aspect-ratio: 1; margin: 0 auto calc(var(--lb) * -.35); pointer-events: none }
+.home .cta__lion img, .home .cta__lion .gsvg { position: absolute; inset: 0; width: 100%; height: 100% }
+.home .cta__lion img { filter: var(--lion-filter); -webkit-mask-image: radial-gradient(ellipse 41% 35% at 51% 34%, #000 68%, transparent 100%); mask-image: radial-gradient(ellipse 41% 35% at 51% 34%, #000 68%, transparent 100%) }
+.home .cta__in { position: relative; z-index: 2; width: min(100% - 2 * var(--gut), var(--col)) }
+.home .cta .h2 { font-size: clamp(2.2rem, 2.2vw + 1.4rem, 3.6rem); max-width: 12em; margin-inline: auto }
+.home .cta__act { margin-top: 40px }
+.home .cta__more { margin: 36px auto 0; max-width: 44ch; font-size: 17px; line-height: 1.75; color: var(--ink-2) }
+
+/* ==========================================================================
+   10. Ressources, 11. FAQ (crème), 12. Chiffres
+   ========================================================================== */
+.home .res { background: var(--base) }
+.home .res__grid, .home .faq__grid { display: block; margin-inline: auto }
+.home .faq { background: var(--cream); color: var(--pine) }
+/* le signe « + » d'origine reste dans le HTML (contenu inchangé) ; la croix animée est dessinée en CSS */
+.home .stats { background: var(--base) }
+.home .stats > .wrap { margin-inline: auto }
+.home .stats__head { margin-bottom: 80px }
+.home .stats__head .lead { margin-top: 30px }
+.home .stat__v { white-space: nowrap }
+.home .stats__src { width: min(100%, var(--col)); margin: 40px auto 0; font-size: 14px; line-height: 1.7; color: var(--ink-3) }
+.home .stats__src .ul { color: var(--ink-3) }
+
+/* ==========================================================================
+   Réactif
+   ========================================================================== */
+@media (max-width: 899px) and (min-width: 768px) {
+  .home .flow .wrap { padding-left: 34px }
+}
+@media (max-width: 980px) {
+  .home .person { grid-template-columns: 150px minmax(0, 1fr) }
+  .home .person__photo { width: 150px }
+}
+@media (max-width: 767px) {
+  .home .flow .wrap { padding-left: 14px }
+  .home .hero__lead { font-size: 16.5px; margin-top: 22px }
+  .home .hero__actions { margin-top: 30px }
+  .home .hero__actions .btn { flex: 1 1 auto; justify-content: center }
+
+  .home .hero__below { padding: 8px 0 var(--sec-y); gap: 28px }
+  .home .qcard { padding: 22px 18px }
+  .home .qcard::before { left: 18px; right: 18px }
+  .home .guar { grid-template-columns: minmax(0, 1fr) }
+  .home .guar li { padding: 17px 18px; box-shadow: none !important; border-top: 1px solid rgba(var(--ink-rgb), .08) }
+  .home .guar li:first-child { border-top: 0 }
+  .home .wall { aspect-ratio: 4 / 5; margin-top: 64px }
+  .home .how__head { padding: var(--sec-y) 0 32px }
+  .home .chain { padding-bottom: 88px }
+  .home .step__grid { gap: 48px }
+  .home .viz { padding: 18px }
+  .home .loop { margin-top: 64px }
+  .home .agents__grid { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .home .agent { min-height: 0; padding: 24px 22px 22px }
+  .home .map { aspect-ratio: 4 / 5; margin-top: 64px; border-radius: 14px }
+  .home .why__grid { grid-template-columns: minmax(0, 1fr) }
+  .home .why__item, .home .why__item:nth-child(2n) { padding: 30px 0 30px; box-shadow: none; border-top: 1px solid var(--pine-line); margin: 0 }
+  .home .why__item:first-child { border-top: 0 }
+  .home .limits__box { margin-top: 48px }
+  .home .limits__list li { padding: 20px 20px }
+  .home .team__grid > div:first-child, .home .res__grid > div:first-child, .home .faq__grid > div:first-child { margin-bottom: 48px }
+  .home .person { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 24px }
+  .home .person__photo { width: 132px }
+  .home .cta { padding-top: 40px }
+  .home .stats__head { margin-bottom: 56px }
+  .home .hint { width: 150px }
+  .home .hint::before { font-size: 17px }
+  .home .hint::after { font-size: 10px }
+  .home .hint--r::before { font-size: 15.5px }
+  .home .stepbar { height: 42px }
+  .home .stepbar span { justify-content: center; gap: 0 }
+  .home .stepbar span::after { display: none }
+  .home .pastille { width: auto; height: auto; padding: 5px; margin: -13px 0 0 -13px; border-radius: 7px }
+  .home .pastille::after { display: none }
+  .home .pastille .px { width: 14px; height: 14px }
+}
+
+/* Hero sur tablette portrait et téléphone : axe central, gravure plus grande que la largeur utile */
+@media (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  .home .stage { --b: min(88vw, 58svh, 760px); min-height: 0 }
+}
+@media (max-width: 767px) {
+  .home .stage { --b: min(132vw, 600px); min-height: 0 }
+  .home .lion-box { top: calc(var(--nav-h) - var(--b) * .03) }
+  .home .stage__copy { padding-top: calc(var(--nav-h) + var(--b) * .63); padding-bottom: 64px }
+  .home .stage__copy .h1 { max-width: none }
+  .home .hero__aside { display: none }
+}
+
+/* Hero sur ordinateur et tablette paysage : composition v3 (lion grand à droite qui dépasse du cadre,
+   titre, accroche et boutons à gauche). Le carré de la gravure est calé dans son cadre par --ox / --oy,
+   lus aussi par le WebGL et le lion fixe. */
+@media (min-width: 768px) {
+  @media not all and (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+    .home .stage {
+      --b: min(108svh, 78vw, 1120px);
+      min-height: max(640px, min(100svh, 1200px));
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 40%, rgba(var(--tint-rgb), .55), transparent 70%),
+        linear-gradient(180deg, var(--deep) 0%, var(--base) 100%);
+    }
+    .home .lion-box {
+      --ox: 0; --oy: 0;
+      height: var(--b);
+      top: calc(var(--nav-h) - var(--b) * .03);
+      left: calc(69% - var(--b) * .512);
+      width: min(var(--b), calc(100% - (69% - var(--b) * .512)));
+    }
+    .home .lion-static .lion-static__plate {
+      object-position: 0 0;
+      -webkit-mask-image: radial-gradient(ellipse 50% 56% at 51% 46%, #000 62%, transparent 100%), linear-gradient(180deg, #000 70%, transparent 92%);
+      -webkit-mask-composite: source-in;
+              mask-image: radial-gradient(ellipse 50% 56% at 51% 46%, #000 62%, transparent 100%), linear-gradient(180deg, #000 70%, transparent 92%);
+              mask-composite: intersect;
+    }
+    /* visage grognon et lunettes SVG posés sur le carré calé à gauche (le cadre le recadre à droite) */
+    .home .lion-static .lion-static__gro { left: calc(var(--b) * .3445); top: calc(var(--b) * .1356) }
+    .home .lion-static .gsvg { width: var(--b); height: var(--b) }
+    .home .stage__vignette { background: radial-gradient(ellipse 85% 85% at 60% 45%, transparent 50%, rgba(var(--deep-rgb), .55) 100%) }
+    .home .stage__copy { padding-top: calc(var(--nav-h) + min(18svh, 180px)); padding-bottom: 90px; text-align: left }
+    .home .stage__copy .h1 { max-width: min(12.4em, 44vw); margin-inline: 0 }
+    .home .hero__lead { margin: 26px 0 0; max-width: 30em; font-size: 18px; line-height: 1.62 }
+    .home .stage__copy .hero__lead { max-width: min(30em, 44vw) }
+    .home .hero__actions { justify-content: flex-start; margin-top: 34px }
+    .home .hero__aside { display: flex; align-items: center; gap: 12px; width: auto; margin: 46px 0 0; padding: 0; background: none }
+    .home .hero__aside::before { line-height: inherit }
+    .home .hero__aside::after { content: ""; height: 1px; width: 64px; background: linear-gradient(90deg, rgba(var(--ink-rgb), .3), transparent) }
+
+    @media (min-height: 1000px) { .home .stage { --b: min(1060px, 78vw) } }
+
+    /* tablette paysage : lion plus petit, poussé à droite */
+    @media (min-width: 900px) and (max-width: 1099px) {
+      .home .stage { --b: min(100svh, 64vw, 1120px) }
+      .home .lion-box { left: calc(72% - var(--b) * .512); width: min(var(--b), calc(100% - (72% - var(--b) * .512))) }
+      .home .stage__copy .h1 { font-size: clamp(2.3rem, 4.4vw, 3.1rem); max-width: min(12.4em, 46vw) }
+      .home .stage__copy .hero__lead { max-width: 44vw; font-size: 17px }
+      .home .stage__copy { padding-top: calc(var(--nav-h) + min(14svh, 140px)) }
+    }
+
+    /* fenêtre étroite (768 à 899 px, en paysage) : texte en haut, lion dessous */
+    @media (max-width: 899px) {
+      .home .stage { min-height: 0; display: flex; flex-direction: column }
+      .home .stage__copy { order: 1; padding-top: calc(var(--nav-h) + 40px); padding-bottom: 0 }
+      .home .stage__copy .h1 { max-width: 13em }
+      .home .stage__copy .hero__lead { max-width: 34em }
+      .home .lion-box { order: 2; --ox: .5; position: relative; top: auto; left: auto; width: 100%; height: min(86vw, 760px); margin: 8px 0 0 }
+      .home .lion-static .lion-static__plate { object-position: 50% 0 }
+      /* ici le carré a la largeur du cadre : positions en % de la largeur (marge haute comprise) */
+      .home .lion-static .lion-static__gro { left: 34.45%; top: 0; margin-top: 13.56%; width: 33.49%; height: auto; aspect-ratio: 1 }
+      .home .lion-static .gsvg { width: 100%; height: auto; aspect-ratio: 1 }
+      .home .hero__aside { display: none }
+    }
+  }
+}
+
+/* Le fil de la page (tout ce qui suit le hero), sur ordinateur et tablette (v5) : titres grands,
+   textes à 14-15,5 px, cadres interactifs réduits et centrés. Le téléphone ne bouge pas. */
+@media (min-width: 768px) {
+  .home .team__grid, .home .res__grid, .home .faq__grid { width: min(100% - 2 * var(--gut), 620px) }
+  .home .wrap.chain { width: min(100% - 2 * var(--gut), 800px) }
+  .home .stats__head .lead, .home .limits__grid .lead { margin-top: 22px }
+  .home .brief { font-size: 14.5px; line-height: 1.72 }
+  .home .pain__text .lead, .home .local__grid .lead { margin-top: 22px }
+  .home .pain__text .txt, .home .local__grid .txt { margin-top: 16px }
+  /* conteneur du formulaire et garanties */
+  .home .qcard { padding: 22px 24px }
+  .home .guar li { gap: 12px; padding: 16px 20px 17px; font-size: 13.5px }
+  .home .guar li::before { margin-top: 6px }
+  /* cadres interactifs : plus petits, centrés */
+  .home .wall { width: min(100%, 460px); margin: 56px auto 0 }
+  .home .map { width: min(100%, 500px); margin: 56px auto 0 }
+  .home .step .viz { width: min(100%, 560px); margin-inline: auto; padding: 24px 28px }
+  .home .step__grid { gap: 52px }
+  .home .loop { margin-top: 64px; padding-top: 40px }
+  .home .loop svg { width: 180px; height: 98px }
+  /* étapes */
+  .home .step h3 { margin-top: 16px; font-size: clamp(1.65rem, 1vw + 1.2rem, 2.25rem) }
+  .home .step__n { font-size: 18px }
+  .home .step__copy p { margin-top: 16px; font-size: 15px; line-height: 1.72 }
+  .home .step__copy p.step__note { margin-top: 22px; padding-top: 16px; font-size: 13.5px }
+  .home .loop p.step__end { font-size: clamp(1.3rem, .7vw + 1rem, 1.65rem) }
+  /* agents */
+  .home .agent { min-height: 0; gap: 10px; padding: 20px 22px 18px }
+  .home .agent__ico { margin-bottom: 4px }
+  .home .agent__ico .px { width: 24px; height: 24px }
+  .home .agent h3 { font-size: 19px }
+  .home .agent p { font-size: 13.5px; line-height: 1.6 }
+  .home .agent .more { font-size: 13px }
+  .home .agents__foot { margin-top: 44px }
+  /* pourquoi */
+  .home .why__item { padding: 26px 24px 28px 0 }
+  .home .why__item:nth-child(2n) { padding-left: 24px }
+  .home .why__item h3 { margin-top: 18px; font-size: 19.5px }
+  .home .why__item p { margin-top: 10px; font-size: 14px; line-height: 1.66 }
+  /* limites */
+  .home .limits__box { margin-top: 44px }
+  .home .limits__list li { gap: 14px; padding: 16px 20px; font-size: 14px }
+  .home .limits__list li .px { width: 14px; height: 14px; margin-top: 3px }
+  /* équipe */
+  .home .team__grid > div:first-child, .home .res__grid > div:first-child, .home .faq__grid > div:first-child { margin-bottom: 44px }
+  .home .person { grid-template-columns: 128px minmax(0, 1fr); gap: 24px; padding: 22px }
+  .home .person__photo { width: 128px }
+  .home .person__name { font-size: 23px }
+  .home .person__bio { margin-top: 14px; font-size: 14px; line-height: 1.68 }
+  .home .person__links { margin-top: 14px; font-size: 13.5px }
+  /* appel final */
+  .home .cta { --lb: min(420px, 88vw) }
+  .home .cta .h2 { font-size: clamp(2rem, 1.8vw + 1.3rem, 3.1rem) }
+  .home .cta__act { margin-top: 30px }
+  .home .cta__more { margin-top: 26px; font-size: 14.5px }
+  /* ressources */
+  .home .res__item .more { font-size: 13px }
+  /* chiffres */
+  .home .stats__head { margin-bottom: 56px }
+  .home .stats__src { font-size: 13px }
+}
+
+/* Mouvement réduit : tout est visible, rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+  .home .is-split .w, .js .home .hero-in { animation: none !important; transform: none !important; filter: none !important }
+  .home .viz .v-flow { animation: none }
+}

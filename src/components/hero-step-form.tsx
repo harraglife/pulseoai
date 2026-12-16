@@ -1,10 +1,12 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { useKeepInView } from "@/components/lion/use-keep-in-view";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import "@/styles/lion/forms.css";
 
 /**
- * Formulaire en 3 étapes du haut de l'accueil (direction papier, classes .hf-).
+ * Formulaire en 3 étapes du haut de l'accueil (style lion : classes .qf et .lf, src/styles/lion/forms.css).
  * Envoi par /api/contact, comme les autres formulaires : même piège à robots
  * (company_website), même horodatage (ts) et même filtre anti-spam côté serveur.
  */
@@ -37,6 +39,8 @@ export function HeroStepForm() {
 
   // Anti-spam : horodatage posé à l'affichage (un robot soumet en moins de 3 s ou sans ce champ).
   const openedAt = useRef<number>(0);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useKeepInView(doneRef, status === "success");
   const honeypot = useRef<HTMLInputElement>(null);
   const legendRef = useRef<HTMLLegendElement>(null);
   const moved = useRef(false);
@@ -119,29 +123,32 @@ export function HeroStepForm() {
 
   if (status === "success") {
     return (
-      <div className="hf" aria-live="polite">
-        <p className="hf-kicker">Demande envoyée</p>
-        <p className="hf-done-title">Merci, c’est bien reçu.</p>
-        <p className="hf-done-text">Nous vous répondons sous 48&nbsp;h maximum, souvent plus vite.</p>
+      <div ref={doneRef} className="qf lf lf-done" aria-live="polite">
+        <span className="lf-done__ico" aria-hidden="true" />
+        <p className="lf-done__kicker">Demande envoyée</p>
+        <p className="lf-done__title">Merci, c’est bien reçu.</p>
+        <p className="lf-done__text">Nous vous répondons sous 48&nbsp;h maximum, souvent plus vite.</p>
       </div>
     );
   }
 
   return (
-    <form className="hf" onSubmit={handleSubmit} noValidate>
-      <p className="hf-title">
-        Parlons de votre{" "}
-        <span className="th-mark">
-          <span>projet</span>
-        </span>
-      </p>
+    <form className="qf lf" onSubmit={handleSubmit} noValidate>
+      <div className="qf__head">
+        <p className="qf__title">
+          Parlons de votre{" "}
+          <span className="kw">
+            <span>projet</span>
+          </span>
+        </p>
 
-      <div className="hf-progress" aria-hidden="true">
-        {STEPS.map((s, i) => (
-          <span key={s} className={i <= step ? "hf-bar hf-bar-on" : "hf-bar"} />
-        ))}
+        <div className="qf__dots" aria-hidden="true">
+          {STEPS.map((s, i) => (
+            <span key={s} className={i <= step ? "is-on" : undefined} />
+          ))}
+        </div>
       </div>
-      <p className="hf-kicker">
+      <p className="qf__step">
         Étape {step + 1} sur {STEPS.length} · {STEPS[step]}
       </p>
 
@@ -152,13 +159,13 @@ export function HeroStepForm() {
       </div>
 
       {step === 0 && (
-        <fieldset className="hf-fieldset">
-          <legend ref={legendRef} tabIndex={-1} className="hf-legend">
+        <fieldset className="qf__set">
+          <legend ref={legendRef} tabIndex={-1} className="qf__legend">
             Quelle tâche voulez-vous confier à un agent IA&nbsp;?
           </legend>
-          <div className="hf-options">
+          <div className="chips">
             {TACHES.map((t) => (
-              <label key={t.value} className="hf-option">
+              <label key={t.value} className="chip">
                 <input
                   type="radio"
                   name="tache"
@@ -177,14 +184,15 @@ export function HeroStepForm() {
       )}
 
       {step === 1 && (
-        <fieldset className="hf-fieldset">
-          <legend ref={legendRef} tabIndex={-1} className="hf-legend">
+        <fieldset className="qf__set">
+          <legend ref={legendRef} tabIndex={-1} className="qf__legend">
             Parlez-nous de votre entreprise
           </legend>
-          <div className="hf-field">
-            <label htmlFor="hf-entreprise">Nom de l’entreprise</label>
+          <div className="lf__field">
+            <label htmlFor="hf-entreprise" className="label">Nom de l’entreprise</label>
             <input
               id="hf-entreprise"
+              className="input"
               value={entreprise}
               onChange={(e) => setEntreprise(e.target.value)}
               autoComplete="organization"
@@ -192,12 +200,13 @@ export function HeroStepForm() {
               required
             />
           </div>
-          <div className="hf-field">
-            <label htmlFor="hf-details">
-              La tâche en une phrase <span>(facultatif)</span>
+          <div className="lf__field">
+            <label htmlFor="hf-details" className="label">
+              La tâche en une phrase <span className="lf__opt">(facultatif)</span>
             </label>
             <textarea
               id="hf-details"
+              className="textarea"
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               rows={3}
@@ -208,14 +217,15 @@ export function HeroStepForm() {
       )}
 
       {step === 2 && (
-        <fieldset className="hf-fieldset">
-          <legend ref={legendRef} tabIndex={-1} className="hf-legend">
+        <fieldset className="qf__set">
+          <legend ref={legendRef} tabIndex={-1} className="qf__legend">
             Où vous répondre&nbsp;?
           </legend>
-          <div className="hf-field">
-            <label htmlFor="hf-nom">Nom et prénom</label>
+          <div className="lf__field">
+            <label htmlFor="hf-nom" className="label">Nom et prénom</label>
             <input
               id="hf-nom"
+              className="input"
               value={nom}
               onChange={(e) => setNom(e.target.value)}
               autoComplete="name"
@@ -223,10 +233,11 @@ export function HeroStepForm() {
               required
             />
           </div>
-          <div className="hf-field">
-            <label htmlFor="hf-email">E-mail</label>
+          <div className="lf__field">
+            <label htmlFor="hf-email" className="label">E-mail</label>
             <input
               id="hf-email"
+              className="input"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -235,12 +246,13 @@ export function HeroStepForm() {
               required
             />
           </div>
-          <div className="hf-field">
-            <label htmlFor="hf-telephone">
-              Téléphone <span>(facultatif)</span>
+          <div className="lf__field">
+            <label htmlFor="hf-telephone" className="label">
+              Téléphone <span className="lf__opt">(facultatif)</span>
             </label>
             <input
               id="hf-telephone"
+              className="input"
               type="tel"
               value={telephone}
               onChange={(e) => setTelephone(e.target.value)}
@@ -251,17 +263,17 @@ export function HeroStepForm() {
         </fieldset>
       )}
 
-      <div aria-live="assertive">{error && <p className="hf-error">{error}</p>}</div>
+      <div aria-live="assertive" className="qf__live">{error && <p className="lf__alert">{error}</p>}</div>
 
-      <div className="hf-nav">
+      <div className="qf__foot">
         {step > 0 ? (
-          <button type="button" className="hf-back" onClick={() => goTo(step - 1)}>
+          <button type="button" className="btn btn--ghost no-arrow lf__back" onClick={() => goTo(step - 1)}>
             Retour
           </button>
         ) : (
-          <span />
+          <span className="qf__count" aria-hidden="true" />
         )}
-        <button type="submit" className="th-btn th-btn-primary hf-submit" disabled={status === "submitting"}>
+        <button type="submit" className="btn btn--acc lf__submit" disabled={status === "submitting"}>
           <span>
             {step < STEPS.length - 1
               ? "Continuer"

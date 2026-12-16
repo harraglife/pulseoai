@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { LionField } from "@/components/lion/lion-field";
 import { AGENTS, START_COMMON, getAgent } from "@/lib/agents";
-import "@/styles/pages/agents-ia.css";
+import "@/styles/lion/pages/agents-ia.css";
 
 /** Une page par agent IA (spec Semchat du 5 décembre 2026). Toute autre URL répond en 404. */
 export const dynamicParams = false;
@@ -18,7 +19,7 @@ function withLinks(text: string) {
   return parts.map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     return m ? (
-      <Link key={i} href={m[2]}>
+      <Link key={i} href={m[2]} className="ul">
         {m[1]}
       </Link>
     ) : (
@@ -119,54 +120,55 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       ) : null}
 
-      <div className="pa">
-        <section className="pa-section pa-agent-hero">
-          <div className="pa-inner">
-            <nav aria-label="Fil d'Ariane">
-              <ol className="pa-crumb">
+      <div className="ag">
+        <section className="band">
+          <LionField variant="band" />
+          <div className="band__inner">
+            <nav aria-label="Fil d'Ariane" className="crumb">
+              <ol>
                 <li>
                   <Link href="/">Accueil</Link>
                 </li>
                 <li aria-hidden>
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight />
                 </li>
                 <li>
                   <Link href="/agents-ia">Agents IA</Link>
                 </li>
                 <li aria-hidden>
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight />
                 </li>
-                <li className="pa-crumb-now">{a.name}</li>
+                <li>{a.name}</li>
               </ol>
             </nav>
 
-            <h1 className="pa-h1 pa-h1-agent">{a.h1}</h1>
-            <p className="pa-lead">{withLinks(a.intro)}</p>
+            <h1 className="h1">{a.h1}</h1>
+            <p className="lead">{withLinks(a.intro)}</p>
           </div>
         </section>
 
-        <section className="pa-section pa-agent-body">
-          <div className="pa-article">
+        <section className="sec ag-body">
+          <div className="wrap is-col ag-article">
             {a.sections.map((section, i) => (
-              <div key={section.title} className="pa-article-block">
-                <h2 className="pa-article-h2">{section.title}</h2>
-                <p className="pa-article-text">{withLinks(section.text)}</p>
+              <div key={section.title} className="ag-block" data-reveal>
+                <h2>{section.title}</h2>
+                <p>{withLinks(section.text)}</p>
                 {section.subsections?.map((sub) => (
-                  <div key={sub.title} className="pa-article-sub">
-                    <h3 className="pa-article-h3">{sub.title}</h3>
-                    <p className="pa-article-text">{withLinks(sub.text)}</p>
+                  <div key={sub.title} className="ag-sub">
+                    <h3>{sub.title}</h3>
+                    <p>{withLinks(sub.text)}</p>
                   </div>
                 ))}
                 {section.bullets?.length ? (
-                  <ul className="pa-article-list">
+                  <ul className="bul">
                     {section.bullets.map((bullet) => (
                       <li key={bullet}>{withLinks(bullet)}</li>
                     ))}
                   </ul>
                 ) : null}
                 {i === 0 && a.firstTaskLink ? (
-                  <p className="pa-article-text">
-                    <Link href="/blog/premier-agent-ia-quelle-tache-confier">
+                  <p>
+                    <Link href="/blog/premier-agent-ia-quelle-tache-confier" className="ul">
                       Pour choisir votre premier agent, comparez les quatre premières tâches
                     </Link>
                     .
@@ -175,25 +177,25 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
               </div>
             ))}
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Comment on démarre</h2>
-              <p className="pa-article-text">
+            <div className="ag-block" data-reveal>
+              <h2>Comment on démarre</h2>
+              <p>
                 {START_COMMON} {withLinks(a.start)}
               </p>
             </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Questions fréquentes</h2>
-              <div className="pa-faq">
+            <div className="ag-block" data-reveal>
+              <h2>Questions fréquentes</h2>
+              <div className="faq__list">
                 {a.faq.map((item) => (
-                  <details key={item.q} className="pa-faq-item">
-                    <summary>
+                  <details key={item.q} className="faq__item">
+                    <summary className="faq__q">
                       <span>{item.q}</span>
-                      <span className="pa-faq-sign" aria-hidden>
+                      <span className="faq__ic" aria-hidden>
                         +
                       </span>
                     </summary>
-                    <p className="pa-faq-answer">{withLinks(item.a)}</p>
+                    <p className="faq__a">{withLinks(item.a)}</p>
                   </details>
                 ))}
               </div>
@@ -201,15 +203,15 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
           </div>
         </section>
 
-        <section className="pa-section pa-agent-links">
-          <div className="pa-inner">
-            <div className={a.guides.length > 0 ? "pa-duo" : "pa-duo pa-duo-single"}>
+        <section className="sec surface-light" data-surface="light">
+          <div className="wrap">
+            <div className={a.guides.length > 0 ? "cards is-wide ag-next" : "cards cards--one is-col ag-next"}>
               {a.guides.length > 0 && (
-                <section aria-labelledby="guides" className="pa-card pa-card-1">
-                  <h2 id="guides" className="pa-card-title">
+                <section aria-labelledby="guides" className="card card--flat" data-reveal>
+                  <h2 id="guides" className="card__t">
                     Pour aller plus loin
                   </h2>
-                  <ul className="pa-link-list">
+                  <ul className="ag-links">
                     {a.guides.map((g) => (
                       <li key={g.href}>
                         <Link href={g.href}>{g.label}</Link>
@@ -219,34 +221,36 @@ export default async function AgentPage({ params }: { params: Promise<{ agent: s
                 </section>
               )}
 
-              <section aria-labelledby="voisins" className="pa-card pa-card-2">
-                <h2 id="voisins" className="pa-card-title">
+              <section aria-labelledby="voisins" className="card card--flat" data-reveal>
+                <h2 id="voisins" className="card__t">
                   Agents voisins
                 </h2>
-                <ul className="pa-link-list">
+                <ul className="ag-links">
                   {voisins.map((v) => (
                     <li key={v.slug}>
                       <Link href={`/agents-ia/${v.slug}`}>{v.name}</Link>
                     </li>
                   ))}
                 </ul>
-                <p className="pa-fam-link">
-                  <Link href="/agents-ia">Retour à tous les agents</Link>
+                <p className="ag-back">
+                  <Link href="/agents-ia" className="more">Retour à tous les agents</Link>
                 </p>
               </section>
             </div>
 
-            {a.cta ? <p className="pa-lead">{a.cta}</p> : null}
-            <div className="pa-actions">
-              <Link href="/contact" className="pa-btn pa-btn-primary">
-                <span>Parler de mon projet</span>
-              </Link>
+            <div className="is-col ag-cta" data-reveal>
+              {a.cta ? <p className="lead">{a.cta}</p> : null}
+              <div className="btns">
+                <Link href="/contact" className="btn btn--acc btn--lg">
+                  <span>Parler de mon projet</span>
+                </Link>
+              </div>
+              <p className="small">
+                <Link href="/chiffrage-agent-ia?src=agents-ia" className="ul">Faites chiffrer votre agent IA en 7 questions</Link>
+                {" · "}
+                <Link href="/audit-ia-gratuit" className="ul">Réserver un audit IA gratuit</Link>
+              </p>
             </div>
-            <p className="pa-chiffrage-link">
-              <Link href="/chiffrage-agent-ia?src=agents-ia">Faites chiffrer votre agent IA en 7 questions</Link>
-              {" · "}
-              <Link href="/audit-ia-gratuit">Réserver un audit IA gratuit</Link>
-            </p>
           </div>
         </section>
       </div>

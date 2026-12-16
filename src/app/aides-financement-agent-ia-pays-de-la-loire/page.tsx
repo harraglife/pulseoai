@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import "@/styles/pages/agents-ia.css";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/offres.css";
 
 /**
  * Page « Aides pour financer un agent IA en Pays de la Loire » : brief Semchat du 5 décembre 2026.
@@ -280,179 +281,178 @@ function rich(text: string) {
 
 function BlocAide({ aide }: { aide: Aide }) {
   return (
-    <div className="pa-article-sub">
-      <h3 className="pa-article-h3">{aide.nom}</h3>
-      <p className="pa-article-text">{aide.intro}</p>
-      <ul className="pa-article-list">
+    <div className="pg-of__sub pg-of__aide" data-reveal>
+      <h3 className="pg-of__h3">{aide.nom}</h3>
+      <p className="txt">{aide.intro}</p>
+      <ul className="bul">
         {aide.points.map((p) => (
           <li key={p}>{rich(p)}</li>
         ))}
       </ul>
-      {aide.note ? <p className="pa-article-text">{rich(aide.note)}</p> : null}
-      <p className="pa-article-text pa-source">{withLinks(aide.sources)}</p>
+      {aide.note ? <p className="txt">{rich(aide.note)}</p> : null}
+      <p className="pg-of__src">{withLinks(aide.sources)}</p>
     </div>
   );
 }
 
 export default function AidesFinancementAgentIaPage() {
   return (
-    <>
+    <div className="pg-of">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pa">
-        <section className="pa-section pa-agent-hero">
-          <div className="pa-inner">
-            <nav aria-label="Fil d'Ariane">
-              <ol className="pa-crumb">
-                <li>
-                  <Link href="/">Accueil</Link>
-                </li>
-                <li aria-hidden>
-                  <ChevronRight className="size-3.5" />
-                </li>
-                <li className="pa-crumb-now">Aides pour financer un agent IA</li>
-              </ol>
-            </nav>
+      <section className="band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
+              <li>
+                <Link href="/">Accueil</Link>
+              </li>
+              <li aria-hidden>
+                <ChevronRight />
+              </li>
+              <li>Aides pour financer un agent IA</li>
+            </ol>
+          </nav>
 
-            <h1 className="pa-h1 pa-h1-agent">{H1}</h1>
-            <p className="pa-lead">
-              Agence IA Nantes sur mesure, spécialisée pour les PME, PulseoAI conçoit des agents IA qui prennent en
-              charge les tâches répétitives de votre entreprise. Avant de demander un devis, vous voulez savoir ce
-              qui peut être financé. Cette page liste les aides réelles pour un projet d’agent IA en Pays de la
-              Loire, avec leurs conditions et leurs sources officielles, et dit ce qu’il faut vérifier avant de
-              compter dessus.
-            </p>
-            <p className="pa-lead">
-              Dernière vérification : {VERIFIE}. Les montants et les conditions peuvent changer : la fiche
-              officielle de chaque aide fait foi.
-            </p>
+          <h1 className="h1">{H1}</h1>
+          <p className="lead">
+            Agence IA Nantes sur mesure, spécialisée pour les PME, PulseoAI conçoit des agents IA qui prennent en
+            charge les tâches répétitives de votre entreprise. Avant de demander un devis, vous voulez savoir ce
+            qui peut être financé. Cette page liste les aides réelles pour un projet d’agent IA en Pays de la
+            Loire, avec leurs conditions et leurs sources officielles, et dit ce qu’il faut vérifier avant de
+            compter dessus.
+          </p>
+          <p className="txt pg-of__verif">
+            Dernière vérification : {VERIFIE}. Les montants et les conditions peuvent changer : la fiche
+            officielle de chaque aide fait foi.
+          </p>
+        </div>
+      </section>
+
+      <section className="pg-of__body">
+        <div className="wrap is-col">
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Trois questions à vous poser avant de chercher une aide</h2>
+            <ul className="bul">
+              {QUESTIONS.map((q) => (
+                <li key={q}>{rich(q)}</li>
+              ))}
+            </ul>
           </div>
-        </section>
 
-        <section className="pa-section pa-agent-body">
-          <div className="pa-article">
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Trois questions à vous poser avant de chercher une aide</h2>
-              <ul className="pa-article-list">
-                {QUESTIONS.map((q) => (
-                  <li key={q}>{rich(q)}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Les aides de la Région Pays de la Loire</h2>
+            <p className="txt">
+              La Région instruit elle-même ces dossiers. En cas d’écart entre deux sites, sa fiche fait foi.
+            </p>
+            {AIDES_REGION.map((aide) => (
+              <BlocAide key={aide.nom} aide={aide} />
+            ))}
+          </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Les aides de la Région Pays de la Loire</h2>
-              <p className="pa-article-text">
-                La Région instruit elle-même ces dossiers. En cas d’écart entre deux sites, sa fiche fait foi.
-              </p>
-              {AIDES_REGION.map((aide) => (
-                <BlocAide key={aide.nom} aide={aide} />
-              ))}
-            </div>
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Les aides nationales accessibles aux PME</h2>
+            <p className="txt">
+              Bpifrance met en œuvre ces dispositifs, dont deux sont financés par France 2030 dans le cadre du
+              plan Osez l’IA.
+            </p>
+            {AIDES_NATIONALES.map((aide) => (
+              <BlocAide key={aide.nom} aide={aide} />
+            ))}
+          </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Les aides nationales accessibles aux PME</h2>
-              <p className="pa-article-text">
-                Bpifrance met en œuvre ces dispositifs, dont deux sont financés par France 2030 dans le cadre du
-                plan Osez l’IA.
-              </p>
-              {AIDES_NATIONALES.map((aide) => (
-                <BlocAide key={aide.nom} aide={aide} />
-              ))}
-            </div>
-
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Quelle aide pour quelle entreprise ?</h2>
-              <p className="pa-article-text">
-                Ce tableau résume les seuils de taille. Il ne vaut pas accord : chaque fiche ajoute ses propres
-                critères, comme l’ancienneté, le chiffre d’affaires ou le secteur.
-              </p>
-              <div className="pa-tools-wrap">
-                <table className="pa-tools pa-tools-stack">
-                  <thead>
-                    <tr>
-                      <th scope="col">Taille</th>
-                      <th scope="col">Aides à regarder</th>
-                      <th scope="col">Exclues par la taille</th>
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Quelle aide pour quelle entreprise ?</h2>
+            <p className="txt">
+              Ce tableau résume les seuils de taille. Il ne vaut pas accord : chaque fiche ajoute ses propres
+              critères, comme l’ancienneté, le chiffre d’affaires ou le secteur.
+            </p>
+            <div className="tbl-wrap pg-of__tbl">
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th scope="col">Taille</th>
+                    <th scope="col">Aides à regarder</th>
+                    <th scope="col">Exclues par la taille</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TABLEAU.map((row) => (
+                    <tr key={row.taille}>
+                      <th scope="row">{row.taille}</th>
+                      <td data-label="Aides à regarder">{row.aides}</td>
+                      <td data-label="Exclues par la taille">{row.hors}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {TABLEAU.map((row) => (
-                      <tr key={row.taille}>
-                        <th scope="row">{row.taille}</th>
-                        <td data-label="Aides à regarder">{row.aides}</td>
-                        <td data-label="Exclues par la taille">{row.hors}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Les règles qui comptent : demander avant de dépenser, versement, cumul</h2>
-              <ul className="pa-article-list">
-                {REGLES.map((r) => (
-                  <li key={r}>{rich(r)}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Où faire valider son dossier</h2>
-              <ul className="pa-article-list">
-                {OU_VALIDER.map((r) => (
-                  <li key={r}>{rich(r)}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Ce que coûte un agent IA</h2>
-              <p className="pa-article-text">
-                Le prix d’un agent dépend de la tâche à confier et de l’abonnement mensuel, qui couvre la
-                maintenance, les mises à jour et les modifications. Le budget est fixé avec vous sur devis, avant le
-                lancement. Les postes de coût sont détaillés dans notre article{" "}
-                <Link href="/blog/combien-coute-agent-ia-pme">combien coûte un agent IA pour une PME</Link>, et
-                toute notre offre est sur la page <Link href="/agents-ia">nos agents IA pour PME</Link>.
-              </p>
-            </div>
-
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Questions fréquentes</h2>
-              <div className="pa-faq">
-                {FAQ.map((item) => (
-                  <details key={item.q} className="pa-faq-item">
-                    <summary>
-                      <span>{item.q}</span>
-                      <span className="pa-faq-sign" aria-hidden>
-                        +
-                      </span>
-                    </summary>
-                    <p className="pa-faq-answer">{withLinks(item.a)}</p>
-                  </details>
-                ))}
-              </div>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
-        </section>
 
-        <section className="pa-section pa-agent-links">
-          <div className="pa-inner">
-            <h2 className="pa-h2">Parler de votre projet</h2>
-            <p className="pa-lead">
-              Décrivez-nous le processus à automatiser. Nous vous disons si un agent IA peut le prendre en charge
-              et quels postes de coût peuvent être financés, sans promesse d’éligibilité. Nous vous répondons sous
-              48 h maximum, souvent plus vite.
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Les règles qui comptent : demander avant de dépenser, versement, cumul</h2>
+            <ul className="bul">
+              {REGLES.map((r) => (
+                <li key={r}>{rich(r)}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Où faire valider son dossier</h2>
+            <ul className="bul">
+              {OU_VALIDER.map((r) => (
+                <li key={r}>{rich(r)}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pg-of__block">
+            <h2 className="h2" data-reveal>Ce que coûte un agent IA</h2>
+            <p className="txt">
+              Le prix d’un agent dépend de la tâche à confier et de l’abonnement mensuel, qui couvre la
+              maintenance, les mises à jour et les modifications. Le budget est fixé avec vous sur devis, avant le
+              lancement. Les postes de coût sont détaillés dans notre article{" "}
+              <Link href="/blog/combien-coute-agent-ia-pme">combien coûte un agent IA pour une PME</Link>, et
+              toute notre offre est sur la page <Link href="/agents-ia">nos agents IA pour PME</Link>.
             </p>
-            <div className="pa-actions">
-              <Link href="/contact" className="pa-btn pa-btn-primary">
-                <span>Parler de mon projet</span>
-              </Link>
+          </div>
+
+          <div className="pg-of__block pg-of__faq" data-surface="light">
+            <h2 className="h2" data-reveal>Questions fréquentes</h2>
+            <div className="faq__list">
+              {FAQ.map((item) => (
+                <details key={item.q} className="faq__item">
+                  <summary className="faq__q">
+                    <span>{item.q}</span>
+                    <span className="faq__ic" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <p className="faq__a">{withLinks(item.a)}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </section>
-      </div>
-    </>
+        </div>
+      </section>
+
+      <section className="pg-of__end pg-of__end--cta">
+        <div className="wrap is-col pg-of__end-head">
+          <h2 className="h2" data-reveal>Parler de votre projet</h2>
+          <p className="lead">
+            Décrivez-nous le processus à automatiser. Nous vous disons si un agent IA peut le prendre en charge
+            et quels postes de coût peuvent être financés, sans promesse d’éligibilité. Nous vous répondons sous
+            48 h maximum, souvent plus vite.
+          </p>
+          <div className="btns">
+            <Link href="/contact" className="btn btn--acc btn--lg">
+              <span>Parler de mon projet</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

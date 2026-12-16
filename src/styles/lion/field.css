@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Lion · champ de lettres (canvas décoratif, composant <LionField />)
+   ========================================================================== */
+.lion-field {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  display: block; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s var(--ease);
+}
+.lion-field.is-on { opacity: 1 }
+
+/* Bandeau des pages intérieures : le champ couvre le bandeau puis s'efface en fondu vers le papier */
+.lion-field--band {
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 52%, rgba(0, 0, 0, .55) 74%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0, #000 52%, rgba(0, 0, 0, .55) 74%, transparent 100%);
+}
+
+/* Sans JavaScript ou en mouvement réduit : la trame est dessinée une fois, figée */
+@media (prefers-reduced-motion: reduce) {
+  .lion-field { transition: none }
+}

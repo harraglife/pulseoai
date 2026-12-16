@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import "@/styles/pages/not-found.css";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/not-found.css";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -12,32 +12,26 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <section className="nf">
-        <p className="nf-code">404</p>
-        <h1 className="nf-title">
-          Cette page est <span className="nf-mark">introuvable</span>.
-        </h1>
-        <p className="nf-text">
-          Le lien est peut-être ancien, ou l&apos;adresse comporte une erreur.
-          Voici par où continuer.
-        </p>
+      <section className="band pg-404">
+        <LionField variant="band" />
+        <div className="band__inner pg-404__inner">
+          <p className="pg-404__code">404</p>
+          <h1 className="h1">
+            Cette page est <span className="kw">introuvable</span>.
+          </h1>
+          <p className="lead">
+            Le lien est peut-être ancien, ou l&apos;adresse comporte une erreur.
+            Voici par où continuer.
+          </p>
 
-        <Image
-          sizes="(max-width: 767px) 200px, 420px"
-          src="/illustrations/xyEexm52.png"
-          alt="Mascotte lion perplexe"
-          width={1536}
-          height={1536}
-          className="nf-lion"
-        />
-
-        <nav className="nf-links">
-          <Link href="/">Accueil</Link>
-          <Link href="/agents-ia">Notre offre</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/faq">FAQ</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
+          <nav className="btns pg-404__links">
+            <Link href="/" className="btn btn--solid">Accueil</Link>
+            <Link href="/agents-ia" className="btn btn--ghost">Notre offre</Link>
+            <Link href="/blog" className="btn btn--ghost">Blog</Link>
+            <Link href="/faq" className="btn btn--ghost">FAQ</Link>
+            <Link href="/contact" className="btn btn--acc">Contact</Link>
+          </nav>
+        </div>
       </section>
     </>
   );

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { blogSections } from "@/lib/blog-posts";
-import "@/styles/pages/blog.css";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/blog.css";
 
 /** Title, description, H1 et intro : brief Semchat du 4 décembre 2026. */
 const TITLE = "Agents IA sur mesure pour PME : blog et guides · PulseoAI";
@@ -77,21 +78,21 @@ const heroTags = [
   { label: "Coût et mise en place", href: "/blog/combien-coute-agent-ia-pme" },
 ];
 
-/** Surligne le mot clé d'un titre de bloc au feutre. */
-function MarkedTitle({ title, mark, tone }: { title: string; mark: string; tone: string }) {
+/** Met en valeur le mot clé d'un titre de bloc (Geist Pixel bleu), sans en changer le texte. */
+function MarkedTitle({ title, mark }: { title: string; mark: string }) {
   const start = title.indexOf(mark);
   if (start === -1) return <>{title}</>;
   return (
     <>
       {title.slice(0, start)}
-      <span className={`bl-m ${tone}`}>{mark}</span>
+      <span className="kw">{mark}</span>
       {title.slice(start + mark.length)}
     </>
   );
 }
 
-/** Couleur de cadre et de surlignage, en rotation sur les 7 pastels. */
-const tone = (i: number) => `bl-c${(i % 7) + 1}`;
+/** Numéro décoratif sur deux chiffres (étiquettes CSS, jamais dans le texte). */
+const nn = (n: number) => String(n).padStart(2, "0");
 
 export default function BlogPage() {
   return (
@@ -105,27 +106,28 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
 
-      {/* ---------------------------- HERO ---------------------------- */}
-      <section className="bl bl-hero">
-        <div className="bl-inner">
-          <nav aria-label="Fil d'Ariane">
-            <ol className="bl-crumb">
+      {/* ---------------------------- BANDEAU ---------------------------- */}
+      <section className="band bl-band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
               <li>
                 <Link href="/">Accueil</Link>
               </li>
               <li aria-hidden>
-                <ChevronRight className="size-3.5" />
+                <ChevronRight />
               </li>
-              <li className="bl-crumb-now">Blog</li>
+              <li>Blog</li>
             </ol>
           </nav>
 
-          <span className="bl-eyebrow">BLOG AGENTS IA</span>
-          <h1>
-            <span className="bl-m bl-m1">Agents IA</span> sur mesure pour PME : guides et{" "}
-            <span className="bl-m bl-m2">cas concrets</span>
+          <span className="eyebrow bl-eyebrow">BLOG AGENTS IA</span>
+          <h1 className="h1">
+            <span className="kw">Agents IA</span> sur mesure pour PME : guides et{" "}
+            <span className="kw">cas concrets</span>
           </h1>
-          <p className="bl-lead">
+          <p className="lead">
             PulseoAI conçoit des agents IA sur mesure pour les PME. Ce blog explique ce qu’un agent fait concrètement dans une entreprise, combien il coûte et comment le mettre en place, fonction par fonction. Nous intervenons à Nantes, en Loire-Atlantique, partout en France et en Suisse.
           </p>
 
@@ -137,11 +139,11 @@ export default function BlogPage() {
             ))}
           </div>
 
-          <div className="bl-cta">
-            <Link href="/contact" className="bl-btn bl-btn-1">
+          <div className="btns">
+            <Link href="/contact" className="btn btn--acc">
               Parler de mon projet
             </Link>
-            <Link href="/agents-ia" className="bl-btn bl-btn-2">
+            <Link href="/agents-ia" className="btn btn--ghost">
               Découvrir notre offre
             </Link>
           </div>
@@ -149,10 +151,10 @@ export default function BlogPage() {
       </section>
 
       {/* ---------------------- NAVIGATION ENTRE LES BLOCS ---------------- */}
-      <section className="bl" style={{ paddingTop: 0, paddingBottom: 24 }}>
+      <section className="bl-nav">
         <nav aria-label="Blocs du blog" className="bl-filters">
-          {blogSections.map((section) => (
-            <Link key={section.id} href={`#${section.id}`}>
+          {blogSections.map((section, i) => (
+            <Link key={section.id} href={`#${section.id}`} data-n={nn(i + 1)}>
               {section.navLabel ?? section.title}
             </Link>
           ))}
@@ -161,17 +163,32 @@ export default function BlogPage() {
 
       {/* ---------------- ARTICLES : AGENTS IA D'ABORD, PUIS RESSOURCES -------- */}
       {blogSections.map((section, sectionIndex) => (
-        <section key={section.id} id={section.id} className="bl scroll-mt-24">
-          <div className="bl-inner">
-            <h2>
-              <MarkedTitle title={section.title} mark={section.mark} tone={`bl-m${(sectionIndex % 4) + 1}`} />
+        <section key={section.id} id={section.id} className="bl-sec">
+          <div className="wrap sec__head bl-head">
+            <div
+              className="sec__label"
+              data-n={`${nn(sectionIndex + 1)} / ${nn(blogSections.length)}`}
+              aria-hidden="true"
+            />
+            <h2 className="h2" data-reveal>
+              <MarkedTitle title={section.title} mark={section.mark} />
             </h2>
-            {section.intro ? <p className="bl-lead">{section.intro}</p> : null}
+            {section.intro ? (
+              <p className="lead" data-reveal style={{ "--rd": "80ms" } as React.CSSProperties}>
+                {section.intro}
+              </p>
+            ) : null}
           </div>
 
-          <div className={section.posts.length > 8 ? "bl-grid bl-grid-3" : "bl-grid"}>
+          <div className="wrap is-wide cards bl-grid">
             {section.posts.map((article, i) => (
-              <Link key={article.slug} href={`/blog/${article.slug}`} className={`bl-card ${tone(i)}`}>
+              <Link
+                key={article.slug}
+                href={`/blog/${article.slug}`}
+                className="card bl-card"
+                data-reveal
+                style={{ "--rd": `${(i % 2) * 70}ms` } as React.CSSProperties}
+              >
                 <span className="bl-cat">
                   {article.date} · {article.category}
                 </span>
@@ -181,7 +198,7 @@ export default function BlogPage() {
                 <p>{article.description}</p>
                 <div className="bl-meta">
                   <span>{article.readingTime}</span>
-                  <span className="bl-read">Lire l’article</span>
+                  <span className="more bl-read">Lire l’article</span>
                 </div>
               </Link>
             ))}
@@ -190,19 +207,21 @@ export default function BlogPage() {
       ))}
 
       {/* ---------------------------- BLOC FINAL ----------------------- */}
-      <section className="bl">
-        <div className="bl-inner">
-          <span className="bl-eyebrow">AGENCE IA</span>
-          <h2>
-            Une tâche répétitive dans votre <span className="bl-m bl-m1">entreprise</span> ?
+      <section className="bl-end surface-light" data-surface="light">
+        <div className="wrap is-col bl-end__in">
+          <span className="eyebrow">AGENCE IA</span>
+          <h2 className="h2" data-reveal>
+            Une tâche répétitive dans votre <span className="kw">entreprise</span> ?
           </h2>
-          <p className="bl-lead">Décrivez-la, nous vous répondons sous 48 h.</p>
+          <p className="lead" data-reveal style={{ "--rd": "80ms" } as React.CSSProperties}>
+            Décrivez-la, nous vous répondons sous 48 h.
+          </p>
 
-          <div className="bl-cta">
-            <Link href="/agents-ia" className="bl-btn bl-btn-1">
+          <div className="btns">
+            <Link href="/agents-ia" className="btn btn--solid">
               Recruter mon agent IA
             </Link>
-            <Link href="/contact" className="bl-btn bl-btn-2">
+            <Link href="/contact" className="btn btn--acc">
               Parler de mon projet
             </Link>
           </div>

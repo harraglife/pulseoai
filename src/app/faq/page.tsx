@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import type { CSSProperties } from "react";
 import { ChevronRight } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { FaqJsonLd } from "@/components/json-ld";
-import "@/styles/pages/faq.css";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/faq.css";
 
 const TITLE = "Agents IA pour PME : questions fréquentes · PulseoAI";
 const DESCRIPTION =
@@ -34,14 +35,13 @@ export const metadata: Metadata = {
 type FaqLink = { href: string; label: string };
 /** La réponse reste en texte brut : c'est elle qui alimente le JSON-LD. Les liens vont dans links. */
 type FaqItem = { question: string; answer: string; links?: FaqLink[] };
-type FaqGroup = { id: string; title: string; markWord: string; mark: string; items: FaqItem[] };
+type FaqGroup = { id: string; title: string; markWord: string; items: FaqItem[] };
 
 const faqGroups: FaqGroup[] = [
   {
     id: "fonctionnement",
     title: "Fonctionnement des agents IA",
     markWord: "agents IA",
-    mark: "fq-m5",
     items: [
       {
         question: "Qu’est-ce qu’un agent IA en entreprise ?",
@@ -90,7 +90,6 @@ const faqGroups: FaqGroup[] = [
     id: "prix",
     title: "Prix et budget",
     markWord: "budget",
-    mark: "fq-m4",
     items: [
       {
         question: "Combien coûte un agent IA pour une PME ?",
@@ -104,7 +103,6 @@ const faqGroups: FaqGroup[] = [
     id: "donnees",
     title: "Données et sécurité",
     markWord: "Données",
-    mark: "fq-m3",
     items: [
       {
         question: "Mes données restent-elles confidentielles avec un agent IA ?",
@@ -117,7 +115,6 @@ const faqGroups: FaqGroup[] = [
     id: "mise-en-place",
     title: "Mise en place",
     markWord: "Mise en place",
-    mark: "fq-m2",
     items: [
       {
         question: "Comment intégrer l’IA dans les process d’une entreprise ?",
@@ -180,160 +177,157 @@ const jsonLdBreadcrumb = {
 
 function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
-    <div className="fq-list">
+    <div className="faq__list pg-faq__list" data-reveal>
       {items.map((item) => (
-        <details key={item.question}>
-          <summary>
+        <details key={item.question} className="faq__item">
+          <summary className="faq__q">
             <h3>{item.question}</h3>
-            <span aria-hidden>+</span>
+            <span className="faq__ic" aria-hidden>+</span>
           </summary>
-          <p>{item.answer}</p>
-          {item.links?.length ? (
-            <p className="fq-more">
-              {item.links.map((link, i) => (
-                <span key={link.href + link.label}>
-                  {i > 0 ? " · " : null}
-                  <Link href={link.href}>{link.label}</Link>
-                </span>
-              ))}
-            </p>
-          ) : null}
+          <div className="faq__a">
+            <p>{item.answer}</p>
+            {item.links?.length ? (
+              <p className="pg-faq__more">
+                {item.links.map((link, i) => (
+                  <span key={link.href + link.label}>
+                    {i > 0 ? " · " : null}
+                    <Link href={link.href} className="ul">{link.label}</Link>
+                  </span>
+                ))}
+              </p>
+            ) : null}
+          </div>
         </details>
       ))}
     </div>
   );
 }
 
-/** Coupe le titre autour du mot a surligner, sans en modifier le texte. */
-function MarkedTitle({ title, word, mark }: { title: string; word: string; mark: string }) {
+/** Coupe le titre autour du mot mis en valeur, sans en modifier le texte. */
+function MarkedTitle({ title, word }: { title: string; word: string }) {
   const i = title.indexOf(word);
   if (i < 0) return <>{title}</>;
   return (
     <>
       {title.slice(0, i)}
-      <span className={`fq-m ${mark}`}>{word}</span>
+      <span className="kw">{word}</span>
       {title.slice(i + word.length)}
     </>
   );
 }
 
-function FaqSection({ id, mark, title, markWord, items }: { id: string; mark: string; title: string; markWord: string; items: FaqItem[] }) {
+function FaqSection({ id, n, title, markWord, items }: { id: string; n: number; title: string; markWord: string; items: FaqItem[] }) {
   return (
-    <section className="fq" id={id}>
-      <div className="fq-inner">
-        <h2>
-          <MarkedTitle title={title} word={markWord} mark={mark} />
-        </h2>
+    <section className="pg-faq__group" id={id}>
+      <div className="wrap pg-faq__grid">
+        <div className="pg-faq__head">
+          <div className="sec__label" data-n={`${String(n).padStart(2, "0")} / ${String(faqGroups.length).padStart(2, "0")}`} aria-hidden="true" />
+          <h2 className="h2" data-reveal>
+            <MarkedTitle title={title} word={markWord} />
+          </h2>
+        </div>
+        <FaqAccordion items={items} />
       </div>
-      <FaqAccordion items={items} />
     </section>
   );
 }
 
 export default function FaqPage() {
   return (
-    <>
+    <div className="pg-faq">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
       />
       <FaqJsonLd items={allItems.map(({ question, answer }) => ({ question, answer }))} />
 
-      {/* ---------------------------- HERO ---------------------------- */}
-      <section className="fq fq-hero">
-        <div className="fq-inner">
-          <nav aria-label="Fil d'Ariane">
-            <ol className="fq-crumb">
+      {/* ---------------------------- BANDEAU ---------------------------- */}
+      <section className="band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
               <li>
                 <Link href="/">Accueil</Link>
               </li>
               <li aria-hidden>
-                <ChevronRight className="size-3.5" />
+                <ChevronRight />
               </li>
-              <li className="fq-crumb-now">FAQ</li>
+              <li>FAQ</li>
             </ol>
           </nav>
 
-          <h1>
+          <h1 className="h1">
             Questions fréquentes sur les{" "}
-            <span className="fq-m fq-m1">agents IA</span> pour PME
+            <span className="kw">agents IA</span> pour PME
           </h1>
 
-          <div className="fq-duo">
-            <p className="fq-duo-1">
-              Ce que fait concrètement un agent IA dans une entreprise, ce qui le distingue d’un assistant comme ChatGPT, comment se passe une mise en place, combien ça coûte et comment vos données sont protégées.
-            </p>
-            <p className="fq-duo-2">
-              Réponses simples, sans jargon, pour les dirigeants de PME qui veulent confier une tâche répétitive à un agent IA sur mesure, à Nantes ou ailleurs en France.
-            </p>
-          </div>
-
-          <div className="fq-chips">
-            <span className="fq-chip">Agents IA</span>
-            <span className="fq-chip">Vos outils</span>
-            <span className="fq-chip">Mise en place</span>
-            <span className="fq-chip">Budget fixe</span>
-          </div>
-
-          <div className="fq-cta">
-            <Link href="/contact" className="fq-btn fq-btn-1">
-              Parler de mon projet
-            </Link>
-            <Link href="/agents-ia" className="fq-btn fq-btn-2">
-              Découvrir notre offre
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {faqGroups.map((group) => (
-        <FaqSection
-          key={group.id}
-          id={group.id}
-          title={group.title}
-          markWord={group.markWord}
-          mark={group.mark}
-          items={group.items}
-        />
-      ))}
-
-      {/* ----------------------------- CTA FINAL ----------------------- */}
-      <section className="fq">
-        <div className="fq-inner">
-          <h2>
-            Une tâche répétitive à confier à un{" "}
-            <span className="fq-m fq-m4">agent IA</span> ?
-          </h2>
-          <p className="fq-lead">
-            Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
+          <p className="lead">
+            Ce que fait concrètement un agent IA dans une entreprise, ce qui le distingue d’un assistant comme ChatGPT, comment se passe une mise en place, combien ça coûte et comment vos données sont protégées.
+          </p>
+          <p className="txt">
+            Réponses simples, sans jargon, pour les dirigeants de PME qui veulent confier une tâche répétitive à un agent IA sur mesure, à Nantes ou ailleurs en France.
           </p>
 
-          <div className="fq-cta">
-            <Link href="/contact" className="fq-btn fq-btn-1">
+          <div className="badges pg-faq__chips">
+            <span className="badge badge--dot">Agents IA</span>
+            <span className="badge badge--dot">Vos outils</span>
+            <span className="badge badge--dot">Mise en place</span>
+            <span className="badge badge--dot">Budget fixe</span>
+          </div>
+
+          <div className="btns">
+            <Link href="/contact" className="btn btn--acc">
               Parler de mon projet
             </Link>
-            <Link href="/agents-ia" className="fq-btn fq-btn-2">
+            <Link href="/agents-ia" className="btn btn--ghost">
               Découvrir notre offre
             </Link>
           </div>
         </div>
+      </section>
 
-        <div className="fq-form-head">
-          <Image
-            sizes="(max-width: 767px) 200px, 420px"
-            src="/illustrations/VHl73R9s.png"
-            alt="Mascotte lion qui invite à parler de votre projet"
-            width={1536}
-            height={1536}
-            loading="lazy"
-            className="fq-lion"
+      {/* ----------------------- QUESTIONS (crème) ----------------------- */}
+      <div className="surface-cream pg-faq__cream" data-surface="light">
+        {faqGroups.map((group, i) => (
+          <FaqSection
+            key={group.id}
+            id={group.id}
+            n={i + 1}
+            title={group.title}
+            markWord={group.markWord}
+            items={group.items}
           />
-        </div>
+        ))}
+      </div>
 
-        <div className="fq-form-wrap">
-          <ContactForm />
+      {/* ----------------------------- APPEL FINAL ----------------------- */}
+      <section className="sec pg-faq__cta">
+        <div className="wrap">
+          <div className="sec__head pg-faq__cta-head">
+            <h2 className="h2" data-reveal>
+              Une tâche répétitive à confier à un{" "}
+              <span className="kw">agent IA</span> ?
+            </h2>
+            <p className="lead" data-reveal style={{ "--rd": "80ms" } as CSSProperties}>
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
+            </p>
+
+            <div className="btns" data-reveal style={{ "--rd": "140ms" } as CSSProperties}>
+              <Link href="/contact" className="btn btn--acc btn--lg">
+                Parler de mon projet
+              </Link>
+              <Link href="/agents-ia" className="btn btn--ghost btn--lg">
+                Découvrir notre offre
+              </Link>
+            </div>
+          </div>
+
+          <div className="is-wide pg-faq__form">
+            <ContactForm />
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

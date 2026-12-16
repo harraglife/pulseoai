@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Lion · jetons (teinte papier, seule teinte portée)
+   Mêmes noms que la maquette 8-lion v5. Posés sur :root, sans attribut data-teinte.
+   Les canvas lisent les jetons *-rgb (une seule source de vérité).
+   ========================================================================== */
+:root {
+  /* fonds */
+  --base: #f3efe6; --base-rgb: 243, 239, 230;      /* papier ivoire */
+  --base-2: #ebe5d7;                                /* panneaux un cran plus soutenus */
+  --deep: #efeadf; --deep-rgb: 239, 234, 223;      /* pied de page, scène */
+  --nav-rgb: 243, 239, 230;
+  --tint-rgb: 255, 255, 255;                        /* lumière de la scène du lion */
+
+  /* encre */
+  --ink: #15171f; --ink-rgb: 21, 23, 31;
+  --ink-hi: #000000; --on-ink: #f7f3ea;
+  --ink-2: rgba(var(--ink-rgb), .86);
+  --ink-3: rgba(var(--ink-rgb), .76);
+  --ink-4: rgba(var(--ink-rgb), .64);
+  --line: rgba(var(--ink-rgb), .11);
+  --line-2: rgba(var(--ink-rgb), .2);
+  --card: rgba(255, 255, 255, .5);
+
+  /* sections claires (surface-light) */
+  --sheet: #fbf9f4; --sheet-rgb: 251, 249, 244;
+  --sheet-2: #ffffff;
+  --cream: #e9e2d3;                                 /* FAQ */
+  --pine: #15171f; --pine-rgb: 21, 23, 31;          /* encre sur clair */
+  --pine-2: rgba(var(--pine-rgb), .84);
+  --pine-3: rgba(var(--pine-rgb), .76);
+  --pine-line: rgba(var(--pine-rgb), .13);
+
+  /* accent : bleu et violet du logo */
+  --cyan: #2547d0; --acc-rgb: 37, 71, 208; --on-acc: #ffffff;
+  --glow: #4e60fa; --glow-rgb: 78, 96, 250;
+  --indigo: #4e60fa;
+  --violet: #5630c6; --vio-rgb: 86, 48, 198;
+  --acc-light: #2547d0; --accl-rgb: 37, 71, 208;   /* accent lisible sur fond clair */
+  --flash: #ffffff;
+  --kw-glow: none;
+
+  /* grain, carte, gravure */
+  --grain-op: .06; --grain-blend: multiply;
+  --map-filter: none;
+  --map-bg: #e6e0d3;
+  --lion-filter: url(#lt-papier);
+
+  /* polices (variables posées par next/font sur <html>, General Sans chargée depuis Fontshare) */
+  /* repli de General Sans : Geist à la chasse de General Sans (layout.tsx), puis Geist */
+  --f-display: "General Sans", var(--font-general-sans-fallback, "Geist"), var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --f-body: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Geist Mono : variable posée après le chargement de la page (layout.tsx) ; avant, repli à même chasse */
+  --f-mono: var(--font-geist-mono, ui-monospace), ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --f-pixel: var(--font-geist-pixel-square), "Geist Pixel", var(--font-geist-mono, ui-monospace), ui-monospace, Menlo, monospace;
+
+  /* mouvement */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+
+  /* mise en page */
+  --nav-h: 64px;
+  --wrap: 1120px;
+  --col: 680px;        /* colonne de lecture */
+  --wide: 920px;       /* cartes et grilles : 2 colonnes au plus */
+  --sec-y: 184px;      /* respiration verticale entre les blocs */
+  --gut: 24px;
+  --r: 8px;
+  --r-card: 12px;
+  --rail-x: 14px;
+  --prose: 680px;      /* colonne des articles longs et des mentions */
+  --cta-h: 0px;        /* hauteur réservée en bas d'écran par la barre d'appel mobile */
+}
+
+@media (min-width: 1200px) { :root { --gut: 40px } }
+@media (max-width: 980px) { :root { --sec-y: 150px } }
+@media (max-width: 767px) { :root { --nav-h: 56px; --rail-x: 11px; --sec-y: 118px } }
+@media (max-width: 1279px) { :root { --cta-h: 68px } }  /* barre d'appel en bas sous 1280 px (cta-flottant.css) */
+
+/* Le fil de la page (tout ce qui suit la première section), ordinateur et tablette : valeurs v5 */
+@media (min-width: 768px) {
+  :root {
+    --col: 560px;
+    --wide: 720px;
+    --rail-x: max(22px, calc(50vw - var(--col) / 2 - 76px));
+  }
+}

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { LionField } from "@/components/lion/lion-field";
+import { Px } from "@/components/lion/home/pixels";
 import { OUTILS } from "@/lib/agents";
-import "@/styles/pages/agents-ia.css";
+import "@/styles/lion/pages/agents-ia.css";
 
 /**
  * Page « Agent IA et vos outils » : brief Semchat du 5 décembre 2026.
@@ -44,7 +46,7 @@ function withLinks(text: string) {
   return parts.map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     return m ? (
-      <Link key={i} href={m[2]}>
+      <Link key={i} href={m[2]} className="ul">
         {m[1]}
       </Link>
     ) : (
@@ -191,29 +193,30 @@ export default function OutilsConnectesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pa">
-        <section className="pa-section pa-agent-hero">
-          <div className="pa-inner">
-            <nav aria-label="Fil d'Ariane">
-              <ol className="pa-crumb">
+      <div className="ag">
+        <section className="band">
+          <LionField variant="band" />
+          <div className="band__inner">
+            <nav aria-label="Fil d'Ariane" className="crumb">
+              <ol>
                 <li>
                   <Link href="/">Accueil</Link>
                 </li>
                 <li aria-hidden>
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight />
                 </li>
                 <li>
                   <Link href="/agents-ia">Agents IA</Link>
                 </li>
                 <li aria-hidden>
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight />
                 </li>
-                <li className="pa-crumb-now">Agent IA et vos outils</li>
+                <li>Agent IA et vos outils</li>
               </ol>
             </nav>
 
-            <h1 className="pa-h1 pa-h1-agent">{H1}</h1>
-            <p className="pa-lead">
+            <h1 className="h1">{H1}</h1>
+            <p className="lead">
               Un agent IA ne demande pas à votre équipe d’apprendre un nouvel outil. Il se connecte à ceux que vous
               avez déjà : votre messagerie, votre CRM, votre outil de facturation, votre agenda. Il lit ce qui s’y
               passe, prépare le travail, et vous soumet ce qui doit être validé.
@@ -221,58 +224,63 @@ export default function OutilsConnectesPage() {
           </div>
         </section>
 
-        <section className="pa-section pa-agent-body">
-          <div className="pa-article">
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Ce que « brancher un agent » veut dire</h2>
-              <p className="pa-article-text">
+        <section className="sec ag-body">
+          <div className="wrap is-col ag-article">
+            <div className="ag-block" data-reveal>
+              <h2>Ce que « brancher un agent » veut dire</h2>
+              <p>
                 Un outil accepte un agent quand il propose une interface de connexion (une API, c’est-à-dire une
                 porte d’entrée technique que les logiciels s’ouvrent entre eux). L’agent se sert alors des mêmes
                 informations que vous, avec les accès que vous lui donnez. Vous pouvez retirer ces accès à tout
                 moment. C’est aussi ce qui distingue un agent d’un chatbot, qui ne fait que répondre :{" "}
-                <Link href="/blog/agent-ia-vs-chatbot-difference-pme">agent IA ou chatbot</Link>.
+                <Link href="/blog/agent-ia-vs-chatbot-difference-pme" className="ul">agent IA ou chatbot</Link>.
               </p>
             </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Avec quels outils, et ce qui change chaque jour</h2>
-              <p className="pa-article-text">
+            <div className="ag-block">
+              <h2 data-reveal>Avec quels outils, et ce qui change chaque jour</h2>
+              <p data-reveal>
                 Voici les outils sur lesquels nos agents se branchent, par domaine. La liste n’est pas exhaustive.
               </p>
-              {FAMILLES.map((f) => (
-                <div key={f.titre} className="pa-article-sub">
-                  <h3 className="pa-article-h3">{f.titre}</h3>
-                  <p className="pa-article-text pa-source">{outilsDe(f.domaine)}</p>
-                  <p className="pa-article-text">{withLinks(f.texte)}</p>
-                </div>
-              ))}
+              <div className="ag-tools">
+                {FAMILLES.map((f) => (
+                  <div key={f.titre} className="ag-tool" data-reveal>
+                    <h3>{f.titre}</h3>
+                    <p className="ag-tool__src">{outilsDe(f.domaine)}</p>
+                    <p>{withLinks(f.texte)}</p>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Ce que l’agent ne fait pas seul</h2>
-              <ul className="pa-article-list">
+            <div className="ag-block" data-reveal>
+              <h2>Ce que l’agent ne fait pas seul</h2>
+              <ul className="panel-list px-lit">
                 {NE_FAIT_PAS.map((t) => (
-                  <li key={t}>{t}</li>
+                  <li key={t}>
+                    <Px name="cross" />
+                    {t}
+                  </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Votre logiciel n’est pas dans la liste ?</h2>
-              <p className="pa-article-text">
+            <div className="ag-block" data-reveal>
+              <h2>Votre logiciel n’est pas dans la liste ?</h2>
+              <p>
                 Dites-nous son nom depuis la page contact. Nous vérifions s’il propose une interface de connexion,
                 et nous confirmons la faisabilité avant de vous engager.
               </p>
-              <div className="pa-actions">
-                <Link href="/contact" className="pa-btn pa-btn-ghost">
+              <div className="btns">
+                <Link href="/contact" className="btn btn--acc">
                   <span>Dire quel outil vous utilisez</span>
                 </Link>
               </div>
             </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Combien de temps prend la mise en place</h2>
-              <p className="pa-article-text">
+            <div className="ag-block" data-reveal>
+              <h2>Combien de temps prend la mise en place</h2>
+              <p>
                 Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. Ce mois
                 sert au cadrage, aux accès, à la construction, puis aux tests sur vos vrais dossiers. Le budget est
                 fixé avec vous sur devis, après l’étude du projet, puis un abonnement mensuel couvre la maintenance,
@@ -280,18 +288,18 @@ export default function OutilsConnectesPage() {
               </p>
             </div>
 
-            <div className="pa-article-block">
-              <h2 className="pa-article-h2">Questions fréquentes</h2>
-              <div className="pa-faq">
+            <div className="ag-block" data-reveal>
+              <h2>Questions fréquentes</h2>
+              <div className="faq__list">
                 {FAQ.map((item) => (
-                  <details key={item.q} className="pa-faq-item">
-                    <summary>
+                  <details key={item.q} className="faq__item">
+                    <summary className="faq__q">
                       <span>{item.q}</span>
-                      <span className="pa-faq-sign" aria-hidden>
+                      <span className="faq__ic" aria-hidden>
                         +
                       </span>
                     </summary>
-                    <p className="pa-faq-answer">{withLinks(item.a)}</p>
+                    <p className="faq__a">{withLinks(item.a)}</p>
                   </details>
                 ))}
               </div>
@@ -299,13 +307,13 @@ export default function OutilsConnectesPage() {
           </div>
         </section>
 
-        <section className="pa-section pa-agent-links">
-          <div className="pa-inner">
-            <div className="pa-actions">
-              <Link href="/chiffrage-agent-ia?src=agents-ia" className="pa-btn pa-btn-primary">
+        <section className="sec surface-light ag-end" data-surface="light">
+          <div className="wrap is-col">
+            <div className="btns ag-end__btns">
+              <Link href="/chiffrage-agent-ia?src=agents-ia" className="btn btn--acc btn--lg">
                 <span>Faire chiffrer votre agent IA</span>
               </Link>
-              <Link href="/agents-ia" className="pa-btn pa-btn-ghost">
+              <Link href="/agents-ia" className="btn btn--ghost btn--lg">
                 <span>Voir les agents</span>
               </Link>
             </div>

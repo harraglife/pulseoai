@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import "@/styles/pages/mentions-legales.css";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/mentions-legales.css";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -52,7 +53,7 @@ const sections = [
         <p>
           Le site pulseoai.fr est édité par PulseoAI.
         </p>
-        <ul className="mt-4 space-y-2">
+        <ul>
           <li>Nom : PulseoAI</li>
           <li>Adresse : 17 rue Océane, 44800 Saint-Herblain, France</li>
           <li>Email : contact@pulseoai.fr</li>
@@ -65,7 +66,7 @@ const sections = [
     content: (
       <>
         <p>Le directeur de la publication du site est Sofiane Aiche.</p>
-        <p className="mt-3">Co-fondateurs : Romain Duclos et Sofiane Aiche.</p>
+        <p>Co-fondateurs : Romain Duclos et Sofiane Aiche.</p>
       </>
     ),
   },
@@ -74,9 +75,9 @@ const sections = [
     content: (
       <>
         <p>Hébergeur : Vercel Inc.</p>
-        <p className="mt-3">
+        <p>
           Site web :{" "}
-          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-cyan hover:underline">
+          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">
             vercel.com
           </a>
         </p>
@@ -90,7 +91,7 @@ const sections = [
         <p>
           L’ensemble des contenus présents sur le site pulseoai.fr, incluant notamment les textes, éléments graphiques, logos, interfaces, visuels, éléments de design et structures de pages, est la propriété exclusive de PulseoAI, sauf mention contraire.
         </p>
-        <p className="mt-3">
+        <p>
           Toute reproduction, représentation, modification, diffusion ou exploitation, totale ou partielle, sans autorisation préalable écrite de PulseoAI, est interdite.
         </p>
       </>
@@ -103,7 +104,7 @@ const sections = [
         <p>
           PulseoAI s’efforce de fournir sur son site des informations fiables, exactes et régulièrement mises à jour. Toutefois, PulseoAI ne saurait garantir l’exactitude, l’exhaustivité ou l’actualité permanente des informations diffusées.
         </p>
-        <p className="mt-3">
+        <p>
           L’utilisateur reste seul responsable de l’usage qu’il fait des informations présentes sur le site.
         </p>
       </>
@@ -116,12 +117,12 @@ const sections = [
         <p>
           Les informations transmises via les formulaires du site sont utilisées uniquement pour répondre aux demandes reçues, assurer le suivi commercial et échanger avec les personnes ayant contacté PulseoAI.
         </p>
-        <p className="mt-3">
+        <p>
           Conformément au Règlement Général sur la Protection des Données, vous disposez d’un droit d’accès, de rectification, d’opposition, de suppression et de limitation du traitement de vos données personnelles.
         </p>
-        <p className="mt-3">
+        <p>
           Pour exercer vos droits, vous pouvez contacter PulseoAI à l’adresse suivante :{" "}
-          <a href="mailto:contact@pulseoai.fr" className="text-cyan hover:underline">
+          <a href="mailto:contact@pulseoai.fr">
             contact@pulseoai.fr
           </a>
           .
@@ -136,7 +137,7 @@ const sections = [
         <p>
           Le site pulseoai.fr utilise uniquement des cookies essentiels au bon fonctionnement du site, sauf indication contraire.
         </p>
-        <p className="mt-3">
+        <p>
           Vous pouvez configurer votre navigateur pour bloquer ou supprimer les cookies. Certaines fonctionnalités du site peuvent toutefois être limitées en cas de désactivation des cookies essentiels.
         </p>
       </>
@@ -147,7 +148,7 @@ const sections = [
     content: (
       <p>
         Pour toute question relative aux mentions légales du site, vous pouvez contacter PulseoAI à l’adresse suivante :{" "}
-        <a href="mailto:contact@pulseoai.fr" className="text-cyan hover:underline">
+        <a href="mailto:contact@pulseoai.fr">
           contact@pulseoai.fr
         </a>
         .
@@ -160,41 +161,45 @@ const sections = [
 
 export default function MentionsLegalesPage() {
   return (
-    <>
+    <div className="pg-ml">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-
-      <section className="ml">
-        <div className="ml-inner">
-          <nav aria-label="Fil d'Ariane">
-            <ol className="ml-crumb">
+      <section className="band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
               <li>
                 <Link href="/">Accueil</Link>
               </li>
               <li aria-hidden>
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight />
               </li>
-              <li className="ml-crumb-now">Mentions légales</li>
+              <li>Mentions légales</li>
             </ol>
           </nav>
 
-          <span className="ml-eyebrow">MENTIONS LÉGALES</span>
-          <h1>Mentions légales</h1>
-          <p className="ml-lead">Informations légales relatives au site pulseoai.fr.</p>
+          <span className="eyebrow pg-ml__eyebrow">MENTIONS LÉGALES</span>
+          <h1 className="h1">Mentions légales</h1>
+          <p className="lead">Informations légales relatives au site pulseoai.fr.</p>
+        </div>
+      </section>
 
-          <div className="ml-list">
+      <div className="sec sec--flush pg-ml__body">
+        <div className="wrap">
+          <div className="prose pg-ml__prose">
             {sections.map((section) => (
-              <section key={section.title} className="ml-card">
+              <section key={section.title} className="pg-ml__sec">
                 <h2>{section.title}</h2>
-                <div className="ml-body">{section.content}</div>
+                <div className="pg-ml__text">{section.content}</div>
               </section>
             ))}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

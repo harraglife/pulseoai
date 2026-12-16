@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
-import "@/styles/pages/a-propos.css";
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/a-propos.css";
 
 const TITLE = "Agence IA Nantes pour PME · Agents IA sur mesure · PulseoAI";
 const DESCRIPTION =
@@ -81,17 +82,17 @@ const personJsonLd = [
 
 const whyCards = [
   {
-    k: "ap-k1",
+    icon: ["#######", "#.#.#.#", "#.#.#.#", "#.....#", "#######", ".......", "......."],
     title: "Une tâche, un agent",
     text: "Chaque agent est conçu pour une tâche précise de votre entreprise, selon vos règles et vos outils.",
   },
   {
-    k: "ap-k2",
+    icon: ["##.##.#", "##.##.#", ".......", "##.##.#", "##.##.#", ".......", "##.##.#"],
     title: "Dans vos outils",
     text: "L’agent travaille dans les outils de votre entreprise, avec les accès que vous lui donnez, et vous pouvez les retirer à tout moment.",
   },
   {
-    k: "ap-k3",
+    icon: ["..###..", ".#...#.", ".#...#.", "#######", "###.###", "###.###", "#######"],
     title: "Vous gardez la main",
     text: "Au démarrage, les actions sensibles passent par votre validation, puis l’agent gagne en autonomie une fois que vous êtes en confiance. Vos données restent sur des serveurs sécurisés dont vous gardez le contrôle.",
   },
@@ -99,22 +100,18 @@ const whyCards = [
 
 const methodCards = [
   {
-    k: "ap-k1",
     title: "Vous nous contactez",
     text: "On échange sur votre quotidien et ce qui vous fait perdre du temps.",
   },
   {
-    k: "ap-k2",
     title: "On cadre le projet",
     text: "On identifie le bon premier cas, celui qui a le plus d’impact et le moins de risque. On définit ce que l’agent fait seul et ce qu’il vous soumet.",
   },
   {
-    k: "ap-k3",
     title: "Nous construisons et livrons",
     text: "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. Vous relisez ses premières sorties et on ajuste avant de lui laisser la main.",
   },
   {
-    k: "ap-k4",
     title: "Nous restons là",
     text: "Un abonnement mensuel couvre la maintenance, les mises à jour et les modifications au fil du temps. Un agent vit avec votre entreprise, il évolue avec elle.",
   },
@@ -122,7 +119,6 @@ const methodCards = [
 
 const founderCards = [
   {
-    k: "ap-k5",
     name: "Romain Duclos",
     role: "Co-fondateur",
     photo: "/team/romain.jpg",
@@ -132,7 +128,6 @@ const founderCards = [
     linkedin: "https://fr.linkedin.com/in/romaindcl",
   },
   {
-    k: "ap-k6",
     name: "Sofiane Aiche",
     role: "Co-fondateur · relation client & accompagnement",
     photo: "/team/sofiane.png",
@@ -165,9 +160,26 @@ const agents = [
 ];
 
 
+/** Icône pixel 7 x 7 (décorative) : chaque « # » est une case qui s'allume à l'entrée dans l'écran. */
+function Px({ rows }: { rows: string[] }) {
+  return (
+    <svg className="px" viewBox="0 0 7 7" aria-hidden="true" focusable="false">
+      {rows.flatMap((row, y) =>
+        row.split("").map((c, x) =>
+          c === "#" ? (
+            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" style={{ "--d": `${(x + y) * 28}ms` } as CSSProperties} />
+          ) : null,
+        ),
+      )}
+    </svg>
+  );
+}
+
+const rd = (ms: number) => ({ "--rd": `${ms}ms` }) as CSSProperties;
+
 export default function AProposPage() {
   return (
-    <>
+    <div className="pg-ap">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
@@ -177,42 +189,43 @@ export default function AProposPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
 
-      {/* ---------------------------- HERO ---------------------------- */}
-      <section className="ap ap-hero">
-        <div className="ap-inner">
-          <nav aria-label="Fil d'Ariane">
-            <ol className="ap-crumb">
+      {/* ---------------------------- BANDEAU ---------------------------- */}
+      <section className="band">
+        <LionField variant="band" />
+        <div className="band__inner">
+          <nav aria-label="Fil d'Ariane" className="crumb">
+            <ol>
               <li>
                 <Link href="/">Accueil</Link>
               </li>
               <li aria-hidden>
-                <ChevronRight className="size-3.5" />
+                <ChevronRight />
               </li>
-              <li className="ap-crumb-now">À propos</li>
+              <li>À propos</li>
             </ol>
           </nav>
 
-          <h1>
+          <h1 className="h1">
             PulseoAI conçoit des{" "}
-            <span className="ap-m ap-m2">agents IA sur mesure</span> pour les PME.
+            <span className="kw">agents IA sur mesure</span> pour les PME.
           </h1>
 
-          <p className="ap-lead">
+          <p className="lead">
             PulseoAI : agence IA Nantes sur mesure, spécialisée pour les PME. Nous sommes une agence IA basée à Saint-Herblain, près de Nantes. Nous concevons des agents IA qui prennent en charge les tâches répétitives des PME, partout en France et en Suisse. PulseoAI est en activité et accepte de nouveaux projets.
           </p>
 
-          <div className="ap-chips">
-            <span className="ap-chip">Nantes, France, Suisse</span>
-            <span className="ap-chip">Agents IA sur mesure</span>
-            <span className="ap-chip">Tous secteurs</span>
-            <span className="ap-chip">Maintenance incluse</span>
+          <div className="badges pg-ap__chips">
+            <span className="badge badge--dot">Nantes, France, Suisse</span>
+            <span className="badge badge--dot">Agents IA sur mesure</span>
+            <span className="badge badge--dot">Tous secteurs</span>
+            <span className="badge badge--dot">Maintenance incluse</span>
           </div>
 
-          <div className="ap-cta">
-            <Link href="/contact" className="ap-btn ap-btn-1">
+          <div className="btns">
+            <Link href="/contact" className="btn btn--acc">
               Parler de mon projet
             </Link>
-            <Link href="/agents-ia" className="ap-btn ap-btn-2">
+            <Link href="/agents-ia" className="btn btn--ghost">
               Découvrir nos agents IA
             </Link>
           </div>
@@ -220,151 +233,168 @@ export default function AProposPage() {
       </section>
 
       {/* ------------------------ POURQUOI PULSEOAI -------------------- */}
-      <section className="ap">
-        <div className="ap-inner">
-          <h2>
-            Le déclic : vos équipes passent trop de temps sur des{" "}
-            <span className="ap-m ap-m3">tâches répétitives</span>.
-          </h2>
-          <p className="ap-lead">
-            Relancer les devis, répondre aux mêmes questions, trier les e-mails, saisir les mêmes informations : ces tâches reviennent chaque jour et prennent le temps de vos équipes.
-          </p>
-          <p className="ap-lead">
-            Un agent IA peut les prendre en charge de bout en bout, selon vos règles et vos outils.
-          </p>
-        </div>
+      <section className="sec sec--tight pg-ap__first">
+        <div className="wrap">
+          <div className="sec__head">
+            <p className="sec__label">Le constat</p>
+            <h2 className="h2" data-reveal>
+              Le déclic : vos équipes passent trop de temps sur des{" "}
+              <span className="kw">tâches répétitives</span>.
+            </h2>
+            <p className="lead" data-reveal style={rd(80)}>
+              Relancer les devis, répondre aux mêmes questions, trier les e-mails, saisir les mêmes informations : ces tâches reviennent chaque jour et prennent le temps de vos équipes.
+            </p>
+            <p className="lead" data-reveal style={rd(120)}>
+              Un agent IA peut les prendre en charge de bout en bout, selon vos règles et vos outils.
+            </p>
+          </div>
 
-        <div className="ap-grid ap-grid-3">
-          {whyCards.map((card) => (
-            <div key={card.title} className={`ap-card ${card.k}`}>
-              <h3>
-                <span>{card.title}</span>
-              </h3>
-              <p>{card.text}</p>
-            </div>
-          ))}
+          <div className="cards is-wide pg-ap__cards">
+            {whyCards.map((card, i) => (
+              <div key={card.title} className="card px-lit" data-reveal style={rd(i * 80)}>
+                <span className="card__ico" aria-hidden="true" data-n={String(i + 1).padStart(2, "0")}>
+                  <Px rows={card.icon} />
+                </span>
+                <h3>
+                  <span>{card.title}</span>
+                </h3>
+                <p>{card.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ----------------------------- MISSION ------------------------- */}
-      <section className="ap">
-        <div className="ap-inner">
-          <h2>
-            <span className="ap-m ap-m4">Libérer du temps</span> à vos équipes.
-          </h2>
-          <p className="ap-lead">
-            Notre mission est de concevoir avec vous des agents IA qui prennent en charge les tâches répétitives de votre entreprise, puis de les faire évoluer avec elle.
-          </p>
-          <p className="ap-lead">
-            Basés à Saint-Herblain, près de Nantes, nous intervenons en Loire-Atlantique, partout en France et en Suisse.
-          </p>
-        </div>
-
-        <div className="ap-solo">
-          <div className="ap-card ap-k4">
-            <h3>
-              <span>Les agents que nous concevons</span>
-            </h3>
-            <p>Huit agents, chacun dédié à une partie de votre activité.</p>
-            <ul className="ap-list">
-              {agents.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <p className="ap-all-agents">
-              <Link href="/agents-ia">Tous les agents IA</Link>
+      <section className="sec sec--tight">
+        <div className="wrap">
+          <div className="sec__head">
+            <p className="sec__label">Notre mission</p>
+            <h2 className="h2" data-reveal>
+              <span className="kw">Libérer du temps</span> à vos équipes.
+            </h2>
+            <p className="lead" data-reveal style={rd(80)}>
+              Notre mission est de concevoir avec vous des agents IA qui prennent en charge les tâches répétitives de votre entreprise, puis de les faire évoluer avec elle.
             </p>
+            <p className="lead" data-reveal style={rd(120)}>
+              Basés à Saint-Herblain, près de Nantes, nous intervenons en Loire-Atlantique, partout en France et en Suisse.
+            </p>
+          </div>
+
+          <div className="is-wide">
+            <div className="card card--sheet pg-ap__agents" data-reveal>
+              <h3>
+                <span>Les agents que nous concevons</span>
+              </h3>
+              <p>Huit agents, chacun dédié à une partie de votre activité.</p>
+              <ul className="pg-ap__agent-list">
+                {agents.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href}>{item.name}</Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="pg-ap__all">
+                <Link href="/agents-ia" className="more">Tous les agents IA</Link>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* --------------------------- MÉTHODE --------------------------- */}
-      <section className="ap">
-        <div className="ap-inner">
-          <h2>
-            Une méthode claire, du{" "}
-            <span className="ap-m ap-m5">premier échange</span> à la maintenance.
-          </h2>
-        </div>
+      <section className="sec sec--tight">
+        <div className="wrap">
+          <div className="sec__head">
+            <p className="sec__label">Méthode · 4 étapes</p>
+            <h2 className="h2" data-reveal>
+              Une méthode claire, du{" "}
+              <span className="kw">premier échange</span> à la maintenance.
+            </h2>
+          </div>
 
-        <div className="ap-grid ap-grid-4">
-          {methodCards.map((card) => (
-            <div key={card.title} className={`ap-card ${card.k}`}>
-              <h3>
-                <span>{card.title}</span>
-              </h3>
-              <p>{card.text}</p>
-            </div>
-          ))}
-        </div>
+          <div className="is-col pg-ap__steps">
+            {methodCards.map((card, i) => (
+              <div key={card.title} className="pg-ap__step" data-reveal style={rd(i * 70)}>
+                <h3>
+                  <span>{card.title}</span>
+                </h3>
+                <p>{card.text}</p>
+              </div>
+            ))}
+          </div>
 
-        <div className="ap-inner">
-          <p className="ap-note">
-            Le budget est fixé avec vous avant le lancement, pour chaque agent.
-          </p>
+          <div className="is-col">
+            <p className="note note--acc pg-ap__budget" data-reveal>
+              Le budget est fixé avec vous avant le lancement, pour chaque agent.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* ----------------------------- ÉQUIPE -------------------------- */}
-      <section className="ap">
-        <div className="ap-inner">
-          <h2>
-            Deux profils, une même conviction :{" "}
-            <span className="ap-m ap-m6">un agent IA</span> doit faire gagner du temps à votre entreprise.
-          </h2>
-          <p className="ap-lead">
-            PulseoAI a été cofondé par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
-          </p>
-        </div>
+      <section className="sec sec--tight">
+        <div className="wrap">
+          <div className="sec__head">
+            <p className="sec__label">L’équipe</p>
+            <h2 className="h2" data-reveal>
+              Deux profils, une même conviction :{" "}
+              <span className="kw">un agent IA</span> doit faire gagner du temps à votre entreprise.
+            </h2>
+            <p className="lead" data-reveal style={rd(80)}>
+              PulseoAI a été cofondé par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
+            </p>
+          </div>
 
-        <div className="ap-grid">
-          {founderCards.map((member) => (
-            <div key={member.name} className={`ap-card ${member.k}`}>
-              <div className="ap-who">
-                <div className="ap-photo">
-                  <Image
-                    src={member.photo}
-                    alt={member.photoAlt}
-                    width={68}
-                    height={68}
-                    className="h-full w-full object-cover"
-                    style={{ objectPosition: member.objectPosition as CSSProperties["objectPosition"] }}
-                  />
+          <div className="pg-ap__team">
+            {founderCards.map((member, i) => (
+              <div key={member.name} className="pg-ap__person" data-reveal style={rd(i * 90)}>
+                <div className="pg-ap__who">
+                  <div className="pg-ap__photo">
+                    <Image
+                      src={member.photo}
+                      alt={member.photoAlt}
+                      width={256}
+                      height={256}
+                      sizes="(max-width: 767px) 132px, 150px"
+                      loading="lazy"
+                      style={{ objectPosition: member.objectPosition as CSSProperties["objectPosition"] }}
+                    />
+                  </div>
+                  <div className="pg-ap__id">
+                    <h3 className="pg-ap__name">{member.name}</h3>
+                    <p className="pg-ap__role">{member.role}</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="ap-name">{member.name}</h3>
-                  <p className="ap-role">{member.role}</p>
-                </div>
+                <p className="pg-ap__bio">{member.text}</p>
+                {member.focus && <p className="pg-ap__focus">{member.focus}</p>}
+                <p className="pg-ap__links">
+                  <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="ul">
+                    Profil LinkedIn de {member.name}
+                  </a>
+                </p>
               </div>
-              <p>{member.text}</p>
-              {member.focus && <p className="ap-focus">{member.focus}</p>}
-              <p className="ap-linkedin">
-                <a href={member.linkedin} target="_blank" rel="noopener noreferrer">
-                  Profil LinkedIn de {member.name}
-                </a>
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ------------------------- NOUS JOINDRE ------------------------ */}
-      <section className="ap" aria-labelledby="nous-joindre">
-        <div className="ap-inner">
-          <h2 id="nous-joindre">
-            Nous <span className="ap-m ap-m3">joindre</span>
+      <section className="sec sec--tight" aria-labelledby="nous-joindre">
+        <div className="wrap is-col">
+          <p className="sec__label">Saint-Herblain · Nantes</p>
+          <h2 id="nous-joindre" className="h2" data-reveal>
+            Nous <span className="kw">joindre</span>
           </h2>
-          <address className="ap-note ap-contact">
-            <a href="mailto:contact@pulseoai.fr">contact@pulseoai.fr</a>
+          <address className="pg-ap__address" data-reveal style={rd(80)}>
+            <a href="mailto:contact@pulseoai.fr" className="ul">contact@pulseoai.fr</a>
             <br />
-            <a href="tel:+33695771783">06 95 77 17 83</a>
+            <a href="tel:+33695771783" className="ul">06 95 77 17 83</a>
             <br />
             17 rue Océane, 44800 Saint-Herblain
           </address>
-          <div className="ap-cta">
-            <Link href="/contact" className="ap-btn ap-btn-1">
+          <div className="btns">
+            <Link href="/contact" className="btn btn--acc">
               Parler de mon projet
             </Link>
           </div>
@@ -372,65 +402,59 @@ export default function AProposPage() {
       </section>
 
       {/* ---------------------------- SECTEURS ------------------------- */}
-      <section className="ap">
-        <div className="ap-inner">
-          <h2>
-            Des agents IA pensés pour{" "}
-            <span className="ap-m ap-m7">tous les secteurs</span>.
-          </h2>
-          <p className="ap-lead">
-            PulseoAI a construit une partie de son expérience avec des hôtels. Aujourd’hui, nos agents IA s’adressent aux PME de tous les secteurs.
-          </p>
-        </div>
+      <section className="sec sec--tight">
+        <div className="wrap">
+          <div className="sec__head pg-ap__sectors-head">
+            <p className="sec__label">Secteurs</p>
+            <h2 className="h2" data-reveal>
+              Des agents IA pensés pour{" "}
+              <span className="kw">tous les secteurs</span>.
+            </h2>
+            <p className="lead" data-reveal style={rd(80)}>
+              PulseoAI a construit une partie de son expérience avec des hôtels. Aujourd’hui, nos agents IA s’adressent aux PME de tous les secteurs.
+            </p>
+          </div>
 
-        <div className="ap-solo">
-          <div className="ap-card ap-k7">
-            <div className="ap-sectors">
+          <div className="is-col">
+            <div className="pg-ap__sectors" data-reveal>
               {sectors.map((sector) => (
                 <span key={sector}>{sector}</span>
               ))}
             </div>
           </div>
-        </div>
 
-        <div className="ap-inner">
-          <p className="ap-lead">
-            Chaque métier a ses propres tâches, ses outils et ses règles. Notre travail consiste à adapter l’agent à votre réalité.
-          </p>
+          <div className="is-col">
+            <p className="lead pg-ap__after" data-reveal>
+              Chaque métier a ses propres tâches, ses outils et ses règles. Notre travail consiste à adapter l’agent à votre réalité.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* ------------------- FORMULAIRE + AGENTS IA -------------------- */}
-      <section className="ap">
-        <div className="ap-form-head">
-          <Image
-            sizes="(max-width: 767px) 200px, 420px"
-            src="/illustrations/VHl73R9s.png"
-            alt="Mascotte lion qui invite à parler de votre projet"
-            width={1536}
-            height={1536}
-            loading="lazy"
-            className="ap-lion"
-          />
-          <h2>
-            Une tâche répétitive à confier à un{" "}
-            <span className="ap-m ap-m1">agent IA</span> ?
-          </h2>
-          <p className="ap-lead">
-            Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
-          </p>
-        </div>
+      <section className="sec sec--tight pg-ap__cta">
+        <div className="wrap">
+          <div className="sec__head pg-ap__cta-head">
+            <h2 className="h2" data-reveal>
+              Une tâche répétitive à confier à un{" "}
+              <span className="kw">agent IA</span> ?
+            </h2>
+            <p className="lead" data-reveal style={rd(80)}>
+              Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
+            </p>
+          </div>
 
-        <div className="ap-form-wrap">
-          <ContactForm />
-        </div>
+          <div className="is-wide pg-ap__form">
+            <ContactForm />
+          </div>
 
-        <div className="ap-after-form">
-          <Link href="/agents-ia" className="ap-btn ap-btn-2">
-            Recruter mon agent IA
-          </Link>
+          <div className="sec__foot">
+            <Link href="/agents-ia" className="btn btn--ghost">
+              Recruter mon agent IA
+            </Link>
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

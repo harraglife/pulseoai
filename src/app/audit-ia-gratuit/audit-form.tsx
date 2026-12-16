@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
+import "@/styles/lion/forms.css";
 
 /**
  * Formulaire de réservation de l'audit IA gratuit (brief Semchat du 5 décembre 2026).
@@ -15,7 +16,7 @@ export function ReserverButton() {
   return (
     <a
       href="#reserver"
-      className="pa-btn pa-btn-primary"
+      className="btn btn--acc"
       onClick={() => track("audit_cta_click", { location: "hero" })}
     >
       <span>Réserver mon échange</span>
@@ -89,9 +90,10 @@ export function AuditForm() {
 
   if (status === "success") {
     return (
-      <div className="pa-form-done" role="status">
-        <p className="pa-form-done-title">Demande envoyée.</p>
-        <p className="pa-form-done-text">
+      <div className="lf lf-card lf-done" role="status">
+        <span className="lf-done__ico" aria-hidden="true" />
+        <p className="lf-done__title">Demande envoyée.</p>
+        <p className="lf-done__text">
           Merci. Sofiane vous recontacte sous 48 h maximum, souvent plus vite, pour caler votre échange.
         </p>
       </div>
@@ -99,9 +101,9 @@ export function AuditForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="pa-form" noValidate>
-      <div aria-live="assertive" className="pa-field-full">
-        {status === "error" && errorMessage ? <p className="pa-form-error">{errorMessage}</p> : null}
+    <form onSubmit={onSubmit} className="lf lf-card lf__grid" noValidate>
+      <div aria-live="assertive" className="lf__live lf__full">
+        {status === "error" && errorMessage ? <p className="lf__alert">{errorMessage}</p> : null}
       </div>
 
       {/* Piège à robots : invisible pour un humain, rempli par les robots */}
@@ -110,29 +112,29 @@ export function AuditForm() {
         <input id="au-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="pa-field pa-field-full">
-        <label htmlFor="au-activite">
-          Votre activité <span>(facultatif)</span>
+      <div className="lf__field lf__full">
+        <label htmlFor="au-activite" className="label">
+          Votre activité <span className="lf__opt">(facultatif)</span>
         </label>
-        <input id="au-activite" name="activite" type="text" maxLength={200} placeholder="Ex. : cabinet comptable, artisan du bâtiment, e-commerce…" />
+        <input id="au-activite" className="input" name="activite" type="text" maxLength={200} placeholder="Ex. : cabinet comptable, artisan du bâtiment, e-commerce…" />
       </div>
-      <div className="pa-field pa-field-full">
-        <label htmlFor="au-outils">
-          Les outils que vous utilisez <span>(facultatif)</span>
+      <div className="lf__field lf__full">
+        <label htmlFor="au-outils" className="label">
+          Les outils que vous utilisez <span className="lf__opt">(facultatif)</span>
         </label>
-        <input id="au-outils" name="outils" type="text" maxLength={300} placeholder="Ex. : Gmail, un CRM, Excel, un logiciel de facturation…" />
+        <input id="au-outils" className="input" name="outils" type="text" maxLength={300} placeholder="Ex. : Gmail, un CRM, Excel, un logiciel de facturation…" />
       </div>
-      <div className="pa-field pa-field-full">
-        <label htmlFor="au-taches">
-          Les tâches qui vous prennent le plus de temps <span>(facultatif)</span>
+      <div className="lf__field lf__full">
+        <label htmlFor="au-taches" className="label">
+          Les tâches qui vous prennent le plus de temps <span className="lf__opt">(facultatif)</span>
         </label>
-        <textarea id="au-taches" name="taches" rows={3} maxLength={1000} />
+        <textarea id="au-taches" className="textarea" name="taches" rows={3} maxLength={1000} />
       </div>
-      <div className="pa-field">
-        <label htmlFor="au-taille">
-          Nombre de salariés <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="au-taille" className="label">
+          Nombre de salariés <span className="lf__req" aria-hidden>*</span>
         </label>
-        <select id="au-taille" name="taille" required defaultValue="">
+        <select id="au-taille" className="select" name="taille" required defaultValue="">
           <option value="" disabled>
             Choisir
           </option>
@@ -143,45 +145,47 @@ export function AuditForm() {
           ))}
         </select>
       </div>
-      <div className="pa-field">
-        <label htmlFor="au-hotel">
-          Entreprise <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="au-hotel" className="label">
+          Entreprise <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="au-hotel" name="hotel" type="text" required autoComplete="organization" />
+        <input id="au-hotel" className="input" name="hotel" type="text" required autoComplete="organization" />
       </div>
-      <div className="pa-field">
-        <label htmlFor="au-prenom">
-          Prénom <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="au-prenom" className="label">
+          Prénom <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="au-prenom" name="prenom" type="text" required autoComplete="given-name" />
+        <input id="au-prenom" className="input" name="prenom" type="text" required autoComplete="given-name" />
       </div>
-      <div className="pa-field">
-        <label htmlFor="au-nom">
-          Nom <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="au-nom" className="label">
+          Nom <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="au-nom" name="nom" type="text" required autoComplete="family-name" />
+        <input id="au-nom" className="input" name="nom" type="text" required autoComplete="family-name" />
       </div>
-      <div className="pa-field">
-        <label htmlFor="au-email">
-          E-mail <span aria-hidden>*</span>
+      <div className="lf__field">
+        <label htmlFor="au-email" className="label">
+          E-mail <span className="lf__req" aria-hidden>*</span>
         </label>
-        <input id="au-email" name="email" type="email" required autoComplete="email" />
+        <input id="au-email" className="input" name="email" type="email" required autoComplete="email" />
       </div>
-      <div className="pa-field">
-        <label htmlFor="au-phone">
-          Téléphone <span>(facultatif)</span>
+      <div className="lf__field">
+        <label htmlFor="au-phone" className="label">
+          Téléphone <span className="lf__opt">(facultatif)</span>
         </label>
-        <input id="au-phone" name="phone" type="tel" autoComplete="tel" />
+        <input id="au-phone" className="input" name="phone" type="tel" autoComplete="tel" />
       </div>
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="pa-btn pa-btn-primary pa-form-submit"
-        onClick={() => track("audit_cta_click", { location: "final" })}
-      >
-        <span>{status === "submitting" ? "Envoi en cours…" : "Réserver mon échange"}</span>
-      </button>
+      <div className="lf__foot lf__full">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="btn btn--acc btn--lg lf__submit"
+          onClick={() => track("audit_cta_click", { location: "final" })}
+        >
+          <span>{status === "submitting" ? "Envoi en cours…" : "Réserver mon échange"}</span>
+        </button>
+      </div>
     </form>
   );
 }

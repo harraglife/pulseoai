@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Lion · pages d'offre et guides
+   /audit-ia-gratuit, /chiffrage-agent-ia, /agent-ia-pme-suisse,
+   /aides-financement-agent-ia-pays-de-la-loire
+   Bandeau, puis un fil de blocs dans la colonne de lecture (titres h2 grands,
+   textes compacts), FAQ sur bande crème pleine largeur, appel final centré.
+   ========================================================================== */
+
+/* Bandeau */
+.pg-of .band__inner .pg-of__verif { color: var(--ink-3) }
+
+/* Questionnaire (chiffrage) : juste sous le bandeau */
+.pg-of__quiz { position: relative; padding: 0 0 calc(var(--sec-y) * .2) }
+
+/* Corps : fil de blocs */
+.pg-of__body { position: relative; padding: calc(var(--sec-y) * .38) 0 calc(var(--sec-y) * .62) }
+.pg-of__quiz + .pg-of__body { padding-top: calc(var(--sec-y) * .55) }
+.pg-of__block + .pg-of__block { margin-top: clamp(96px, 9vw, 136px) }
+.pg-of__block > * + * { margin-top: 18px }
+/* « pretty » plutôt que « balance » : évite un « : » en début de ligne dans les titres longs */
+.pg-of__block > .h2 { color: var(--ink-hi); text-wrap: pretty }
+.pg-of__block > .h2 + * { margin-top: 30px }
+.pg-of__block > .bul + .txt, .pg-of__block > .tbl-wrap + * { margin-top: 26px }
+
+/* Textes, listes et liens du fil */
+.pg-of__block .bul { gap: 12px; font-size: 17px; line-height: 1.7 }
+.pg-of__block .bul > li { line-height: 1.7 }
+.pg-of strong { color: var(--ink); font-weight: 600 }
+.pg-of__body a:not([class]) {
+  color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: rgba(var(--acc-rgb), .55); transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
+}
+.pg-of__body a:not([class])[href^="/contact"], .pg-of__body a:not([class])[href^="/chiffrage-agent-ia"], .pg-of__body a:not([class])[href^="/audit-ia-gratuit"] { color: var(--cyan) }
+@media (hover: hover) and (pointer: fine) {
+  .pg-of__body a:not([class]):hover { color: var(--cyan); text-decoration-color: var(--cyan) }
+}
+
+/* Sous-parties (h3) : filets fins */
+.pg-of__sub { padding: 22px 0 24px; border-top: 1px solid var(--line) }
+.pg-of__block > .pg-of__sub + .pg-of__sub { margin-top: 0 }
+.pg-of__block > .pg-of__sub + :not(.pg-of__sub) { margin-top: 0; padding-top: 24px; border-top: 1px solid var(--line) }
+.pg-of__h3 { font-family: var(--f-display); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.024em; color: var(--ink-hi) }
+.pg-of__sub > * + * { margin-top: 10px }
+.pg-of__sub .bul { margin-top: 14px }
+
+/* Aides : chaque dispositif en carte */
+.pg-of__aide {
+  padding: 26px 28px 22px; border-top: 0; border-radius: var(--r-card);
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .04), rgba(var(--ink-rgb), .015));
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .09);
+}
+.pg-of__block > .pg-of__aide + .pg-of__aide { margin-top: 14px }
+.pg-of__aide .pg-of__h3 { padding-right: 28px }
+.pg-of__src {
+  margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(var(--ink-rgb), .16);
+  font-family: var(--f-mono); font-size: 12px; line-height: 1.65; letter-spacing: .01em; color: var(--ink-3);
+}
+.pg-of__src a:not([class]) { color: var(--ink-2) }
+
+/* Tableau (aides) */
+.pg-of__tbl .tbl tbody th { min-width: 8.5em }
+
+/* FAQ : bande crème pleine largeur, sans changer la structure */
+.pg-of__faq {
+  position: relative; padding: 92px 0 100px;
+  background: var(--cream); color: var(--pine);
+  box-shadow: 0 0 0 100vmax var(--cream); clip-path: inset(0 -100vmax);
+}
+.pg-of__faq .faq__q > span:first-child { text-wrap: pretty }
+.pg-of__faq .faq__q:focus-visible { outline-offset: 3px; border-radius: 6px }
+/* le « + » d'origine reste dans le HTML, la croix est dessinée en CSS */
+
+/* Appel final (et formulaire d'audit, ancre #reserver) */
+.pg-of__end { position: relative; padding: calc(var(--sec-y) * .62) 0 calc(var(--sec-y) * .75); scroll-margin-top: var(--nav-h) }
+.pg-of__end-head { text-align: center; margin-inline: auto; width: min(100%, var(--col)); margin-bottom: 48px }
+.wrap.pg-of__end-head { width: min(100% - 2 * var(--gut), var(--col)); margin-bottom: 0 }
+.pg-of__end-head .h2 { max-width: 13em; margin-inline: auto; font-size: clamp(2.2rem, 2.2vw + 1.4rem, 3.6rem); color: var(--ink-hi) }
+.pg-of__end-head .lead { max-width: 46ch; margin: 24px auto 0 }
+.pg-of__end-head .btns { justify-content: center; margin-top: 30px }
+
+@media (min-width: 768px) {
+  .pg-of__block > .h2 + * { margin-top: 24px }
+  .pg-of__block > * + * { margin-top: 14px }
+  .pg-of__block .bul { gap: 9px; font-size: 14.5px; line-height: 1.72 }
+  .pg-of__block .bul > li { line-height: 1.72 }
+  .pg-of__block .bul > li::before { top: .66em; width: 6px; height: 6px }
+  .pg-of__sub { padding: 18px 0 20px }
+  .pg-of__h3 { font-size: 19px }
+  .pg-of__sub > * + * { margin-top: 8px }
+  .pg-of__aide { padding: 20px 22px 18px }
+  .pg-of__src { font-size: 12px }
+  .pg-of__tbl .tbl { font-size: 13.5px }
+  .pg-of__faq { padding: 80px 0 88px }
+  .pg-of__end-head .h2 { font-size: clamp(2rem, 1.8vw + 1.3rem, 3.1rem) }
+  .pg-of__end-head .lead { margin-top: 20px }
+}
+
+@media (max-width: 767px) {
+  .pg-of__faq { padding: 72px 0 80px }
+  .pg-of__aide { padding: 22px 18px 18px }
+  /* tableau empilé : chaque ligne devient une carte, intitulés en CSS (data-label) */
+  .pg-of__tbl { overflow: visible; border-radius: 0; background: none; box-shadow: none }
+  .pg-of__tbl .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+  .pg-of__tbl .tbl, .pg-of__tbl .tbl tbody, .pg-of__tbl .tbl tr, .pg-of__tbl .tbl th, .pg-of__tbl .tbl td { display: block; width: 100% }
+  .pg-of__tbl .tbl tr {
+    padding: 4px 0; border-radius: var(--r-card);
+    background: rgba(var(--ink-rgb), .02); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .1);
+  }
+  .pg-of__tbl .tbl tr + tr { margin-top: 12px }
+  .pg-of__tbl .tbl tbody th { padding: 14px 16px 8px; border: 0; font-family: var(--f-display); font-weight: 500; font-size: 18px; letter-spacing: -.02em }
+  .pg-of__tbl .tbl td { padding: 10px 16px 12px; border: 0; border-top: 1px solid rgba(var(--ink-rgb), .07); font-size: 15px }
+  .pg-of__tbl .tbl td::before { content: attr(data-label); display: block; margin-bottom: 3px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3) }
+  .pg-of__tbl .tbl tbody tr:hover { background: rgba(var(--ink-rgb), .02) }
+}

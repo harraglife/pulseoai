@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Lion · page FAQ (/faq)
+   Bandeau sur le champ de lettres, bloc crème des questions (numérotées 01 à 15
+   sur toute la page), appel final et formulaire. Le socle porte .faq__*, .badge, .btn.
+   ========================================================================== */
+
+/* Bandeau : étiquettes de thème sous l'intro */
+.pg-faq .pg-faq__chips { margin-top: 30px }
+.pg-faq .band__inner .pg-faq__chips + .btns { margin-top: 28px }
+
+/* Bloc crème : les quatre groupes de questions à la suite */
+.pg-faq__cream {
+  position: relative;
+  padding: calc(var(--sec-y) * .62) 0 calc(var(--sec-y) * .7);
+  counter-reset: q;
+}
+.pg-faq__group { scroll-margin-top: calc(var(--nav-h) + 12px) }
+.pg-faq__group + .pg-faq__group { margin-top: clamp(84px, 8vw, 120px) }
+.pg-faq__grid { width: min(100% - 2 * var(--gut), var(--col)) }
+.pg-faq__head { margin-bottom: 40px }
+.pg-faq__head .h2 { color: var(--ink-hi) }
+
+/* numérotation continue d'un groupe à l'autre */
+.pg-faq .pg-faq__list { counter-reset: none }
+/* la question garde son h3 : il prend la typo du résumé */
+.pg-faq .faq__q h3 { font: inherit; letter-spacing: inherit; color: inherit; text-wrap: pretty }
+.pg-faq .faq__q:focus-visible { outline-offset: 3px; border-radius: 6px }
+/* le « + » d'origine reste dans le HTML, la croix est dessinée en CSS */
+.pg-faq .faq__a > p:first-child { color: var(--pine-2) }
+.pg-faq__more { font-size: .94em; line-height: 1.7; color: var(--pine-3) }
+.pg-faq__more .ul { color: var(--ink) }
+
+/* Appel final, centré comme celui de l'accueil */
+.pg-faq__cta-head { text-align: center }
+.pg-faq__cta-head .h2 { max-width: 13em; margin-inline: auto; font-size: clamp(2.2rem, 2.2vw + 1.4rem, 3.6rem) }
+.pg-faq__cta-head .lead { max-width: 46ch; margin-inline: auto }
+.pg-faq__cta-head .btns { justify-content: center; margin-top: 30px }
+.pg-faq__form { position: relative }
+
+@media (min-width: 768px) {
+  .pg-faq__grid { width: min(100% - 2 * var(--gut), 620px) }
+  .pg-faq__head { margin-bottom: 32px }
+  .pg-faq__more { font-size: 13.5px }
+  .pg-faq__cta-head .h2 { font-size: clamp(2rem, 1.8vw + 1.3rem, 3.1rem) }
+}
+
+@media (max-width: 767px) {
+  .pg-faq__cream { padding: 88px 0 104px }
+  .pg-faq__group + .pg-faq__group { margin-top: 76px }
+  .pg-faq__head { margin-bottom: 28px }
+}

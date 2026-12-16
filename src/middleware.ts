@@ -17,11 +17,26 @@ const PAGE_410 = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page supprimée · PulseoAI</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f1ea;color:#111110;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
-  h1{font-size:1.8rem;margin:0 0 12px}
-  p{margin:0 0 24px;line-height:1.6;color:rgba(17,17,16,.7)}
-  a{display:inline-block;margin:0 8px;padding:12px 20px;border:2px solid #111110;color:#111110;text-decoration:none;font-weight:600}
-  a.plein{background:#111110;color:#fff}
+  /* papier lion, polices système (page servie hors de Next, sans les polices du site) */
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:#f3efe6;color-scheme:light}
+  body{position:relative;margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:40px 24px;background:#f3efe6;color:#15171f;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.7;text-align:center;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-40px;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+  body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(21,23,31,.2) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 34%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 34%,#000 100%);opacity:.55}
+  main{position:relative;z-index:1;width:min(100%,600px)}
+  main::before{content:"410";display:block;margin-bottom:22px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;letter-spacing:.24em;color:#2547d0}
+  h1{margin:0 0 18px;font-size:clamp(2.1rem,3.6vw + 1rem,3.4rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;color:#000;text-wrap:balance}
+  p{margin:0 auto 34px;max-width:40ch;line-height:1.7;color:rgba(21,23,31,.76);text-wrap:pretty}
+  a{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;margin:6px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:500;letter-spacing:-.02em;line-height:1;color:#15171f;text-decoration:none;background:rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px rgba(21,23,31,.26);transition:background-color .2s,box-shadow .3s,transform .15s}
+  a::after{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6h9M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6h9M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s}
+  a.plein{background:#15171f;color:#f7f3ea;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+  a:hover{background:rgba(21,23,31,.09);box-shadow:inset 0 0 0 1px rgba(21,23,31,.42)}
+  a.plein:hover{background:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 4px rgba(37,71,208,.14),0 10px 30px -12px rgba(37,71,208,.55)}
+  a:hover::after{transform:translateX(3px)}
+  a:active{transform:translateY(1px) scale(.99)}
+  a:focus-visible{outline:2px solid #2547d0;outline-offset:4px}
+  @media (max-width:480px){a{display:flex;width:100%;margin:10px 0 0}}
+  @media (prefers-reduced-motion:reduce){a,a::after{transition:none}}
 </style>
 </head>
 <body>

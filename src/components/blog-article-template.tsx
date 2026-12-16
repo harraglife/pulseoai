@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ARTICLE_AUTHOR, ARTICLE_AUTHOR_PATH, articleAuthorJsonLd } from "@/lib/article-author";
-import Image from "next/image";
 import { ArrowLeft, Calendar, ChevronRight, Clock, User } from "lucide-react";
 import type { BlogArticle } from "@/lib/blog-posts";
 import type { BlogTable } from "@/lib/blog-articles-2026-09";
@@ -10,8 +9,8 @@ import { RelatedPosts } from "@/components/related-posts";
 import { isNoindexedBlogHref } from "@/lib/blog-noindex";
 import { ContactForm } from "@/components/contact-form";
 import { AgentContactForm } from "@/components/agent-contact-form";
-import "@/styles/article.css";
-
+import { LionField } from "@/components/lion/lion-field";
+import "@/styles/lion/pages/article.css";
 
 
 /**
@@ -34,14 +33,14 @@ function renderInline(text: string) {
       last = match.index + match[0].length;
       continue;
     }
-    const className = "font-medium text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:text-cyan-dark";
+    // Sans classe : le soulignement des liens de texte vient de .prose (et de article.css hors prose).
     parts.push(
       href.startsWith("/") ? (
-        <Link key={`${href}-${match.index}`} href={href} className={className}>
+        <Link key={`${href}-${match.index}`} href={href}>
           {label}
         </Link>
       ) : (
-        <a key={`${href}-${match.index}`} href={href} className={className} target="_blank" rel="noopener noreferrer">
+        <a key={`${href}-${match.index}`} href={href} target="_blank" rel="noopener noreferrer">
           {label}
         </a>
       ),
@@ -62,15 +61,16 @@ function tableOf(block: object): BlogTable | undefined {
   return (block as { table?: BlogTable }).table;
 }
 
+/** Tableau lion : cadre qui défile en largeur sur téléphone, en-têtes mono, lignes à filets. */
 function ArticleTable({ table }: { table: BlogTable }) {
   return (
-    <div className="ba-table overflow-x-auto rounded-[20px] border border-[#DEE6F3]">
-      <table className="w-full border-collapse text-left text-[14px] leading-6 text-navy/78">
-        {table.caption ? <caption className="px-4 pt-3 text-left text-[13px] text-navy/60">{table.caption}</caption> : null}
+    <div className="tbl-wrap ar-tbl">
+      <table className="tbl">
+        {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
           <tr>
             {table.headers.map((header) => (
-              <th key={header} scope="col" className="border-b border-[#DEE6F3] px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.04em] text-navy">
+              <th key={header} scope="col">
                 {header}
               </th>
             ))}
@@ -78,11 +78,9 @@ function ArticleTable({ table }: { table: BlogTable }) {
         </thead>
         <tbody>
           {table.rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className={rowIndex % 2 === 1 ? "bg-[#F7F8FB]" : undefined}>
+            <tr key={rowIndex}>
               {row.map((cell, cellIndex) => (
-                <td key={cellIndex} className="border-b border-[#EEF2F8] px-4 py-3 align-top">
-                  {renderInline(cell)}
-                </td>
+                <td key={cellIndex}>{renderInline(cell)}</td>
               ))}
             </tr>
           ))}
@@ -125,7 +123,7 @@ function MarkedArticleTitle({ title }: { title: string }) {
       return (
         <>
           {title.slice(0, start)}
-          <span className="ba-mark">{word}</span>
+          <span className="kw">{word}</span>
           {title.slice(start + word.length)}
         </>
       );
@@ -263,67 +261,59 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         />
       ) : null}
 
-      <article className="ba bg-white">
-        <div className="border-b border-[#E8EDF7] bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFD_100%)]">
-          <div className="mx-auto max-w-[980px] px-6 pb-10 pt-7 lg:pb-14 lg:pt-10">
-            <nav aria-label="Fil d'Ariane">
-              <ol className="flex items-center gap-2 text-sm text-navy/64">
+      <article className="ar">
+        <div className="band ar-band">
+          <LionField variant="band" />
+          <div className="band__inner">
+            <nav aria-label="Fil d'Ariane" className="crumb">
+              <ol>
                 <li>
-                  <Link href="/" className="transition-colors hover:text-cyan">
-                    Accueil
-                  </Link>
+                  <Link href="/">Accueil</Link>
                 </li>
                 <li>
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight />
                 </li>
                 <li>
-                  <Link href="/blog" className="transition-colors hover:text-cyan">
-                    Blog
-                  </Link>
+                  <Link href="/blog">Blog</Link>
                 </li>
                 <li>
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight />
                 </li>
-                <li className="font-medium text-navy">Article</li>
+                <li>Article</li>
               </ol>
             </nav>
 
-            <Link
-              href="/blog"
-              className="mt-8 inline-flex items-center gap-2 text-[14px] font-medium text-cyan transition-colors hover:text-cyan-dark"
-            >
-              <ArrowLeft className="size-4" />
+            <Link href="/blog" className="ar-back">
+              <ArrowLeft />
               Retour au blog
             </Link>
 
-            <div className="mt-5 max-w-[760px]">
-              <span className="inline-flex items-center rounded-full border border-[#D8E1F3] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan shadow-sm">
-                {article.category}
-              </span>
-              <h1 className="mt-5 text-[30px] font-semibold leading-[1.05] tracking-[-0.05em] text-navy sm:text-[46px]">
+            <div className="ar-head">
+              <span className="badge badge--acc">{article.category}</span>
+              <h1 className="h1 h1--long">
                 <MarkedArticleTitle title={article.title} />
               </h1>
-              <p className="mt-4 text-[16px] leading-7 text-navy/64 sm:mt-5 sm:text-[17px]">{article.description}</p>
+              <p className="lead">{article.description}</p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy/64">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="size-4" />
+            <div className="band__meta ar-meta">
+              <span>
+                <Calendar />
                 {article.date}
               </span>
               {article.showUpdatedDate && article.dateModified && article.dateModified !== article.date ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="size-4" />
+                <span>
+                  <Calendar />
                   Mis à jour le {article.dateModified}
                 </span>
               ) : null}
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-4" />
+              <span>
+                <Clock />
                 {article.readingTime}
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <User className="size-4" />
-                <Link href={ARTICLE_AUTHOR_PATH} className="transition-colors hover:text-navy hover:underline">
+              <span>
+                <User />
+                <Link href={ARTICLE_AUTHOR_PATH} className="ar-author">
                   {ARTICLE_AUTHOR.name}
                 </Link>
               </span>
@@ -331,15 +321,10 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           </div>
         </div>
 
-        <div className="mx-auto max-w-[820px] px-6 py-10 lg:py-14">
-          <div className="ba-box rounded-[28px] border border-[#DEE6F3] p-5 sm:p-6">
-            {article.intro.split("\n\n").map((paragraph, i) => (
-              <p
-                key={paragraph}
-                className={`text-[16px] font-medium leading-7 text-navy/86 sm:text-[18px] sm:leading-8${i > 0 ? " mt-3" : ""}`}
-              >
-                {renderInline(paragraph)}
-              </p>
+        <div className="ar-main">
+          <div className="ar-chapo">
+            {article.intro.split("\n\n").map((paragraph) => (
+              <p key={paragraph}>{renderInline(paragraph)}</p>
             ))}
           </div>
 
@@ -350,11 +335,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           ) : null}
 
           {readAlso.length ? (
-            <div className="ba-box ba-box-light mt-6 rounded-[22px] border border-[#E3EAF5] px-5 py-4 text-[14px] leading-6 text-navy/66">
-              <span className="font-semibold text-navy">À lire aussi :</span>{" "}
+            <div className="ar-also">
+              <span className="ar-also__label">À lire aussi :</span>{" "}
               {readAlso.map((item, index) => (
                 <span key={item.href}>
-                  <Link href={item.href} className="font-medium text-cyan transition-colors hover:text-cyan-dark">
+                  <Link href={item.href} className="ul">
                     {item.label}
                   </Link>
                   {index < readAlso.length - 1 ? ", " : "."}
@@ -363,22 +348,18 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             </div>
           ) : null}
 
-          <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
+          <div className="prose ar-prose">
             {article.sections.map((section, index) => (
               <section key={section.title}>
-                <h2 className="text-[22px] font-semibold tracking-[-0.035em] text-navy sm:text-[24px]">
-                  {section.title}
-                </h2>
-                <div className="mt-4 space-y-4 text-[15px] leading-7 text-navy/68 sm:text-[16px] sm:leading-8">
+                <h2>{section.title}</h2>
+                <div className="ar-flow">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{renderInline(paragraph)}</p>
                   ))}
                   {section.bullets?.length ? (
-                    <ul className="space-y-2 pl-5 text-[15px] leading-7 text-navy/68">
+                    <ul>
                       {section.bullets.map((bullet) => (
-                        <li key={bullet} className="list-disc marker:text-cyan">
-                          {renderInline(bullet)}
-                        </li>
+                        <li key={bullet}>{renderInline(bullet)}</li>
                       ))}
                     </ul>
                   ) : null}
@@ -387,29 +368,25 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                     <p key={paragraph}>{renderInline(paragraph)}</p>
                   ))}
                   {index === 1 && article.bodyCta ? (
-                    <p className="ba-box ba-box-light rounded-[20px] border border-[#DDE7F4] px-4 py-4 text-[15px] leading-7 text-navy/72">
+                    <p className="ar-nudge">
                       {article.bodyCta.intro}{" "}
-                      <Link href={article.bodyCta.href} className="font-semibold text-cyan transition-colors hover:text-cyan-dark">
+                      <Link href={article.bodyCta.href} className="ul is-acc">
                         {article.bodyCta.linkLabel}
                       </Link>
                       {article.bodyCta.outro ?? ""}
                     </p>
                   ) : null}
                   {section.subsections?.map((subsection) => (
-                    <div key={subsection.title} className="pt-2">
-                      <h3 className="text-[18px] font-semibold tracking-[-0.025em] text-navy sm:text-[19px]">
-                        {subsection.title}
-                      </h3>
-                      <div className="mt-3 space-y-4 text-[15px] leading-7 text-navy/68 sm:text-[16px] sm:leading-8">
+                    <div key={subsection.title} className="ar-sub">
+                      <h3>{subsection.title}</h3>
+                      <div className="ar-flow">
                         {subsection.paragraphs.map((paragraph) => (
                           <p key={paragraph}>{renderInline(paragraph)}</p>
                         ))}
                         {subsection.bullets?.length ? (
-                          <ul className="space-y-2 pl-5 text-[15px] leading-7 text-navy/68">
+                          <ul>
                             {subsection.bullets.map((bullet) => (
-                              <li key={bullet} className="list-disc marker:text-cyan">
-                                {renderInline(bullet)}
-                              </li>
+                              <li key={bullet}>{renderInline(bullet)}</li>
                             ))}
                           </ul>
                         ) : null}
@@ -425,20 +402,14 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           {(() => {
             const cta = articleCta(article);
             return (
-              <div className="ba-cta-card">
-                <Image
-                  sizes="(max-width: 767px) 110px, 140px"
-                  src="/illustrations/numeros1.png"
-                  alt="Mascotte lion pouce levé"
-                  width={1536}
-                  height={1536}
-                  loading="lazy"
-                  className="ba-cta-lion"
-                />
-                <div className="ba-cta-body">
-                  <p className="ba-cta-title">{cta.title}</p>
-                  <p className="ba-cta-text">{cta.text}</p>
-                  <Link href={cta.href} className="pa-btn pa-btn-primary ba-cta-btn">
+              <div className="ar-cta px-lit" data-reveal>
+                <span className="ar-cta__ico" aria-hidden="true">
+                  <PixelSpark />
+                </span>
+                <div className="ar-cta__body">
+                  <p className="ar-cta__t">{cta.title}</p>
+                  <p className="ar-cta__x">{cta.text}</p>
+                  <Link href={cta.href} className="btn btn--acc">
                     {cta.label}
                   </Link>
                 </div>
@@ -447,23 +418,16 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           })()}
 
           {article.faqItems?.length ? (
-            <section className="ba-faq mt-10 sm:mt-12">
-              <h2 className="text-[22px] font-semibold tracking-[-0.035em] text-navy sm:text-[24px]">
-                {article.faqTitle ?? "Questions fréquentes"}
-              </h2>
-              <div className="mt-5 space-y-3">
+            <section className="ar-faq">
+              <h2 className="ar-faq__t">{article.faqTitle ?? "Questions fréquentes"}</h2>
+              <div className="faq__list">
                 {article.faqItems.map((item) => (
-                  <details
-                    key={item.question}
-                    className="group rounded-[22px] border border-[#DEE6F3] bg-white px-5 py-4 shadow-[0_12px_28px_rgba(15,23,42,0.04)]"
-                  >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-navy">
+                  <details key={item.question} className="faq__item">
+                    <summary className="faq__q">
                       <span>{item.question}</span>
-                      <span className="text-cyan transition-transform group-open:rotate-45">+</span>
+                      <span className="faq__ic faq__ic--txt">+</span>
                     </summary>
-                    <p className="mt-4 max-w-[78ch] text-[15px] leading-7 text-navy/68">
-                      {renderInline(item.answer)}
-                    </p>
+                    <p className="faq__a">{renderInline(item.answer)}</p>
                   </details>
                 ))}
               </div>
@@ -473,48 +437,63 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           <RelatedPosts currentSlug={article.slug} explicitSlugs={article.relatedSlugs} limit={article.relatedLimit} />
         </div>
 
-        <section className="ba-form-section" id="formulaire">
-          <div className="ba-form-head">
-            <Image
-              sizes="(max-width: 767px) 200px, 420px"
-              src="/illustrations/VHl73R9s.png"
-              alt="Mascotte lion qui invite à parler de votre projet"
-              width={1536}
-              height={1536}
-              loading="lazy"
-              className="ba-lion"
-            />
+        <section className="ar-form surface-light" data-surface="light" id="formulaire">
+          <div className="ar-form__head">
             {isAgentArticle ? (
               <>
-                <h2>Vous avez une tâche à confier à un agent IA ?</h2>
-                <p>Dites-nous ce qui vous prend du temps. Nous vous répondons sous 48 h maximum, souvent plus vite.</p>
+                <h2 className="h2">Vous avez une tâche à confier à un agent IA ?</h2>
+                <p className="lead">Dites-nous ce qui vous prend du temps. Nous vous répondons sous 48 h maximum, souvent plus vite.</p>
               </>
             ) : (
               <>
-                <h2>Une tâche répétitive à confier à un agent IA ?</h2>
-                <p>
+                <h2 className="h2">Une tâche répétitive à confier à un agent IA ?</h2>
+                <p className="lead">
                   Décrivez-nous la tâche qui vous prend du temps chaque semaine. Nous vous répondons sous 48 h maximum, souvent plus vite.
                 </p>
               </>
             )}
           </div>
 
-          <div className="ba-form-wrap">
+          <div className="ar-form__wrap">
             {isAgentArticle ? <AgentContactForm /> : <ContactForm />}
           </div>
 
-          <p className="ba-form-links">
+          <p className="ar-form__links">
             {isAgentArticle ? (
-              <Link href="/agents-ia">Découvrir nos agents IA</Link>
+              <Link href="/agents-ia" className="ul">Découvrir nos agents IA</Link>
             ) : (
-              <Link href="/agents-ia">Découvrir notre offre</Link>
+              <Link href="/agents-ia" className="ul">Découvrir notre offre</Link>
             )}
             <span aria-hidden> · </span>
-            <Link href={isAgentArticle ? "/agents-ia#cadrer" : "/contact"}>Nous contacter</Link>
+            <Link href={isAgentArticle ? "/agents-ia#cadrer" : "/contact"} className="ul">Nous contacter</Link>
           </p>
         </section>
       </article>
     </>
+  );
+}
+
+/** Étincelle pixel 7 x 7 de la carte d'action : décorative, s'allume case par case depuis le centre. */
+const SPARK: Array<[number, number]> = [
+  [3, 0], [1, 1], [3, 1], [5, 1], [2, 2], [4, 2],
+  [0, 3], [1, 3], [3, 3], [5, 3], [6, 3],
+  [2, 4], [4, 4], [1, 5], [3, 5], [5, 5], [3, 6],
+];
+
+function PixelSpark() {
+  return (
+    <svg className="px" viewBox="0 0 7 7" aria-hidden="true" focusable="false">
+      {SPARK.map(([x, y]) => (
+        <rect
+          key={`${x}-${y}`}
+          x={x}
+          y={y}
+          width="1"
+          height="1"
+          style={{ "--d": `${(Math.abs(x - 3) + Math.abs(y - 3)) * 42}ms` } as React.CSSProperties}
+        />
+      ))}
+    </svg>
   );
 }
 

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Lion · page 404 (not-found)
+   Un seul bandeau plein écran sur le champ de lettres : code en Geist Pixel,
+   titre, phrase, puis les liens existants en boutons.
+   ========================================================================== */
+
+.pg-404 {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: min(100svh, 1000px);
+  padding-bottom: clamp(88px, 10vw, 150px);
+}
+.pg-404__inner { text-align: center }
+.pg-404__code {
+  font-family: var(--f-pixel); font-weight: 400;
+  font-size: clamp(5rem, 9vw, 9.5rem); line-height: .9; letter-spacing: -.02em;
+  color: var(--cyan); text-shadow: var(--kw-glow);
+}
+.pg-404__inner .h1 { margin: 26px auto 0; max-width: 14em }
+.pg-404__inner .lead { margin-inline: auto; max-width: 40ch }
+.pg-404__links { justify-content: center; margin-top: 38px }
+.pg-404__links .btn { min-width: 0 }
+
+@media (max-width: 767px) {
+  .pg-404 { min-height: calc(100svh - var(--cta-h)) }
+  .pg-404__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 360px); margin-inline: auto }
+  .pg-404__links .btn:first-child { grid-column: 1 / -1 }
+}

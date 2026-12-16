@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Lion · formulaires du site
+   Accueil (3 étapes), contact, agents IA, audit IA gratuit, chiffrage (7 questions).
+   Langage du formulaire du hero de la maquette 8-lion v5 : carte .qcard, .qf,
+   titre .qf__title, légende .qf__legend, puces de 34 px, « Continuer » en btn--acc.
+
+   Importé par les composants de formulaire (pas de couche : passe devant le socle).
+   Toutes les règles sont préfixées par .lf (racine de chaque formulaire) : rien ne
+   déborde sur les pages, même après une navigation côté client.
+
+   Patrons :
+   - .lf            racine (form ou bloc qui contient le formulaire)
+   - .lf-card       carte du formulaire (même carte que .qcard de l'accueil)
+   - .qf__head / .qf__title / .qf__dots / .qf__step / .qf__set / .qf__legend / .qf__foot
+                    formulaires en étapes (accueil, chiffrage)
+   - .lf__grid      champs sur deux colonnes quand la place le permet, une sinon
+   - .lf__field     libellé + champ ; .lf__full : sur toute la largeur
+   - .lf__alert     message d'erreur ; .lf__live : zone annoncée (vide = invisible)
+   - .lf__foot      rangée du bouton d'envoi ; .lf__submit, .lf__back
+   - .lf-done       écran « envoyé »
+   ========================================================================== */
+
+.lf {
+  position: relative; width: 100%; min-width: 0; text-align: left;
+  font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--ink);
+  /* nombre d'étapes, compté sur les repères .qf__dots (affiché par .qf__count) */
+  counter-reset: lf-steps;
+}
+
+/* --------------------------------------------------------------------------
+   Carte (même rendu que .qcard de la maquette)
+   -------------------------------------------------------------------------- */
+.lf-card {
+  border-radius: var(--r-card); padding: 28px;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .055), rgba(var(--ink-rgb), .025));
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .1), 0 40px 80px -40px rgba(0, 0, 0, .7);
+}
+.lf-card::before {
+  content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(var(--acc-rgb), .6), transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Formulaires en étapes : tête, repères, étape, légende
+   -------------------------------------------------------------------------- */
+.lf .qf__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 16px }
+.lf .qf__title {
+  font-family: var(--f-display); font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -.035em;
+  color: var(--ink-hi); text-wrap: balance;
+}
+.lf .qf__dots { display: flex; flex: none; gap: 6px; margin-top: 12px }
+.lf .qf__dots > span {
+  width: 22px; height: 3px; background: rgba(var(--ink-rgb), .16); counter-increment: lf-steps;
+  transition: background-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.lf .qf__dots > span.is-on { background: var(--cyan); box-shadow: 0 0 12px rgba(var(--acc-rgb), .5) }
+.lf .qf__step { margin-top: 10px; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; letter-spacing: .08em; color: var(--ink-3) }
+.lf .qf__set { border: 0; margin: 22px 0 0; padding: 0; min-width: 0; animation: lf-in .45s var(--ease) both }
+.lf .qf__legend { padding: 0; margin-bottom: 14px; font-size: 16px; line-height: 1.5; color: var(--ink-2) }
+.lf .qf__legend:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 4px }
+.lf .lf__hint { margin: -4px 0 16px; font-size: 14px; line-height: 1.55; color: var(--ink-3) }
+.lf .qf__live { min-height: 4px }
+/* une erreur à l'étape : la question tressaille une fois (coupé en mouvement réduit) */
+.lf.qf:has(.lf__alert) .qf__legend { animation: lf-shake .42s var(--ease) }
+
+/* Pied : retour ou compteur à gauche, « Continuer » à droite */
+.lf .qf__foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 22px; padding-top: 20px; box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
+}
+.lf .qf__count::before {
+  content: "01 / " counter(lf-steps, decimal-leading-zero);
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; color: var(--ink-4);
+}
+.lf .lf__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-left: auto }
+
+/* --------------------------------------------------------------------------
+   Puces de choix (radio) : base du socle, réglées ici
+   -------------------------------------------------------------------------- */
+.lf .chip span { min-height: 44px }
+/* puces en liste : libellés longs (chiffrage) */
+.lf .chips--list { flex-direction: column; flex-wrap: nowrap }
+.lf .chips--list .chip { display: flex; width: 100% }
+.lf .chips--list .chip span { width: 100%; min-height: 50px; padding: 12px 16px; gap: 12px; line-height: 1.4 }
+
+/* --------------------------------------------------------------------------
+   Champs
+   -------------------------------------------------------------------------- */
+/* deux colonnes dès 456 px de large disponibles, jamais plus de deux */
+.lf__grid {
+  display: grid; gap: 18px 16px; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(220px, calc((100% - 16px) / 2))), 1fr));
+}
+.lf__full { grid-column: 1 / -1 }
+.lf .lf__field { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0 }
+.lf .qf__set .lf__field + .lf__field { margin-top: 16px }
+.lf .label { display: block; margin-bottom: 8px; font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--ink-2) }
+.lf .lf__req { margin-left: 2px; color: var(--cyan) }
+.lf .lf__opt { font-weight: 400; color: var(--ink-4) }
+/* 16 px au moins partout : Safari sur iPhone ne zoome pas */
+.lf .input, .lf .textarea, .lf .select { min-height: 48px; font-size: 16px }
+.lf .textarea { min-height: 116px; resize: vertical }
+.lf .select { cursor: pointer }
+.lf .select:invalid { color: var(--ink-4) }
+.lf .select option { color: var(--ink) }
+/* champ refusé après saisie (e-mail mal formé, champ requis vidé) */
+.lf .input:user-invalid, .lf .textarea:user-invalid, .lf .select:user-invalid {
+  box-shadow: inset 0 0 0 1px #b3261e, 0 0 0 4px rgba(179, 38, 30, .1);
+}
+
+/* --------------------------------------------------------------------------
+   Erreur, zone annoncée
+   -------------------------------------------------------------------------- */
+.lf__alert {
+  display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 12px 16px; border-radius: var(--r);
+  font-size: 14.5px; line-height: 1.55; color: #8f1d17;
+  background: rgba(179, 38, 30, .06); box-shadow: inset 0 0 0 1px rgba(179, 38, 30, .32);
+  animation: lf-in .35s var(--ease) both;
+}
+.lf__alert::before {
+  content: ""; flex: none; width: 7px; height: 7px; margin: .55em 2px 0; background: #b3261e;
+  transform: rotate(45deg); box-shadow: 0 0 0 3px rgba(179, 38, 30, .14);
+}
+.lf__alert:has(> svg)::before { display: none }
+.lf__alert > svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: #b3261e }
+.lf__alert > p { margin: 0; color: inherit; font-size: inherit; line-height: inherit }
+.qf .lf__alert { margin-top: 18px }
+/* zone vide : hors du flux mais toujours présente pour les lecteurs d'écran */
+.lf__live:empty {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Boutons : envoi, retour, état d'envoi
+   -------------------------------------------------------------------------- */
+.lf .lf__foot {
+  display: flex; justify-content: flex-end; margin-top: 4px; padding-top: 20px;
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
+}
+.lf .qf__foot .lf__submit { margin-left: auto }
+/* retour : flèche vers la gauche, avant le texte */
+.lf .lf__back::before {
+  content: ""; width: 12px; height: 12px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 6H2M5.5 2.5 2 6l3.5 3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 6H2M5.5 2.5 2 6l3.5 3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: transform .3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .lf .lf__back:hover::before { transform: translateX(-3px) } }
+/* envoi en cours : le bouton reste lisible, la flèche devient un anneau qui tourne */
+.lf .lf__submit:disabled { opacity: .82; cursor: progress }
+.lf .lf__submit:disabled:not(.no-arrow)::after {
+  width: 14px; height: 14px; border-radius: 50%; background: none; -webkit-mask: none; mask: none;
+  border: 2px solid currentColor; border-right-color: transparent; transform: none;
+  animation: lf-spin .75s linear infinite;
+}
+/* icônes d'un bouton (formulaire de contact) : l'icône se place après le texte */
+.lf .lf__submit > svg { width: 16px; height: 16px }
+.lf .lf__spin { order: 1; animation: lf-spin .75s linear infinite }
+
+/* --------------------------------------------------------------------------
+   Écran « envoyé »
+   -------------------------------------------------------------------------- */
+.lf-done { display: flex; flex-direction: column; align-items: flex-start; animation: lf-in .5s var(--ease) both }
+.lf-done__ico {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 20px; border-radius: var(--r);
+  color: var(--cyan); background: rgba(var(--acc-rgb), .1); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .35), 0 0 0 5px rgba(var(--acc-rgb), .06);
+}
+.lf-done__ico > svg { width: 20px; height: 20px }
+.lf-done__ico:empty::after {
+  content: ""; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.lf .lf-done__kicker { margin-bottom: 10px; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan) }
+.lf .lf-done__title {
+  font-family: var(--f-display); font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -.03em; color: var(--ink-hi);
+}
+.lf .lf-done__text { margin-top: 10px; max-width: 34em; font-size: 16px; line-height: 1.7; color: var(--ink-3) }
+/* « envoyé » dans le résultat du chiffrage : panneau teinté, sans carte en plus */
+.lf .lf-done--inset {
+  margin-top: 16px; padding: 22px 22px 24px; border-radius: var(--r-card);
+  background: rgba(var(--acc-rgb), .045); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .22);
+}
+.lf .lf-done--inset .lf-done__title { font-size: 22px }
+
+/* --------------------------------------------------------------------------
+   Chiffrage : questions et résultat
+   -------------------------------------------------------------------------- */
+.lf-quiz .qf__head { align-items: center; flex-wrap: wrap }
+.lf-quiz .qf__step { margin-top: 0 }
+.lf-quiz .qf__dots { margin-top: 0 }
+.lf-quiz .qf__set { margin-top: 20px }
+.lf-quiz .qf__legend {
+  margin-bottom: 16px; font-family: var(--f-display); font-weight: 500; font-size: 24px; line-height: 1.18;
+  letter-spacing: -.025em; color: var(--ink-hi); text-wrap: balance;
+}
+.lf-quiz .qf__legend + .lf__hint { margin-top: -6px }
+.lf-quiz--result > h2 {
+  font-family: var(--f-display); font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -.035em; color: var(--ink-hi);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.lf-quiz--result > h2:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 4px }
+.lf .lf-quiz__h3 {
+  margin-top: 30px; padding-top: 24px; box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
+  font-family: var(--f-display); font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink-hi);
+}
+.lf-quiz--result > h2 + .lf-quiz__h3 { margin-top: 26px; padding-top: 0; box-shadow: none }
+.lf .lf-quiz__txt { margin-top: 14px; font-size: 16px; line-height: 1.72; color: var(--ink-2) }
+.lf .lf-quiz__txt a {
+  color: var(--ink); padding-bottom: 1px; font-weight: 500;
+  background: linear-gradient(rgba(var(--acc-rgb), .55), rgba(var(--acc-rgb), .55)) 0 100% / 100% 1px no-repeat;
+  transition: color .2s var(--ease), background-size .3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .lf .lf-quiz__txt a:hover { color: var(--cyan); background-image: linear-gradient(var(--cyan), var(--cyan)) } }
+.lf .lf-quiz__list { margin-top: 16px; font-size: 16px }
+.lf .lf-quiz__edit { margin-top: 18px }
+/* résumé des réponses : rangées à filets, intitulé en mono */
+.lf .lf-sum {
+  display: grid; margin-top: 16px; border-radius: var(--r);
+  background: rgba(255, 255, 255, .35); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .1);
+}
+.lf .lf-sum > li {
+  display: grid; grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr); gap: 2px 16px; align-items: baseline;
+  padding: 11px 16px; font-size: 15px; line-height: 1.5; color: var(--ink);
+}
+.lf .lf-sum > li + li { box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08) }
+.lf .lf-sum strong { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3) }
+.lf .lf-quiz__form { margin-top: 20px }
+
+/* --------------------------------------------------------------------------
+   Ordinateur et tablette (dès 768) : le fil compact de la maquette v5
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .lf-card { padding: 22px 24px }
+  .lf-card::before { left: 24px; right: 24px }
+  .lf .qf__title { font-size: 25px }
+  .lf .qf__legend { font-size: 14.5px; margin-bottom: 12px }
+  .lf .chip span { min-height: 34px; padding: 0 12px; font-size: 13.5px }
+  .lf .chips--list .chip span { min-height: 42px; padding: 9px 14px; font-size: 14px }
+  .lf .lf__hint { font-size: 13.5px }
+  .lf .label { font-size: 14px }
+  .lf .input, .lf .select { min-height: 44px }
+  .lf__alert { font-size: 14px }
+  .lf .lf-done__title { font-size: 24px }
+  .lf .lf-done__text { font-size: 14.5px }
+  .lf-quiz .qf__legend { font-size: 21px; margin-bottom: 14px }
+  .lf-quiz--result > h2 { font-size: 25px }
+  .lf .lf-quiz__h3 { font-size: 18px }
+  .lf .lf-quiz__txt, .lf .lf-quiz__list { font-size: 14.5px }
+  .lf .lf-sum > li { font-size: 14px }
+}
+/* tablette au doigt : cibles de 44 px quand même */
+@media (min-width: 768px) and (pointer: coarse) {
+  .lf .chip span { min-height: 44px }
+  .lf .chips--list .chip span { min-height: 48px }
+  .lf .input, .lf .select { min-height: 48px }
+}
+
+/* --------------------------------------------------------------------------
+   Téléphone
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .lf-card { padding: 22px 18px }
+  .lf-card::before { left: 18px; right: 18px }
+  .lf .qf__title { font-size: 26px }
+  .lf .lf-done__title { font-size: 25px }
+  .lf-quiz .qf__dots > span { width: 14px }
+  .lf-quiz .qf__legend { font-size: 22px }
+  .lf-quiz--result > h2 { font-size: 26px }
+  .lf .lf-sum > li { grid-template-columns: minmax(0, 1fr); padding: 11px 14px }
+  /* pied : les boutons se partagent la ligne, l'envoi prend la place qui reste */
+  .lf .qf__foot .lf__submit, .lf .lf__actions .btn--acc { flex: 1 1 auto }
+  .lf .lf__actions { flex: 1 1 auto }
+  .lf .lf__foot .lf__submit { flex: 1 1 auto }
+}
+@media (max-width: 480px) {
+  /* retour compact et envoi sur la même ligne */
+  .lf .qf__foot { flex-wrap: nowrap; gap: 10px }
+  .lf .qf__foot .btn, .lf .lf__actions .btn { padding-inline: 13px; gap: 8px }
+  .lf .qf__foot .lf__back { flex: none }
+  .lf .qf__foot .lf__submit, .lf .lf__actions .btn--acc { flex: 1 1 0; min-width: 0 }
+  .lf .lf__actions { min-width: 0; gap: 8px }
+  /* chiffrage, question facultative : « passer » sur sa propre ligne, sous retour et suite */
+  .lf-quiz .qf__foot { flex-wrap: wrap }
+  .lf-quiz .lf__actions { display: contents }
+  .lf .lf__skip { order: 3; flex: 1 1 100% }
+}
+
+/* --------------------------------------------------------------------------
+   Mouvements (coupés en mouvement réduit, voir aussi la règle globale du socle)
+   -------------------------------------------------------------------------- */
+@keyframes lf-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes lf-spin { to { transform: rotate(360deg) } }
+@keyframes lf-shake { 0%, 100% { transform: none } 20% { transform: translateX(-5px) } 45% { transform: translateX(4px) } 70% { transform: translateX(-2px) } }
+@media (prefers-reduced-motion: reduce) {
+  .lf .qf__set, .lf__alert, .lf-done, .lf.qf:has(.lf__alert) .qf__legend { animation: none }
+  .lf .lf__submit:disabled:not(.no-arrow)::after, .lf .lf__spin { animation: none }
+}
+
+/* --------------------------------------------------------------------------
+   Variantes du bouton générique (src/components/ui/button.tsx)
+   -------------------------------------------------------------------------- */
+.btn.btn--icon { width: var(--bh); padding: 0 }
+.btn.btn--link { --bh: auto; padding: 0; background: none; box-shadow: none; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px }
