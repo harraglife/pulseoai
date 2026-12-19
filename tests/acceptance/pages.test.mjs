@@ -21,7 +21,11 @@ function texteVisible(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ");
+    .replace(/<[^>]+>/g, " ")
+    // Entités HTML qui s'affichent comme un tiret long, puis « &amp; » qui s'affiche « & ».
+    .replace(/&mdash;|&#8212;|&#x2014;/gi, "\u2014")
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
 }
 
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
@@ -54,7 +58,7 @@ for (const path of pages) {
 
     const texte = texteVisible(html);
     assert.ok(!texte.includes("—"), "tiret long visible dans la page");
-    assert.ok(!texte.includes("&amp;apos;") && !texte.includes("&apos;"), "« &apos; » visible dans la page");
+    assert.ok(!texte.includes("&apos;"), "« &apos; » visible dans la page");
   });
 }
 
