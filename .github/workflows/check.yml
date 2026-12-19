@@ -1,0 +1,23 @@
+# Robot de test : lance scripts/check.sh sur chaque pull request et sur main.
+# Volontairement sans condition et sans aucun secret.
+name: Vérifications
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: bash scripts/check.sh
