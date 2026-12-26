@@ -9,7 +9,7 @@ import "@/styles/lion/pages/a-propos.css";
 
 const TITLE = "Agence IA Nantes pour PME · Agents IA sur mesure · PulseoAI";
 const DESCRIPTION =
-  "PulseoAI, agence IA à Nantes, cofondée par Romain Duclos et Sofiane Aiche : agents IA sur mesure pour PME, en France et en Suisse.";
+  "PulseoAI, agence IA à Nantes, fondée par Sofiane Aiche : agents IA sur mesure pour PME, en France et en Suisse.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -58,19 +58,9 @@ const personJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${PAGE_URL}#romain-duclos`,
-    name: "Romain Duclos",
-    jobTitle: "Co-fondateur",
-    url: PAGE_URL,
-    image: "https://www.pulseoai.fr/team/romain.jpg",
-    sameAs: ["https://fr.linkedin.com/in/romaindcl"],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
     "@id": `${PAGE_URL}#sofiane-aiche`,
     name: "Sofiane Aiche",
-    jobTitle: "Co-fondateur, relation client et accompagnement",
+    jobTitle: "Fondateur, relation client et accompagnement",
     url: PAGE_URL,
     image: "https://www.pulseoai.fr/team/sofiane.png",
     worksFor: {
@@ -119,19 +109,10 @@ const methodCards = [
 
 const founderCards = [
   {
-    name: "Romain Duclos",
-    role: "Co-fondateur",
-    photo: "/team/romain.jpg",
-    photoAlt: "Portrait de Romain Duclos, co-fondateur de PulseoAI",
-    objectPosition: "50% 30%",
-    text: "Romain a cofondé PulseoAI.",
-    linkedin: "https://fr.linkedin.com/in/romaindcl",
-  },
-  {
     name: "Sofiane Aiche",
-    role: "Co-fondateur · relation client & accompagnement",
+    role: "Fondateur · relation client & accompagnement",
     photo: "/team/sofiane.png",
-    photoAlt: "Portrait de Sofiane Aiche, co-fondateur de PulseoAI",
+    photoAlt: "Portrait de Sofiane Aiche, fondateur de PulseoAI",
     objectPosition: "50% 35%",
     text: "Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le suivi des actions. Son rôle est de transformer un sujet technique en plan d’action clair, lisible et exploitable.",
     focus: "Focus : client, pédagogie, suivi, déploiement.",
@@ -338,11 +319,11 @@ export default function AProposPage() {
           <div className="sec__head">
             <p className="sec__label">L’équipe</p>
             <h2 className="h2" data-reveal>
-              Deux profils, une même conviction :{" "}
+              Une conviction :{" "}
               <span className="kw">un agent IA</span> doit faire gagner du temps à votre entreprise.
             </h2>
             <p className="lead" data-reveal style={rd(80)}>
-              PulseoAI a été cofondé par Romain Duclos et Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
+              PulseoAI a été fondé par Sofiane Aiche, avec une approche simple : rendre les agents IA compréhensibles et utiles à votre entreprise.
             </p>
           </div>
 

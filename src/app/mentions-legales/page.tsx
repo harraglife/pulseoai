@@ -66,7 +66,6 @@ const sections = [
     content: (
       <>
         <p>Le directeur de la publication du site est Sofiane Aiche.</p>
-        <p>Co-fondateurs : Romain Duclos et Sofiane Aiche.</p>
       </>
     ),
   },
