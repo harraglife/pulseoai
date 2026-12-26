@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { LionField } from "@/components/lion/lion-field";
+import { ORG_SIREN } from "@/config/site";
 import "@/styles/lion/pages/mentions-legales.css";
 
 export const metadata: Metadata = {
@@ -51,11 +52,11 @@ const sections = [
     content: (
       <>
         <p>
-          Le site pulseoai.fr est édité par PulseoAI.
+          Le site pulseoai.fr est édité par PulseoAI. PulseoAI est exploitée par Sofiane Aiche, entrepreneur individuel (EI), SIREN {ORG_SIREN.replace(/(\d{3})(?=\d)/g, "$1 ")}.
         </p>
         <ul>
           <li>Nom : PulseoAI</li>
-          <li>Adresse : 17 rue Océane, 44800 Saint-Herblain, France</li>
+          <li>Bureaux : 17 rue Océane, 44800 Saint-Herblain, France</li>
           <li>Email : contact@pulseoai.fr</li>
         </ul>
       </>
@@ -66,7 +67,6 @@ const sections = [
     content: (
       <>
         <p>Le directeur de la publication du site est Sofiane Aiche.</p>
-        <p>Co-fondateurs : Romain Duclos et Sofiane Aiche.</p>
       </>
     ),
   },

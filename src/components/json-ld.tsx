@@ -10,6 +10,7 @@ import {
   ORG_LAT,
   ORG_LNG,
   ORG_PHONE,
+  ORG_SIREN,
   SAME_AS,
 } from "@/config/site";
 
@@ -22,7 +23,7 @@ export function OrganizationJsonLd() {
     name: SITE_NAME,
     alternateName: ["Pulseo AI"],
     description:
-      "Agence IA à Nantes qui conçoit des agents IA sur mesure pour les PME : prospection, service client, e-mails et recrutement.",
+      "Agence IA à Nantes qui forme les entreprises à l’IA et conçoit des agents IA sur mesure pour les PME : prospection, service client, e-mails et recrutement.",
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
     image: `${SITE_URL}/og-image.png`,
@@ -50,10 +51,12 @@ export function OrganizationJsonLd() {
       },
     ],
     founder: [
-      { "@type": "Person", name: "Romain Duclos", jobTitle: "Co-fondateur" },
-      { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Co-fondateur" },
+      { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Formateur IA et fondateur" },
     ],
     foundingLocation: { "@type": "Place", name: "Nantes, France" },
+    // SIREN de l'entreprise individuelle qui exploite PulseoAI : 0002 est le préfixe du répertoire SIRENE.
+    iso6523Code: `0002:${ORG_SIREN}`,
+    identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: ORG_SIREN },
     sameAs: SAME_AS,
   };
 

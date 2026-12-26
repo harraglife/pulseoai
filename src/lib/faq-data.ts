@@ -175,7 +175,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Qui est PulseoAI ?",
         answer:
-          "PulseoAI est une agence spécialisée en GEO (Generative Engine Optimization) dédiée exclusivement au secteur de l'hôtellerie. Fondée à Nantes par Romain et Sofiane, notre mission est d'aider les hôtels à apparaître dans les réponses des moteurs de recherche IA. Nous sommes convaincus que le GEO représente une opportunité majeure pour les hôteliers qui veulent reprendre le contrôle de leur distribution. Notre expertise combine une connaissance approfondie de l'hôtellerie et une maîtrise technique des mécanismes de référencement IA. Nous accompagnons des hôtels indépendants comme des groupes hôteliers en France, en Suisse et au Maroc.",
+          "PulseoAI est une agence IA fondée à Nantes par Sofiane Aiche, formateur IA. Elle forme les entreprises à l’IA et crée des agents IA sur mesure. Ses bureaux sont au 17 rue Océane, à Saint-Herblain.",
       },
       {
         question: "Pourquoi choisir PulseoAI plutôt qu'une agence SEO classique ?",
