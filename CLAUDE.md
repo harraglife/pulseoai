@@ -20,7 +20,7 @@ Site de PulseoAI, agence IA à Nantes (agents IA pour PME). Next.js 15, mis en l
 
 - Pas de tiret long et pas de `&apos;` visible dans les pages, parce que les deux se sont déjà affichés en production.
 - Écrire « agent IA », jamais « automatisation » ou « workflow » pour ce que vend PulseoAI, parce que c'est le positionnement.
-- Ne jamais afficher de forme juridique, de SIREN ni de capital : c'est une décision de Sofiane, à ne pas rediscuter. Romain Duclos a été retiré des mentions légales, de la page « À propos » et des données structurées du site à la demande de Sofiane (26/12/2026) : ne pas l'y remettre.
+- Ne jamais afficher de forme juridique, de SIREN ni de capital dans les pages, sauf dans les mentions légales et les données structurées, où Sofiane a voulu « exploitée par Sofiane Aiche, entrepreneur individuel (EI) » et le SIREN (26/12/2026). L'adresse affichée reste partout le 17 rue Océane, aucune autre. Ne pas écrire « reprise » ni « fermée » à propos de l'entreprise. Romain Duclos a été retiré des mentions légales, de la page « À propos » et des données structurées du site à la demande de Sofiane (26/12/2026) : ne pas l'y remettre.
 - Les étiquettes de section sont du vrai texte HTML, jamais du `content:` CSS, pour que Google les lise.
 
 ## À ne pas toucher sans demande

@@ -14,6 +14,10 @@ export const ORG_COUNTRY = "FR";
 export const ORG_LAT = 47.2186;
 export const ORG_LNG = -1.6499;
 
+// SIREN de l'entreprise individuelle de Sofiane Aiche, qui exploite PulseoAI. Affiché seulement dans les mentions légales
+// et dans les données structurées (décision de Sofiane du 26/12/2026), jamais ailleurs dans les pages.
+export const ORG_SIREN = "880786850";
+
 // Téléphone : à fournir. Laissé vide pour l'instant, non émis dans le JSON-LD tant qu'il est vide.
 export const ORG_PHONE = "+33695771783";
 
