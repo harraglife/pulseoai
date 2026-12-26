@@ -625,7 +625,9 @@ export default function Home() {
               <p className="person__bio">
                 Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le
                 suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous dans la
-                métropole nantaise.
+                métropole nantaise. Il anime aussi la{" "}
+                <Link className="ul" href="/formation-ia-entreprise">formation IA en entreprise</Link>, dans vos
+                locaux, partout en France.
               </p>
               <p className="person__links">
                 <Link className="ul" href="/a-propos">Découvrir l’équipe de PulseoAI</Link>

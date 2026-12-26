@@ -9,6 +9,18 @@
 /* Bandeau */
 .pg-of .band__inner .pg-of__verif { color: var(--ink-3) }
 
+/* Bandeau avec formulaire (formation) : texte à gauche, formulaire à droite ; l'un sous l'autre sous 1024 px */
+.pg-of__hero-txt > .crumb + * { margin-top: 30px }
+.pg-of__hero-form { margin-top: 36px; scroll-margin-top: calc(var(--nav-h) + 16px) }
+.pg-of__hero-form .lf-card { background: var(--base) linear-gradient(180deg, rgba(var(--ink-rgb), .055), rgba(var(--ink-rgb), .025)) }
+@media (min-width: 1024px) {
+  .pg-of .band .band__inner.pg-of__hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: center;
+    width: min(100% - 2 * var(--gut), 1120px); padding-inline: 0;
+  }
+  .pg-of__hero-form { margin-top: 0 }
+}
+
 /* Questionnaire (chiffrage) : juste sous le bandeau */
 .pg-of__quiz { position: relative; padding: 0 0 calc(var(--sec-y) * .2) }
 
@@ -42,6 +54,16 @@
 .pg-of__h3 { font-family: var(--f-display); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.024em; color: var(--ink-hi) }
 .pg-of__sub > * + * { margin-top: 10px }
 .pg-of__sub .bul { margin-top: 14px }
+
+/* Formation : exemple de demande faite à l'IA, en encadré */
+.pg-of__sub > .pg-of__prompt { margin-top: 14px }
+.pg-of__prompt {
+  padding: 16px 18px 18px; border-radius: var(--r-card);
+  background: rgba(var(--acc-rgb), .05); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .18);
+  font-size: 16px; line-height: 1.65; color: var(--ink-hi);
+}
+.pg-of__prompt-l { margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; letter-spacing: .06em; color: var(--cyan) }
+.pg-of__sub > .pg-of__prompt + .txt { margin-top: 12px }
 
 /* Aides : chaque dispositif en carte */
 .pg-of__aide {
@@ -86,6 +108,7 @@
   .pg-of__block .bul > li::before { top: .66em; width: 6px; height: 6px }
   .pg-of__sub { padding: 18px 0 20px }
   .pg-of__h3 { font-size: 19px }
+  .pg-of__prompt { font-size: 15px }
   .pg-of__sub > * + * { margin-top: 8px }
   .pg-of__aide { padding: 20px 22px 18px }
   .pg-of__src { font-size: 12px }

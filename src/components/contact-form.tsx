@@ -12,7 +12,24 @@ import "@/styles/lion/forms.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function ContactForm() {
+type ContactFormProps = {
+  /** Objet ajouté en tête du message reçu, pour reconnaître la page d'où vient la demande. */
+  sujet?: string;
+  /** Source envoyée à la mesure d'audience. */
+  source?: string;
+  /** Question au-dessus du champ message. */
+  question?: string;
+  /** Exemple affiché dans le champ message vide. */
+  exemple?: string;
+};
+
+/** Sans réglage, le formulaire reste celui de /contact et des autres pages. */
+export function ContactForm({
+  sujet,
+  source = "contact",
+  question = "Quelle tâche vous fait perdre le plus de temps aujourd’hui ?",
+  exemple = "Les relances de devis, le tri des mails, la préparation des dossiers…",
+}: ContactFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   // Anti-spam : horodatage posé à l’affichage (un robot soumet en moins de 3 s ou sans ce champ).
@@ -27,12 +44,13 @@ export function ContactForm() {
     setErrorMessage("");
 
     const form = e.currentTarget;
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim();
     const data = {
       name: (form.elements.namedItem("name") as HTMLInputElement).value.trim(),
       email: (form.elements.namedItem("email") as HTMLInputElement).value.trim(),
       phone: (form.elements.namedItem("phone") as HTMLInputElement).value.trim(),
       hotel: (form.elements.namedItem("hotel") as HTMLInputElement).value.trim(),
-      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim(),
+      message: sujet ? [`[${sujet}]`, message].filter(Boolean).join(" ") : message,
       // Piège à robots : vide pour un humain.
       company_website: (form.elements.namedItem("company_website") as HTMLInputElement).value,
       ts: openedAt.current,
@@ -58,7 +76,7 @@ export function ContactForm() {
         throw new Error(body?.error ?? "Erreur lors de l'envoi.");
       }
 
-      track("generate_lead", { source: "contact", page: window.location.pathname });
+      track("generate_lead", { source, page: window.location.pathname });
       setStatus("success");
     } catch (err) {
       setErrorMessage(
@@ -162,13 +180,15 @@ export function ContactForm() {
       {/* Tâche à confier */}
       <div className="lf__field lf__full">
         <Label htmlFor="message">
-          Quelle tâche vous fait perdre le plus de temps aujourd’hui ?
+          {question}
         </Label>
         <Textarea
           id="message"
           name="message"
           rows={4}
-          placeholder="Les relances de devis, le tri des mails, la préparation des dossiers…"
+          placeholder={exemple}
+          // Le serveur accepte 2000 caractères, sujet compris.
+          maxLength={sujet ? 1900 : undefined}
         />
       </div>
 

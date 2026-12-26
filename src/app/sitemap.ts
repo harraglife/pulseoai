@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { path: "/",                      lastModified: "2026-12-05", changeFrequency: "weekly"  as const, priority: 1.0 },
     { path: "/agents-ia",             lastModified: "2026-12-06", changeFrequency: "monthly" as const, priority: 0.9 },
+    { path: "/formation-ia-entreprise", lastModified: "2026-12-26", changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/agent-ia-pme-suisse",   lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/aides-financement-agent-ia-pays-de-la-loire", lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/chiffrage-agent-ia",    lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },

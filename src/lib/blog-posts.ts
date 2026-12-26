@@ -308,6 +308,10 @@ const newArticles: Record<string, BlogArticle> = {
       {
         "label": "cadrer votre premier cas d’usage",
         "href": "/contact"
+      },
+      {
+        "label": "formation IA en entreprise",
+        "href": "/formation-ia-entreprise"
       }
     ],
     "bodyCta": {
