@@ -612,7 +612,7 @@ export default function Home() {
             <div className="person__photo">
               <Image
                 src="/team/sofiane.png"
-                alt="Portrait de Sofiane Aiche, co-fondateur de PulseoAI"
+                alt="Portrait de Sofiane Aiche, formateur IA et fondateur de PulseoAI"
                 width={96}
                 height={96}
                 loading="lazy"
@@ -621,7 +621,7 @@ export default function Home() {
             </div>
             <div>
               <p className="person__name">Sofiane Aiche</p>
-              <p className="person__role">Co-fondateur, relation client et accompagnement</p>
+              <p className="person__role">Formateur IA et fondateur, relation client et accompagnement</p>
               <p className="person__bio">
                 Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le
                 suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous dans la

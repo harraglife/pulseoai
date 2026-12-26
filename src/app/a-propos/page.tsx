@@ -9,7 +9,7 @@ import "@/styles/lion/pages/a-propos.css";
 
 const TITLE = "Agence IA Nantes pour PME · Agents IA sur mesure · PulseoAI";
 const DESCRIPTION =
-  "PulseoAI, agence IA à Nantes, fondée par Sofiane Aiche : agents IA sur mesure pour PME, en France et en Suisse.";
+  "PulseoAI, agence IA à Nantes, fondée par Sofiane Aiche, formateur IA : agents IA sur mesure pour PME, en France et en Suisse.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -60,7 +60,7 @@ const personJsonLd = [
     "@type": "Person",
     "@id": `${PAGE_URL}#sofiane-aiche`,
     name: "Sofiane Aiche",
-    jobTitle: "Fondateur, relation client et accompagnement",
+    jobTitle: "Formateur IA et fondateur de PulseoAI",
     url: PAGE_URL,
     image: "https://www.pulseoai.fr/team/sofiane.png",
     worksFor: {
@@ -110,9 +110,9 @@ const methodCards = [
 const founderCards = [
   {
     name: "Sofiane Aiche",
-    role: "Fondateur · relation client & accompagnement",
+    role: "Formateur IA et fondateur · relation client & accompagnement",
     photo: "/team/sofiane.png",
-    photoAlt: "Portrait de Sofiane Aiche, fondateur de PulseoAI",
+    photoAlt: "Portrait de Sofiane Aiche, formateur IA et fondateur de PulseoAI",
     objectPosition: "50% 35%",
     text: "Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le suivi des actions. Son rôle est de transformer un sujet technique en plan d’action clair, lisible et exploitable.",
     focus: "Focus : client, pédagogie, suivi, déploiement.",
@@ -192,7 +192,7 @@ export default function AProposPage() {
           </h1>
 
           <p className="lead">
-            PulseoAI : agence IA Nantes sur mesure, spécialisée pour les PME. Nous sommes une agence IA basée à Saint-Herblain, près de Nantes. Nous concevons des agents IA qui prennent en charge les tâches répétitives des PME, partout en France et en Suisse. PulseoAI est en activité et accepte de nouveaux projets.
+            PulseoAI : agence IA Nantes sur mesure, spécialisée pour les PME. Nous sommes une agence IA basée à Saint-Herblain, près de Nantes. Nous concevons des agents IA qui prennent en charge les tâches répétitives des PME, partout en France et en Suisse. PulseoAI est en activité et accepte de nouveaux projets. L’entreprise est dirigée par Sofiane Aiche, formateur IA et fondateur. Ses bureaux sont au 17 rue Océane, 44800 Saint-Herblain.
           </p>
 
           <div className="badges pg-ap__chips">

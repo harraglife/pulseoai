@@ -86,7 +86,7 @@ const ETAPES = [
   {
     titre: "2. Un échange d’environ 30 minutes",
     texte:
-      "Sofiane Aiche, co-fondateur de PulseoAI, vous recontacte sous 48 h maximum, souvent plus vite, pour caler un créneau. L’échange se fait en visio ou par téléphone, à partir de vos tâches réelles.",
+      "Sofiane Aiche, formateur IA et fondateur de PulseoAI, vous recontacte sous 48 h maximum, souvent plus vite, pour caler un créneau. L’échange se fait en visio ou par téléphone, à partir de vos tâches réelles.",
   },
   {
     titre: "3. Des pistes données pendant l’échange",

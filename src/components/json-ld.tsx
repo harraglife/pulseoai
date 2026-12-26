@@ -22,7 +22,7 @@ export function OrganizationJsonLd() {
     name: SITE_NAME,
     alternateName: ["Pulseo AI"],
     description:
-      "Agence IA à Nantes qui conçoit des agents IA sur mesure pour les PME : prospection, service client, e-mails et recrutement.",
+      "Agence IA à Nantes qui forme les entreprises à l’IA et conçoit des agents IA sur mesure pour les PME : prospection, service client, e-mails et recrutement.",
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
     image: `${SITE_URL}/og-image.png`,
@@ -50,7 +50,7 @@ export function OrganizationJsonLd() {
       },
     ],
     founder: [
-      { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Fondateur" },
+      { "@type": "Person", name: "Sofiane Aiche", jobTitle: "Formateur IA et fondateur" },
     ],
     foundingLocation: { "@type": "Place", name: "Nantes, France" },
     sameAs: SAME_AS,
