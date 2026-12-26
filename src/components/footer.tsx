@@ -7,6 +7,7 @@ const footerNav = {
   services: [
     { name: "Agence IA Nantes", href: "/" },
     { name: "Recruter son agent IA", href: "/agents-ia" },
+    { name: "Formation IA en entreprise", href: "/formation-ia-entreprise" },
   ],
   ressources: [
     { name: "FAQ", href: "/faq" },

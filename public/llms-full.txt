@@ -115,6 +115,10 @@ Il n’y a pas de prix catalogue : chaque agent est construit pour une tâche pr
 - Guide des postes de coût (cadrage, construction, appels au modèle, hébergement et maintenance) : https://www.pulseoai.fr/blog/combien-coute-agent-ia-pme
 - Questionnaire de chiffrage en 7 questions, sans prix affiché : https://www.pulseoai.fr/chiffrage-agent-ia
 
+## Formation IA en entreprise
+
+Formation sur mesure, dans l’entreprise du client, à Nantes et partout en France, sur une journée ou deux jours, de 1 à 10 personnes, sans prérequis. Le programme se construit avec l’entreprise, à partir de ses tâches, avec des outils choisis selon l’équipe. Formation portée par un organisme partenaire certifié Qualiopi, finançable par votre OPCO. Page : https://www.pulseoai.fr/formation-ia-entreprise
+
 ## Audit IA gratuit
 
 Un échange d’environ 30 minutes, en visio ou par téléphone, gratuit et sans engagement, pour repérer les tâches qu’un agent IA peut prendre en charge et les classer par ordre de mise en place. Rien n’est vendu pendant l’échange ; les pistes sont données pendant l’échange. Sofiane Aiche, formateur IA et fondateur, rappelle sous 48 h maximum pour caler le créneau et mène l’entretien. Pendant l’audit, le client n’ouvre aucun accès à ses outils. Page : https://www.pulseoai.fr/audit-ia-gratuit
