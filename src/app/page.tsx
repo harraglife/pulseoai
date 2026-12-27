@@ -88,6 +88,10 @@ const HOME_FAQ = [
     a: "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. Ce mois sert au cadrage, aux accès, à la construction et aux tests sur vos vrais dossiers.",
   },
   {
+    q: "Vous déplacez-vous à Nantes ?",
+    a: "Oui. Nous sommes basés à Saint-Herblain et nous nous déplaçons dans toute la métropole nantaise et en Loire-Atlantique, comme partout en France.",
+  },
+  {
     q: "Intervenez-vous partout en France ?",
     a: "Oui. Nous sommes basés à Saint-Herblain, à côté de Nantes, et nous nous déplaçons partout en France. Nous travaillons aussi à distance, en visio, par téléphone et par e-mail, comme avec les entreprises suisses.",
   },
@@ -255,8 +259,8 @@ export default function Home() {
           </ul>
 
           <p className="brief" data-reveal style={d("--rd", 140)}>
-            <strong>En bref.</strong> PulseoAI est une agence IA basée à Saint-Herblain, à côté de Nantes, qui
-            travaille avec des PME partout en France. Nous concevons des agents IA sur mesure pour les PME : chaque agent prend en charge une
+            <strong>En bref.</strong> PulseoAI est une agence IA basée à Saint-Herblain, dans la métropole
+            nantaise, qui travaille avec des PME à Nantes, en Loire-Atlantique et partout en France. Nous concevons des agents IA sur mesure pour les PME : chaque agent prend en charge une
             tâche répétitive précise, comme relancer des devis, trier des e-mails ou répondre aux clients,
             directement dans vos outils. Au démarrage, vous validez ce qu’il prépare ; une fois en confiance, il
             agit seul. Comptez environ un mois entre le premier échange et un agent qui tourne. Nous avons déjà
@@ -324,8 +328,8 @@ export default function Home() {
                 <span className="step__n">01</span>
                 <h3>Vous nous décrivez la tâche</h3>
                 <p>
-                  Lors d’un premier échange, en visio, par téléphone ou dans vos locaux, partout en France,
-                  vous nous racontez la tâche qui vous prend du temps : ce qui arrive, qui s’en
+                  Lors d’un premier échange, en visio, par téléphone ou dans vos locaux, dans la métropole
+                  nantaise comme partout en France, vous nous racontez la tâche qui vous prend du temps : ce qui arrive, qui s’en
                   occupe et dans quels outils.
                 </p>
                 <p className="step__note">
@@ -401,9 +405,9 @@ export default function Home() {
         <div className="wrap">
           <div className="sec__head">
             <div>
-              <p className="sec__label">Exemples d’agents IA</p>
+              <p className="sec__label">Les agents · 08</p>
               <h2 className="h2" id="t-agents" data-reveal>
-                Des exemples d’<span className="kw">agents IA</span> pour votre entreprise
+                Huit exemples d’<span className="kw">agents IA</span> pour les tâches de votre entreprise
               </h2>
             </div>
             <p className="lead" data-reveal style={d("--rd", 100)}>
@@ -506,12 +510,14 @@ export default function Home() {
           <div className="local__text">
             <p className="sec__label">Saint-Herblain · Nantes</p>
             <h2 className="h2" id="t-local" data-reveal>
-              Une <span className="kw">agence IA</span> basée à Nantes, pour les PME de toute la France
+              Une <span className="kw">agence IA locale</span> pour les PME de Nantes et de Loire-Atlantique, et partout en France
             </h2>
             <p className="lead" data-reveal style={d("--rd", 80)}>
-              Nos bureaux sont à Saint-Herblain, à côté de Nantes. Nous nous déplaçons chez vous, en
-              Loire-Atlantique comme partout en France. Nous travaillons aussi à distance, en visio, par téléphone et par e-mail, selon ce qui vous
-              arrange. C’est ce que nous faisons avec les entreprises suisses.
+              Basés à Saint-Herblain, dans la métropole nantaise, nous nous déplaçons chez vous dans toute
+              l’agglomération : Nantes, Saint-Herblain, Rezé, Orvault, Saint-Sébastien-sur-Loire et les autres
+              communes de la métropole. Nous venons aussi dans le reste de la Loire-Atlantique, dans les Pays de la
+              Loire et partout en France. Et si vous préférez, nous travaillons à distance, en visio, par téléphone
+              et par e-mail, comme avec les entreprises suisses.
             </p>
             <p className="txt" data-reveal style={d("--rd", 140)}>
               Une PME des Pays de la Loire peut aussi faire financer une partie de son projet : nous détaillons les{" "}
@@ -651,8 +657,8 @@ export default function Home() {
               <p className="person__role">Formateur IA et fondateur, relation client et accompagnement</p>
               <p className="person__bio">
                 Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le
-                suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous,
-                partout en France. Il anime aussi la{" "}
+                suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous, dans la
+                métropole nantaise et partout en France. Il anime aussi la{" "}
                 <Link className="ul" href="/formation-ia-entreprise">formation IA en entreprise</Link>, dans vos
                 locaux.
               </p>
