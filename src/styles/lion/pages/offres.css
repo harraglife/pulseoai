@@ -21,6 +21,13 @@
   .pg-of__hero-form { margin-top: 0 }
 }
 
+/* Encadré du financement (formation), sous l'introduction */
+.pg-of__fund { max-width: var(--col); margin-top: 26px; padding: 18px 22px 20px; border-radius: 12px; border: 1px solid rgba(var(--acc-rgb), .34); background: var(--sheet) }
+.pg-of__fund-t { font-family: var(--f-display); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.024em; color: var(--cyan) }
+.pg-of__fund .pg-of__fund-p { margin-top: 8px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2) }
+.pg-of__fund a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px }
+.pg-of__block[id] { scroll-margin-top: calc(var(--nav-h) + 24px) }
+
 /* Questionnaire (chiffrage) : juste sous le bandeau */
 .pg-of__quiz { position: relative; padding: 0 0 calc(var(--sec-y) * .2) }
 

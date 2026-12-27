@@ -351,6 +351,13 @@ html[data-drag] * { cursor: grabbing !important }
    5. Agence locale : carte Google
    ========================================================================== */
 .home .local { background: var(--deep) }
+
+/* Formation IA : encadré entre les agents et l'agence */
+.home .formation { padding-top: 0 }
+.home .formation > .wrap { width: min(100% - 2 * var(--gut), 760px) }
+.home .formation__card { padding: clamp(26px, 5vw, 48px); border-radius: 14px; border: 1px solid rgba(var(--acc-rgb), .34); background: var(--sheet) }
+.home .formation__card .lead { margin-top: 26px }
+.home .formation__card .btn { margin-top: 28px }
 .home .local__grid { display: block; margin-inline: auto }
 .home .local__grid .lead { margin-top: 32px }
 .home .local__grid .txt { margin-top: 24px }

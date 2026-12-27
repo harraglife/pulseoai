@@ -16,6 +16,8 @@ export type Formation = {
   h1: string;
   h1Accent: string;
   intro: string;
+  /** Encadré sous l'introduction : le financement, avec un lien vers la section « financement ». */
+  funding: { title: string; text: string; link: string };
   /** Phrase au-dessus du formulaire. */
   formIntro: string;
   formQuestion: string;
@@ -25,6 +27,8 @@ export type Formation = {
   facts: { label: string; value: string }[];
   /** Sections H2 : texte, sous-sections H3 facultatives, puis un dernier paragraphe facultatif. */
   sections: {
+    /** Ancre de la section, pour y mener depuis le haut de la page. */
+    id?: string;
     title: string;
     text?: string;
     /** prompt : exemple de demande faite à l'IA, affiché dans un encadré au-dessus du texte. */
@@ -42,17 +46,23 @@ export const FORMATIONS: Formation[] = [
     name: "Formation IA en entreprise",
     title: "Formation IA en entreprise à Nantes et en France · PulseoAI",
     description:
-      "Formation IA dans vos locaux, à Nantes et partout en France : un ou deux jours, de 1 à 10 personnes, sur vos propres tâches. Finançable par votre OPCO.",
+      "Formation IA dans vos locaux, à Nantes et partout en France, de 1 à 10 personnes, sur vos propres tâches. Elle peut être gratuite, payée par votre OPCO.",
     h1: "Formation IA en entreprise, chez vous et sur vos tâches",
     h1Accent: "Formation IA",
     intro:
       "Votre équipe apprend à se servir de l’intelligence artificielle (IA) sur son propre travail, dans vos locaux, partout en France. Une journée ou deux jours, de 1 à 10 personnes, avec un programme sur mesure.",
+    funding: {
+      title: "Votre formation peut être gratuite",
+      text: "Votre OPCO, l’organisme qui finance la formation des salariés, peut la payer en entier, selon votre branche et la taille de votre entreprise.",
+      link: "Voir comment ça marche",
+    },
     formIntro:
       "Dites-nous qui vous voulez former et sur quoi. Nous vous répondons sous 48 h maximum, souvent plus vite.",
     formQuestion: "Qui voulez-vous former, et sur quelles tâches\u00a0?",
     formExample: "5 personnes à l’administratif, pour les e-mails et les comptes rendus…",
     factsTitle: "La formation en bref",
     facts: [
+      { label: "Financement", value: "Votre OPCO peut tout payer : la formation est alors gratuite pour vous" },
       { label: "Lieu", value: "Dans votre entreprise, partout en France" },
       { label: "Durée", value: "Une journée ou deux jours, selon le sujet" },
       { label: "Participants", value: "De 1 à 10 personnes" },
@@ -60,7 +70,6 @@ export const FORMATIONS: Formation[] = [
       { label: "Outils", value: "ChatGPT, Claude ou Microsoft Copilot par exemple, selon votre entreprise" },
       { label: "Programme", value: "Sur mesure : construit avec vous, à partir de vos tâches" },
       { label: "Date", value: "Calée avec vous" },
-      { label: "Financement", value: "Finançable par votre OPCO, avec un organisme partenaire certifié Qualiopi" },
       { label: "Prix", value: "Donné pendant un échange, une fois votre besoin compris" },
     ],
     sections: [
@@ -109,6 +118,13 @@ export const FORMATIONS: Formation[] = [
           "On apprend aussi à vérifier ce que l’IA répond, à repérer quand elle se trompe et à choisir les données qu’on ne lui donne pas. Pour vous faire une idée avant d’en parler, lisez notre guide [comment utiliser l’IA dans son entreprise](/blog/comment-utiliser-ia-entreprise).",
       },
       {
+        id: "financement",
+        title: "Une formation IA qui peut être gratuite, payée par votre OPCO",
+        text: "Un OPCO est l’organisme qui finance la formation des salariés dans votre branche. Notre formation est portée par un organisme partenaire certifié Qualiopi : votre OPCO peut donc la financer. S’il prend tout en charge, vous n’avez rien à payer.",
+        after:
+          "Le montant pris en charge dépend de votre branche et de la taille de votre entreprise. Le plus simple : dites-nous votre activité et votre nombre de salariés, et on regarde avec vous ce qui est possible.",
+      },
+      {
         title: "Pour qui",
         text: "Pour les dirigeants, les équipes administratives, commerciales ou techniques, dans tous les secteurs. Le groupe peut réunir une seule personne ou aller jusqu’à dix, débutants compris.",
         after:
@@ -138,12 +154,6 @@ export const FORMATIONS: Formation[] = [
       {
         title: "Votre formateur",
         text: "Sofiane Aiche est formateur IA et [fondateur de PulseoAI](/a-propos). Il forme les équipes, et il construit aussi des agents IA sur mesure pour des entreprises : ce qu’il montre en formation, il s’en sert dans son propre travail.",
-      },
-      {
-        title: "Financer sa formation IA avec son OPCO",
-        text: "C’est une formation portée par un organisme partenaire certifié Qualiopi, finançable par votre OPCO. Le montant pris en charge dépend de votre branche et de la taille de votre entreprise.",
-        after:
-          "Le plus simple : dites-nous votre activité et votre nombre de salariés, et on regarde avec vous ce qui est possible.",
       },
       {
         title: "Formation IA à Nantes et partout en France",
@@ -180,12 +190,12 @@ export const FORMATIONS: Formation[] = [
         a: "Oui. Si votre équipe utilise ChatGPT, la formation se fait dessus, à partir de vos tâches. C’est pareil avec Claude ou Microsoft Copilot.",
       },
       {
-        q: "La formation est-elle finançable par un OPCO ?",
-        a: "Oui, elle est portée par un organisme partenaire certifié Qualiopi et finançable par votre OPCO. Le montant pris en charge dépend de votre branche et de la taille de votre entreprise. Dites-nous votre activité et votre nombre de salariés, et on regarde avec vous ce qui est possible.",
+        q: "La formation peut-elle être gratuite grâce à un OPCO ?",
+        a: "Oui, c’est possible. Elle est portée par un organisme partenaire certifié Qualiopi et finançable par votre OPCO. S’il prend tout en charge, vous n’avez rien à payer. Le montant pris en charge dépend de votre branche et de la taille de votre entreprise. Dites-nous votre activité et votre nombre de salariés, et on regarde avec vous ce qui est possible.",
       },
       {
         q: "Combien coûte une formation IA en entreprise ?",
-        a: "Le prix se donne pendant un échange, parce que la formation est construite pour votre entreprise. Il dépend du sujet, de la durée et du nombre de participants.",
+        a: "Le prix se donne pendant un échange, parce que la formation est construite pour votre entreprise. Il dépend du sujet, de la durée et du nombre de participants. Votre OPCO peut en payer une partie ou la totalité.",
       },
       {
         q: "Quelle différence entre une formation IA et un agent IA ?",

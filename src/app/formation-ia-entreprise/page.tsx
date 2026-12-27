@@ -109,6 +109,13 @@ export default function FormationIaEntreprisePage() {
               {F.h1.slice(accent.length)}
             </h1>
             <p className="lead">{F.intro}</p>
+            <div className="pg-of__fund">
+              <p className="pg-of__fund-t">{F.funding.title}</p>
+              <p className="pg-of__fund-p">
+                {F.funding.text}{" "}
+                <a href="#financement">{F.funding.link}</a>
+              </p>
+            </div>
             <p className="txt">{F.formIntro}</p>
           </div>
 
@@ -137,7 +144,7 @@ export default function FormationIaEntreprisePage() {
           </div>
 
           {F.sections.map((s) => (
-            <div key={s.title} className="pg-of__block">
+            <div key={s.title} id={s.id} className="pg-of__block">
               <h2 className="h2" data-reveal>{s.title}</h2>
               {s.text && <p className="txt">{withLinks(s.text)}</p>}
               {s.subsections?.map((sub) => (
