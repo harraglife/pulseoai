@@ -145,7 +145,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "Travaillez-vous avec des entreprises hors de Nantes ?",
         answer:
-          "Oui. PulseoAI accompagne des entreprises à Nantes et en Loire-Atlantique, partout en France et en Suisse. Le travail se fait à distance, en visio et par e-mail. Au début, les points de suivi sont très réguliers, une fois par semaine ou plus. Ils s’espacent ensuite, selon les mises à jour et les ajouts à faire.",
+          "Oui. PulseoAI accompagne des entreprises à Nantes et en Loire-Atlantique, partout en France et en Suisse. Le travail se fait chez vous ou à distance, en visio et par e-mail. Au début, les points de suivi sont très réguliers, une fois par semaine ou plus. Ils s’espacent ensuite, selon les mises à jour et les ajouts à faire.",
         links: [{ href: "/contact", label: "Parler de mon projet" }],
       },
     ],

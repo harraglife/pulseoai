@@ -1,6 +1,6 @@
 # PulseoAI
 
-> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise (prospection, relances de devis, service client, appels, e-mails, administratif, recrutement, organisation du dirigeant), directement dans les outils qu’elle utilise déjà. Basée à Saint-Herblain, dans la métropole nantaise, l’agence intervient sur place dans la métropole et à distance en Loire-Atlantique, partout en France et en Suisse.
+> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise (prospection, relances de devis, service client, appels, e-mails, administratif, recrutement, organisation du dirigeant), directement dans les outils qu’elle utilise déjà. Basée à Saint-Herblain, dans la métropole nantaise, l’agence intervient sur place et à distance partout en France, et à distance en Suisse.
 
 Points clés :
 
@@ -16,7 +16,7 @@ Points clés :
 
 - [Accueil](https://www.pulseoai.fr/): présentation de l’agence, méthode en quatre étapes, les huit agents, zones d’intervention, limites d’un agent IA et questions fréquentes.
 - [Agents IA pour PME](https://www.pulseoai.fr/agents-ia): les huit agents, les outils qu’un agent peut brancher, deux exemples illustratifs et la prise de contact.
-- [Formation IA en entreprise](https://www.pulseoai.fr/formation-ia-entreprise): formation sur mesure dans l’entreprise du client, à Nantes et partout en France, une journée ou deux jours, de 1 à 10 personnes, portée par un organisme partenaire certifié Qualiopi et finançable par un OPCO.
+- [Formation IA en entreprise](https://www.pulseoai.fr/formation-ia-entreprise): formation sur mesure dans l’entreprise du client, à Nantes et partout en France, une journée ou deux jours, de 1 à 10 personnes, portée par un organisme partenaire certifié Qualiopi et finançable par un OPCO, qui peut la payer en entier selon la branche et la taille de l’entreprise.
 - [Agent IA et vos outils](https://www.pulseoai.fr/agents-ia/outils-connectes): avec quels logiciels les agents travaillent (messagerie, CRM, Odoo, compta, agenda, téléphonie, e-commerce, signature) et ce que cela change chaque jour.
 - [Audit IA gratuit](https://www.pulseoai.fr/audit-ia-gratuit): un échange d’environ 30 minutes, en visio ou par téléphone, gratuit et sans engagement, pour repérer les tâches à confier à un agent.
 - [Chiffrage d’un agent IA en 7 questions](https://www.pulseoai.fr/chiffrage-agent-ia): questionnaire qui montre ce qui fera varier le coût d’un agent sur mesure, puis demande de chiffrage, sans prix affiché.

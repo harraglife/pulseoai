@@ -87,8 +87,8 @@ const HOME_FAQ = [
     a: "Comptez environ un mois entre le premier échange et un agent qui tourne dans vos outils. Ce mois sert au cadrage, aux accès, à la construction et aux tests sur vos vrais dossiers.",
   },
   {
-    q: "Vous déplacez-vous à Nantes ?",
-    a: "Oui. Nous sommes basés à Saint-Herblain et nous nous déplaçons dans toute la métropole nantaise. Ailleurs en Loire-Atlantique, en France et en Suisse, tout se fait à distance, en visio, par téléphone et par e-mail.",
+    q: "Intervenez-vous partout en France ?",
+    a: "Oui. Nous sommes basés à Saint-Herblain, à côté de Nantes, et nous nous déplaçons partout en France. Nous travaillons aussi à distance, en visio, par téléphone et par e-mail, comme avec les entreprises suisses.",
   },
   {
     q: "Avec quels outils un agent IA peut-il travailler ?",
@@ -218,7 +218,7 @@ export default function Home() {
 
             <p className="hero__lead hero-in" style={d("--hd", 520)} suppressHydrationWarning>
               Des agents IA conçus avec vous, qui prennent en charge les tâches
-              répétitives de votre entreprise.
+              répétitives de votre entreprise. À Nantes et partout en France.
             </p>
 
             <div className="hero__actions hero-in" style={d("--hd", 660)} suppressHydrationWarning>
@@ -252,8 +252,8 @@ export default function Home() {
           </ul>
 
           <p className="brief" data-reveal style={d("--rd", 140)}>
-            <strong>En bref.</strong> PulseoAI est une agence IA basée à Saint-Herblain, dans la métropole
-            nantaise. Nous concevons des agents IA sur mesure pour les PME : chaque agent prend en charge une
+            <strong>En bref.</strong> PulseoAI est une agence IA basée à Saint-Herblain, à côté de Nantes, qui
+            travaille avec des PME partout en France. Nous concevons des agents IA sur mesure pour les PME : chaque agent prend en charge une
             tâche répétitive précise, comme relancer des devis, trier des e-mails ou répondre aux clients,
             directement dans vos outils. Au démarrage, vous validez ce qu’il prépare ; une fois en confiance, il
             agit seul. Comptez environ un mois entre le premier échange et un agent qui tourne. Nous avons déjà
@@ -321,8 +321,8 @@ export default function Home() {
                 <span className="step__n">01</span>
                 <h3>Vous nous décrivez la tâche</h3>
                 <p>
-                  Lors d’un premier échange, en visio, par téléphone ou dans vos locaux si vous êtes dans la
-                  métropole nantaise, vous nous racontez la tâche qui vous prend du temps : ce qui arrive, qui s’en
+                  Lors d’un premier échange, en visio, par téléphone ou dans vos locaux, partout en France,
+                  vous nous racontez la tâche qui vous prend du temps : ce qui arrive, qui s’en
                   occupe et dans quels outils.
                 </p>
                 <p className="step__note">
@@ -398,13 +398,14 @@ export default function Home() {
         <div className="wrap">
           <div className="sec__head">
             <div>
-              <p className="sec__label">Les agents · 08</p>
+              <p className="sec__label">Exemples d’agents IA</p>
               <h2 className="h2" id="t-agents" data-reveal>
-                Huit <span className="kw">agents IA</span> pour les tâches de votre entreprise
+                Des exemples d’<span className="kw">agents IA</span> pour votre entreprise
               </h2>
             </div>
             <p className="lead" data-reveal style={d("--rd", 100)}>
-              Chaque agent est conçu sur mesure pour une tâche précise. Il travaille dans les logiciels que vous
+              Ces huit agents sont des exemples, pas un catalogue. Le vôtre est conçu sur mesure, pour la tâche
+              que vous nous décrivez, même si elle n’est pas dans la liste. Il travaille dans les logiciels que vous
               utilisez déjà (<Link className="ul" href="/agents-ia/outils-connectes">voir les outils connectés</Link>) et, au
               démarrage, vous soumet ce qui engage votre entreprise.
             </p>
@@ -459,7 +460,7 @@ export default function Home() {
                 </span>
                 <h3>{a.title}</h3>
                 <p>{a.text}</p>
-                <span className="more">Voir l’agent <span className="ar">→</span></span>
+                <span className="more">Voir l’exemple <span className="ar">→</span></span>
               </Link>
             ))}
           </div>
@@ -472,22 +473,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- SECTION FORMATION : la formation IA et son financement ---------- */}
+      <section className="sec formation" aria-labelledby="t-formation" data-surface="dark">
+        <div className="wrap">
+          <div className="formation__card" data-reveal>
+            <p className="sec__label">Formation IA</p>
+            <h2 className="h2" id="t-formation">
+              Une <span className="kw">formation IA</span> qui peut être gratuite pour votre entreprise
+            </h2>
+            <p className="lead">
+              Votre OPCO, l’organisme qui finance la formation des salariés, peut la payer en entier. Cela dépend
+              de votre branche et de la taille de votre entreprise : on regarde avec vous.
+            </p>
+            <p className="txt">
+              Nous venons dans vos locaux, partout en France, apprendre à votre équipe à se servir de l’IA sur son
+              propre travail. Une journée ou deux jours, de 1 à 10 personnes. La formation est portée par un
+              organisme partenaire certifié Qualiopi.
+            </p>
+            <Link href="/formation-ia-entreprise" className="btn btn--solid btn--acc">
+              Voir la formation IA
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- SECTION AGENCE LOCALE : texte et carte Google ---------- */}
       <section className="sec local" aria-labelledby="t-local" data-surface="dark">
         <div className="wrap local__grid">
           <div className="local__text">
             <p className="sec__label">Saint-Herblain · Nantes</p>
             <h2 className="h2" id="t-local" data-reveal>
-              Une <span className="kw">agence IA locale</span> pour les PME de Nantes et de Loire-Atlantique
+              Une <span className="kw">agence IA</span> basée à Nantes, pour les PME de toute la France
             </h2>
             <p className="lead" data-reveal style={d("--rd", 80)}>
-              Basés à Saint-Herblain, dans la métropole nantaise, nous nous déplaçons chez vous dans toute
-              l’agglomération : Nantes, Saint-Herblain, Rezé, Orvault, Saint-Sébastien-sur-Loire et les autres
-              communes de la métropole. Pour le reste de la Loire-Atlantique et des Pays de la Loire, partout en
-              France et en Suisse, nous travaillons à distance, en visio, par téléphone et par e-mail.
+              Nos bureaux sont à Saint-Herblain, à côté de Nantes. Nous nous déplaçons chez vous, en
+              Loire-Atlantique comme partout en France. Nous travaillons aussi à distance, en visio, par téléphone et par e-mail, selon ce qui vous
+              arrange. C’est ce que nous faisons avec les entreprises suisses.
             </p>
             <p className="txt" data-reveal style={d("--rd", 140)}>
-              Une PME de la région peut aussi faire financer une partie de son projet : nous détaillons les{" "}
+              Une PME des Pays de la Loire peut aussi faire financer une partie de son projet : nous détaillons les{" "}
               <Link className="ul" href="/aides-financement-agent-ia-pays-de-la-loire">aides pour financer un agent IA en Pays de la Loire</Link>.
             </p>
           </div>
@@ -624,10 +648,10 @@ export default function Home() {
               <p className="person__role">Formateur IA et fondateur, relation client et accompagnement</p>
               <p className="person__bio">
                 Sofiane accompagne les entreprises dans la compréhension des enjeux, le cadrage des besoins et le
-                suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous dans la
-                métropole nantaise. Il anime aussi la{" "}
+                suivi des actions. C’est lui qui mène l’audit IA gratuit et qui se déplace chez vous,
+                partout en France. Il anime aussi la{" "}
                 <Link className="ul" href="/formation-ia-entreprise">formation IA en entreprise</Link>, dans vos
-                locaux, partout en France.
+                locaux.
               </p>
               <p className="person__links">
                 <Link className="ul" href="/a-propos">Découvrir l’équipe de PulseoAI</Link>

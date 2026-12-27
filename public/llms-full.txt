@@ -23,12 +23,12 @@ Tous secteurs, par exemple : artisans du bâtiment, hôtels, restaurants, agence
 
 ## Zones d’intervention
 
-- Sur place dans la métropole nantaise : Nantes, Saint-Herblain, Rezé, Orvault, Saint-Sébastien-sur-Loire et les autres communes de la métropole.
-- À distance (visio, téléphone, e-mail) : reste de la Loire-Atlantique et des Pays de la Loire, toute la France et la Suisse.
+- Sur place : à Nantes, en Loire-Atlantique et partout en France.
+- À distance (visio, téléphone, e-mail) : partout en France et en Suisse.
 
 ## Méthode
 
-1. Vous décrivez la tâche : lors d’un premier échange, en visio, par téléphone ou sur place dans la métropole nantaise, le client explique la tâche qui lui prend du temps, qui s’en occupe et dans quels outils.
+1. Vous décrivez la tâche : lors d’un premier échange, en visio, par téléphone ou sur place, partout en France, le client explique la tâche qui lui prend du temps, qui s’en occupe et dans quels outils.
 2. Conception sur mesure : l’agence définit avec le client ce que l’agent fait seul, ce qu’il soumet et les outils auxquels il se connecte. Le budget est fixé sur devis, après l’étude du projet, avant tout lancement.
 3. Mise en place : l’agent est installé dans les outils du client, avec les accès que celui-ci lui donne, puis longuement testé par l’équipe avant la mise en service. Comptez environ un mois entre le premier échange et un agent qui tourne.
 4. Suivi : au démarrage, les actions sensibles passent par la validation du client ; une fois en confiance, l’agent gagne en autonomie. Un abonnement mensuel couvre la maintenance, les mises à jour et les modifications.
@@ -117,7 +117,7 @@ Il n’y a pas de prix catalogue : chaque agent est construit pour une tâche pr
 
 ## Formation IA en entreprise
 
-Formation sur mesure, dans l’entreprise du client, à Nantes et partout en France, sur une journée ou deux jours, de 1 à 10 personnes, sans prérequis. Le programme se construit avec l’entreprise, à partir de ses tâches, avec des outils choisis selon l’équipe. Formation portée par un organisme partenaire certifié Qualiopi, finançable par votre OPCO. Page : https://www.pulseoai.fr/formation-ia-entreprise
+Formation sur mesure, dans l’entreprise du client, à Nantes et partout en France, sur une journée ou deux jours, de 1 à 10 personnes, sans prérequis. Le programme se construit avec l’entreprise, à partir de ses tâches, avec des outils choisis selon l’équipe. Formation portée par un organisme partenaire certifié Qualiopi, finançable par votre OPCO : elle peut être gratuite pour l’entreprise si l’OPCO prend tout en charge, selon la branche et la taille de l’entreprise. Page : https://www.pulseoai.fr/formation-ia-entreprise
 
 ## Audit IA gratuit
 
@@ -157,9 +157,9 @@ Au démarrage, les actions sensibles passent par la validation du client. Une fo
 
 Non. L’agent se branche sur les outils déjà utilisés, à condition qu’ils proposent une interface de connexion.
 
-### PulseoAI se déplace-t-elle à Nantes ?
+### PulseoAI intervient-elle partout en France ?
 
-Oui, dans toute la métropole nantaise. Ailleurs en Loire-Atlantique, en France et en Suisse, tout se fait à distance.
+Oui. L’agence est basée à Saint-Herblain, à côté de Nantes, et se déplace partout en France. Elle travaille aussi à distance, comme avec les entreprises suisses.
 
 ### Par où commencer ?
 
