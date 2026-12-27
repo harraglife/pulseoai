@@ -23,12 +23,13 @@ Tous secteurs, par exemple : artisans du bâtiment, hôtels, restaurants, agence
 
 ## Zones d’intervention
 
-- Sur place : à Nantes, en Loire-Atlantique et partout en France.
+- Sur place dans la métropole nantaise : Nantes, Saint-Herblain, Rezé, Orvault, Saint-Sébastien-sur-Loire et les autres communes de la métropole.
+- Sur place aussi dans le reste de la Loire-Atlantique, dans les Pays de la Loire et partout en France.
 - À distance (visio, téléphone, e-mail) : partout en France et en Suisse.
 
 ## Méthode
 
-1. Vous décrivez la tâche : lors d’un premier échange, en visio, par téléphone ou sur place, partout en France, le client explique la tâche qui lui prend du temps, qui s’en occupe et dans quels outils.
+1. Vous décrivez la tâche : lors d’un premier échange, en visio, par téléphone ou sur place, dans la métropole nantaise comme partout en France, le client explique la tâche qui lui prend du temps, qui s’en occupe et dans quels outils.
 2. Conception sur mesure : l’agence définit avec le client ce que l’agent fait seul, ce qu’il soumet et les outils auxquels il se connecte. Le budget est fixé sur devis, après l’étude du projet, avant tout lancement.
 3. Mise en place : l’agent est installé dans les outils du client, avec les accès que celui-ci lui donne, puis longuement testé par l’équipe avant la mise en service. Comptez environ un mois entre le premier échange et un agent qui tourne.
 4. Suivi : au démarrage, les actions sensibles passent par la validation du client ; une fois en confiance, l’agent gagne en autonomie. Un abonnement mensuel couvre la maintenance, les mises à jour et les modifications.
@@ -156,6 +157,10 @@ Au démarrage, les actions sensibles passent par la validation du client. Une fo
 ### Faut-il changer de logiciel ?
 
 Non. L’agent se branche sur les outils déjà utilisés, à condition qu’ils proposent une interface de connexion.
+
+### PulseoAI se déplace-t-elle à Nantes ?
+
+Oui, dans toute la métropole nantaise et en Loire-Atlantique, comme partout en France.
 
 ### PulseoAI intervient-elle partout en France ?
 

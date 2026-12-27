@@ -10,14 +10,14 @@ const isoDay = (d: Date) =>
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
-    { path: "/",                      lastModified: "2026-12-05", changeFrequency: "weekly"  as const, priority: 1.0 },
+    { path: "/",                      lastModified: "2026-12-27", changeFrequency: "weekly"  as const, priority: 1.0 },
     { path: "/agents-ia",             lastModified: "2026-12-06", changeFrequency: "monthly" as const, priority: 0.9 },
-    { path: "/formation-ia-entreprise", lastModified: "2026-12-26", changeFrequency: "monthly" as const, priority: 0.9 },
+    { path: "/formation-ia-entreprise", lastModified: "2026-12-27", changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/agent-ia-pme-suisse",   lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/aides-financement-agent-ia-pays-de-la-loire", lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/chiffrage-agent-ia",    lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/agents-ia/outils-connectes", lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
-    { path: "/audit-ia-gratuit",      lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/audit-ia-gratuit",      lastModified: "2026-12-26", changeFrequency: "monthly" as const, priority: 0.8 },
     // Une page par agent IA (spec Semchat du 5 décembre 2026).
     // Date de la dernière vraie modification, par page (6 décembre : lien vers l'article assistant).
     ...AGENTS.map((a) => ({
@@ -26,11 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { path: "/faq",                   lastModified: "2026-12-05", changeFrequency: "monthly" as const, priority: 0.7 },
-    { path: "/a-propos",              lastModified: "2026-12-06", changeFrequency: "yearly"  as const, priority: 0.6 },
+    { path: "/faq",                   lastModified: "2026-12-27", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/a-propos",              lastModified: "2026-12-26", changeFrequency: "yearly"  as const, priority: 0.6 },
     { path: "/blog",                  lastModified: "2026-12-06", changeFrequency: "weekly"  as const, priority: 0.8 },
     { path: "/contact",               lastModified: "2026-12-05", changeFrequency: "yearly"  as const, priority: 0.5 },
-    { path: "/mentions-legales",      lastModified: "2026-12-06", changeFrequency: "yearly"  as const, priority: 0.2 },
+    { path: "/mentions-legales",      lastModified: "2026-12-26", changeFrequency: "yearly"  as const, priority: 0.2 },
   ];
 
   const staticBlogSlugs = new Set<string>([

@@ -1,6 +1,6 @@
 # PulseoAI
 
-> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise (prospection, relances de devis, service client, appels, e-mails, administratif, recrutement, organisation du dirigeant), directement dans les outils qu’elle utilise déjà. Basée à Saint-Herblain, dans la métropole nantaise, l’agence intervient sur place et à distance partout en France, et à distance en Suisse.
+> Agence IA Nantes sur mesure, spécialisée pour les PME. PulseoAI conçoit des agents IA sur mesure qui prennent en charge les tâches répétitives d’une entreprise (prospection, relances de devis, service client, appels, e-mails, administratif, recrutement, organisation du dirigeant), directement dans les outils qu’elle utilise déjà. Basée à Saint-Herblain, dans la métropole nantaise, l’agence intervient sur place dans la métropole, en Loire-Atlantique et partout en France, et à distance en France et en Suisse.
 
 Points clés :
 
