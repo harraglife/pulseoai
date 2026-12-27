@@ -140,6 +140,35 @@ html[data-drag] * { cursor: grabbing !important }
 
 /* Sous la scène : formulaire, garanties, en bref */
 .home .hero__below { position: relative; z-index: 8; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 40px 0 calc(var(--sec-y) * .45); margin-inline: auto }
+
+/* Avis clients : trois notes, trois phrases dessous, sur les mêmes colonnes (mêmes codes que .guar) */
+.home .avis__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 0 30px }
+.home .avis__notes li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding-left: 24px }
+.home .avis__site, .home .avis__src { font-family: var(--f-mono); font-size: 12px; line-height: 1.4; letter-spacing: .08em; color: var(--ink-3) }
+.home .avis__notes .avis__site { flex: 1 0 100%; font-size: 16px; letter-spacing: .04em; color: var(--ink-2) }
+.home .avis__stars { display: flex; gap: 5px; color: var(--cyan) }
+.home .avis__stars > span { display: flex }
+.home .avis__stars .is-off { color: rgba(var(--ink-rgb), .18) }
+.home .avis__stars .px { width: 21px; height: 21px }
+.home .avis__val { font-family: var(--f-pixel); font-size: 36px; line-height: 1; letter-spacing: -.02em; color: var(--cyan) }
+.home .avis__mots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(var(--ink-rgb), .12); border-bottom: 1px solid rgba(var(--ink-rgb), .12) }
+.home .avis__mots li { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 26px 24px 24px }
+.home .avis__mots li + li { border-left: 1px solid rgba(var(--ink-rgb), .09) }
+.home .avis__mots blockquote { font-family: var(--f-display); font-size: 18px; line-height: 1.42; letter-spacing: -.015em; color: var(--ink) }
+/* sur grand écran, la fourrure du lion déborde sous la scène : les notes passent dessous */
+@media (min-width: 1024px) { .home .avis { margin-top: 56px } }
+@media (max-width: 767px) {
+  .home .avis__notes { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0 0 26px }
+  .home .avis__notes li { flex-wrap: nowrap; gap: 10px; padding-left: 0 }
+  .home .avis__notes .avis__site { flex: 1; font-size: 14px }
+  .home .avis__stars { gap: 3px }
+  .home .avis__stars .px { width: 17.5px; height: 17.5px }
+  .home .avis__val { font-size: 29px }
+  .home .avis__mots { grid-template-columns: minmax(0, 1fr) }
+  .home .avis__mots li { gap: 12px; padding: 20px 0 }
+  .home .avis__mots li + li { border-left: 0; border-top: 1px solid rgba(var(--ink-rgb), .09) }
+}
+
 .home .qcard, .home .brief { width: min(100%, var(--col)); margin-inline: auto }
 .home .qcard {
   position: relative; border-radius: var(--r-card); padding: 28px;
