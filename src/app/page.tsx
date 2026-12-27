@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import "@/styles/lion/pages/home.css";
+import { AvisBandeau } from "@/components/avis-bandeau";
 import { HeroStepForm } from "@/components/hero-step-form";
 import { HeroLion } from "@/components/lion/hero/hero-lion";
 import { LionDefs } from "@/components/lion/hero/lion-defs";
@@ -235,6 +236,8 @@ export default function Home() {
         </div>
 
         <div className="wrap hero__below">
+          <AvisBandeau />
+
           {/* formulaire en 3 étapes */}
           <div className="qcard" data-reveal>
             <HeroStepForm />
